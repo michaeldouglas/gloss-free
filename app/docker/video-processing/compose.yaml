@@ -19,4 +19,5 @@ services:
       - ../../data/raw:/workspace/app/data/raw:ro
       - ../../data/processed:/workspace/app/data/processed
       - ../../data/manifests:/workspace/app/data/manifests:ro
+      - ../../model:/workspace/app/model
     command: ["ffprobe", "-version"]

@@ -11,10 +11,14 @@ from rich.progress import BarColumn, MofNCompleteColumn, Progress, SpinnerColumn
 from rich.table import Table
 
 from .acquisition import DatasetAcquisition, format_size
+from .annotation_reference import validate_annotation_file
 from .config import DATASETS, PROJECT_ROOT, Settings
 from .dataset_quality_validation import generate_validation_artifacts_from_file
 from .infrastructure.huggingface_client import HuggingFaceClient
 from .metadata_validation import DEFAULT_FPS_TOLERANCE, validate_dataset
+from .model.experiment import predict_directory, predict_video, run_experiment
+from .model.robustness import run_robustness_experiment
+from .video_readiness import inspect_video
 from .vlibrasil_publication import finalize_vlibrasil
 
 DATASET_CHOICES = (*DATASETS, "all")
@@ -40,6 +44,164 @@ video_app = typer.Typer(
     rich_markup_mode=None,
 )
 app.add_typer(video_app, name="video")
+reference_app = typer.Typer(
+    help="Validação estrutural de referências humanas.",
+    no_args_is_help=True,
+    rich_markup_mode=None,
+)
+app.add_typer(reference_app, name="reference")
+model_app = typer.Typer(help="Experimentos de classificação isolada; não avalia prontidão de datasets.", no_args_is_help=True)
+app.add_typer(model_app, name="modelo")
+
+
+@model_app.command("treinar-isolados", help="Treina e avalia experimentalmente os 20 sinais isolados MINDS por sinalizador.")
+def train_isolated_signs() -> None:
+    """Executa avaliação OOF agrupada por sinalizador e cria artefato exploratório."""
+    try:
+        result = run_experiment(PROJECT_ROOT)
+    except (OSError, ValueError, RuntimeError) as exc:
+        typer.echo(f"Falha no experimento: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    metrics = result["metrics"]
+    typer.echo("Experimento concluído: classificação experimental de sinais isolados; não avalia atividade, identidade Libras, adequação gloss-free ou prontidão.")
+    typer.echo(f"Acurácia OOF: {metrics['accuracy']:.4f}; balanced accuracy: {metrics['balanced_accuracy']:.4f}; macro-F1: {metrics['macro_f1']:.4f}")
+    typer.echo(f"Pesos: {result['model']}")
+    typer.echo(f"Relatório: {result['report']}")
+
+
+@model_app.command("avaliar-robustez", help="Avalia classes isoladas em variantes visuais sintéticas de sinalizadores retidos.")
+def evaluate_synthetic_robustness() -> None:
+    """Executa um diagnóstico experimental; não aprova qualidade nem prontidão."""
+    try:
+        result = run_robustness_experiment(PROJECT_ROOT)
+    except (OSError, ValueError, RuntimeError) as exc:
+        typer.echo(f"Falha na avaliação experimental de robustez: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo("Avaliação concluída: robustez de classificação isolada sob perturbações sintéticas.")
+    for condition, metrics in result["metrics"].items():
+        accuracy = metrics["accuracy"]
+        value = "indisponível" if accuracy is None else f"{accuracy:.4f}"
+        typer.echo(
+            f"{condition}: acurácia={value}; "
+            f"n={metrics['n_success']}; falhas={metrics['n_failed']}"
+        )
+    typer.echo(f"Dados originais e manifests inalterados: {'sim' if result['raw_inputs_unchanged'] else 'não'}")
+    typer.echo(f"Relatório: {result['report']}")
+    typer.echo("Limite: não estima falsos positivos/negativos, atividade de sinalização, identidade Libras ou readiness.")
+
+
+@model_app.command("prever-video", help="Prediz classe isolada experimental para um MP4; não aprova o vídeo.")
+def predict_isolated_video(
+    input_path: Path = typer.Option(..., "--entrada", help="Caminho do vídeo MP4."),
+    model_path: Path | None = typer.Option(None, "--modelo", help="Artefato; padrão usa o mais recente em app/model/."),
+) -> None:
+    try:
+        result = predict_video(input_path, PROJECT_ROOT, model_path)
+    except (OSError, ValueError, RuntimeError) as exc:
+        typer.echo(f"Falha na inferência experimental: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"Classe isolada prevista: {result['predicted_isolated_sign_class']}")
+    typer.echo(f"Margem de decisão não calibrada: {result['uncalibrated_decision_margin']:.6f}")
+    typer.echo("Limite: não detecta atividade, não identifica Libras e não determina adequação gloss-free ou prontidão.")
+
+
+@model_app.command("prever-pasta", help="Prediz classes isoladas experimentalmente para MP4s diretos da pasta.")
+def predict_isolated_directory(
+    input_path: Path = typer.Option(..., "--entrada", help="Pasta contendo MP4s."),
+    model_path: Path | None = typer.Option(None, "--modelo", help="Artefato; padrão usa o mais recente em app/model/."),
+    output: Path | None = typer.Option(None, "--saida", help="JSONL derivado; padrão data/processed."),
+) -> None:
+    try:
+        results = predict_directory(input_path, PROJECT_ROOT, model_path)
+        if output is None:
+            import datetime
+            output_root = PROJECT_ROOT / "data" / "processed" / "isolated-sign-experiment"
+            output_root.mkdir(parents=True, exist_ok=True)
+            stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+            output = output_root / f"directory-inference-{stamp}.jsonl"
+        if output.exists():
+            raise FileExistsError(f"O relatório já existe: {output}")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with output.open("x", encoding="utf-8") as stream:
+            for item in results:
+                stream.write(json.dumps(item, ensure_ascii=False) + "\n")
+    except (OSError, ValueError, RuntimeError) as exc:
+        typer.echo(f"Falha na inferência da pasta: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"Vídeos processados: {len(results)}; relatório: {output}")
+    typer.echo("Predições experimentais de classe isolada; não avaliam atividade de sinalização, identidade Libras, adequação gloss-free ou prontidão.")
+
+
+@reference_app.command("validate", help="Valida estruturalmente um arquivo de referências humanas sem acessar vídeos.")
+def validate_annotation_references(
+    input_path: Path = typer.Option(..., "--input", help="Arquivo JSONL de referência recebido de anotação especializada."),
+    output: Path | None = typer.Option(None, "--output", help="Diretório derivado; padrão: data/processed/readiness-references/."),
+) -> None:
+    """Valida estrutura e proveniência declarada; não valida a ciência dos rótulos."""
+    settings = Settings()
+    output_root = output or settings.processed_data_dir / "readiness-references"
+    try:
+        result = validate_annotation_file(input_path, output_root)
+    except FileNotFoundError as exc:
+        typer.echo("Falha na validação estrutural: arquivo de referências não encontrado ou ilegível.", err=True)
+        raise typer.Exit(code=1) from exc
+    except FileExistsError as exc:
+        typer.echo("Falha na validação estrutural: o relatório já existe e não será sobrescrito.", err=True)
+        raise typer.Exit(code=1) from exc
+    except (OSError, ValueError, RuntimeError) as exc:
+        typer.echo("Falha na validação estrutural; verifique a entrada, o destino derivado e as permissões.", err=True)
+        raise typer.Exit(code=1) from exc
+
+    if result["structural_status"] == "STRUCTURALLY_VALID":
+        typer.echo("Arquivo estruturalmente válido; revisão especializada obrigatória. Validade científica não avaliada.")
+    else:
+        typer.echo("Foram encontradas inconsistências estruturais; revisão especializada permanece obrigatória.")
+    typer.echo(
+        f"Registros: {result['records_seen']} lidos, {result['human_reference_records']} referências humanas, "
+        f"{result['non_reference_records']} predições/outros excluídos, {result['invalid_records']} inválidos."
+    )
+    unresolved = sum(item["status"] == "UNRESOLVED_HUMAN_REVIEW" for item in result["disagreements"])
+    alignment = len(result["segment_alignment_reviews"])
+    typer.echo(f"Discordâncias pendentes: {unresolved}; revisões de alinhamento temporal: {alignment}.")
+    typer.echo(f"Relatório JSON: {result['report_path']}")
+    if result["structural_status"] != "STRUCTURALLY_VALID":
+        raise typer.Exit(code=2)
+
+
+@video_app.command("inspect", help="Inspeciona um único vídeo e grava evidências técnicas sem avaliar sua prontidão linguística.")
+def inspect_single_video(
+    input_path: Path = typer.Option(..., "--input", "-i", help="Caminho de um único vídeo local autorizado."),
+    output: Path | None = typer.Option(None, "--output", "-o", help="Diretório derivado; padrão: data/processed/video-readiness/."),
+    ffprobe_executable: str = typer.Option("ffprobe", "--ffprobe-executable", help="Executável ffprobe."),
+    visual_candidates: bool = typer.Option(False, "--visual-candidates", help="Registra observações candidatas de blur e luminância por frame; não avalia readiness."),
+    sample_fps: float = typer.Option(1.0, "--sample-fps", min=0, help="Taxa de amostragem para observações candidatas; não é um limiar de readiness."),
+    ffmpeg_executable: str = typer.Option("ffmpeg", "--ffmpeg-executable", help="Executável ffmpeg para observações visuais candidatas."),
+) -> None:
+    """Inspeciona um único vídeo; observações visuais candidatas não emitem score."""
+    settings = Settings()
+    output_root = output or settings.processed_data_dir / "video-readiness"
+    try:
+        result = inspect_video(
+            input_path,
+            output_root,
+            ffprobe_executable=ffprobe_executable,
+            visual_candidates=visual_candidates,
+            sample_fps=sample_fps,
+            ffmpeg_executable=ffmpeg_executable,
+        )
+    except (OSError, ValueError, RuntimeError) as exc:
+        typer.echo(f"Falha na inspeção: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+
+    labels = {"SUCCESS": "inspeção técnica concluída", "PARTIAL": "inspeção técnica parcial", "ERROR": "falha na inspeção técnica"}
+    typer.echo(f"{labels[result['inspection']['status']]} — conteúdo de Libras e adequação gloss-free: não avaliados.")
+    if visual_candidates:
+        visual = result.get("visual_observations") or {}
+        visual_labels = {"COMPLETE": "observações candidatas registradas", "PARTIAL": "observações candidatas parciais", "ERROR": "falha ao registrar observações candidatas", "INSUFFICIENT_EVIDENCE": "evidências visuais insuficientes"}
+        typer.echo(f"Qualidade perceptual, visibilidade regional e adequação linguística: não avaliadas; {visual_labels.get(visual.get('status'), 'estado visual indisponível')}.")
+    typer.echo(f"Relatório JSON: {result['report_path']}")
+    if result["inspection"]["status"] == "ERROR" or (visual_candidates and (result.get("visual_observations") or {}).get("status") == "ERROR"):
+        raise typer.Exit(code=2)
 
 
 def _selected_datasets(dataset: str, *, allow_all: bool = True) -> list[str]:
