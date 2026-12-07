@@ -2,6 +2,7 @@ import path from "node:path";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { runCommand } from "../lib/process.ts";
 import { getHarnessPaths } from "../lib/paths.ts";
+import { hasUnresolvedSpecKitPlaceholder } from "../lib/spec-kit-placeholders.ts";
 
 const paths = getHarnessPaths();
 const root = paths.harnessRoot;
@@ -53,7 +54,7 @@ else {
     }
   };
   await walkMarkdown(featurePath);
-  if (/(NEEDS CLARIFICATION|\[FEATURE NAME\]|\[TITLE\]|TODO:?)/i.test(markdown.join("\n"))) failures.push(`Unresolved Spec Kit placeholder detected under ${featureLabel}.`);
+  if (hasUnresolvedSpecKitPlaceholder(markdown.join("\n"))) failures.push(`Unresolved Spec Kit placeholder detected under ${featureLabel}.`);
   const tasksPath = path.join(featurePath, "tasks.md");
   if (await Bun.file(tasksPath).exists()) {
     const tasks = await Bun.file(tasksPath).text();
