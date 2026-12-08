@@ -17,6 +17,8 @@ from .dataset_quality_validation import generate_validation_artifacts_from_file
 from .infrastructure.huggingface_client import HuggingFaceClient
 from .metadata_validation import DEFAULT_FPS_TOLERANCE, validate_dataset
 from .model.experiment import predict_directory, predict_video, run_experiment
+from .activity_data import build_source_inventory, save_inventory
+from .model.activity_detector import extract_inventory_features, predict_activity_paths, train_activity_adapter
 from .model.robustness import run_robustness_experiment
 from .video_readiness import inspect_video
 from .vlibrasil_publication import finalize_vlibrasil
@@ -50,7 +52,7 @@ reference_app = typer.Typer(
     rich_markup_mode=None,
 )
 app.add_typer(reference_app, name="reference")
-model_app = typer.Typer(help="Experimentos de classificação isolada; não avalia prontidão de datasets.", no_args_is_help=True)
+model_app = typer.Typer(help="Experimentos experimentais de atividade de sinalização e sinais isolados; não decide prontidão de dataset.", no_args_is_help=True)
 app.add_typer(model_app, name="modelo")
 
 
@@ -131,6 +133,102 @@ def predict_isolated_directory(
     typer.echo(f"Vídeos processados: {len(results)}; relatório: {output}")
     typer.echo("Predições experimentais de classe isolada; não avaliam atividade de sinalização, identidade Libras, adequação gloss-free ou prontidão.")
 
+
+@model_app.command("inventariar-atividade", help="Registra proveniência, fingerprints e grupos para o detector experimental de atividade.")
+def inventory_signing_activity() -> None:
+    from datetime import datetime, timezone
+    try:
+        frame, metadata = build_source_inventory(PROJECT_ROOT, hash_files=True)
+        run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        artifacts = save_inventory(frame, metadata, PROJECT_ROOT / "data" / "processed" / "signing-activity", run_id)
+    except (OSError, ValueError, RuntimeError) as exc:
+        typer.echo(f"Falha ao inventariar para atividade: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"Registros: {len(frame)}; incluídos: {metadata['included_rows']}; ausentes: {metadata['missing_video_count']}; duplicatas: {metadata['exact_duplicate_groups']}")
+    typer.echo(f"Candidatos negativos fracos HMDB: {metadata['role_counts'].get('WEAK_NEGATIVE_CANDIDATE', 0)}; não são negativos verificados.")
+    typer.echo(f"Inventário: {artifacts['inventory']}\nPartições: {artifacts['splits']}\nMetadados: {artifacts['metadata']}")
+
+
+@model_app.command("extrair-atividade", help="Extrai landmarks e fluxo temporal apenas dos grupos incluídos no inventário.")
+def extract_signing_activity(
+    inventory: Path = typer.Option(..., "--inventario", help="CSV imutável do inventário de origem e partições."),
+) -> None:
+    from datetime import datetime, timezone
+    try:
+        run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        result = extract_inventory_features(inventory, PROJECT_ROOT, run_id=run_id)
+    except (OSError, ValueError, RuntimeError) as exc:
+        typer.echo(f"Falha na extração experimental: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    summary = result["summary"]
+    typer.echo(f"Extrações: {summary['selected_rows']}; sucesso: {summary['success_count']}; evidência insuficiente: {summary['insufficient_evidence_count']}; falhas: {summary['error_count']}")
+    typer.echo(f"Features: {result['features']}\nManifesto: {result['manifest']}")
+
+
+@model_app.command("treinar-atividade", help="Treina um classificador experimental sobre landmarks pose/mãos MediaPipe e seus rótulos declarados.")
+def train_signing_activity(
+    features: Path = typer.Option(..., "--features", help="CSV de features temporais com rótulos de confiabilidade."),
+) -> None:
+    from datetime import datetime, timezone
+    try:
+        run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        result = train_activity_adapter(features, PROJECT_ROOT, run_id=run_id)
+    except (OSError, ValueError, RuntimeError) as exc:
+        typer.echo(f"Falha no treinamento experimental: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    summary = result["summary"]
+    typer.echo("Modelo treinado: EXPERIMENTAL / NÃO VALIDADO CIENTIFICAMENTE.")
+    typer.echo(f"Balanced accuracy condicional aos rótulos declarados: {summary['held_out_test_metrics_against_declared_labels']['balanced_accuracy']:.4f}")
+    typer.echo(f"Falsos positivos candidatos de rótulos HMDB fracos: {summary['weak_label_false_positive_candidates']}")
+    typer.echo(f"Falsos negativos candidatos de positivos preliminares: {summary['preliminary_positive_false_negative_candidates']}")
+    typer.echo(f"Pesos: {result['model']}\nMetadados: {result['metadata']}\nPredições teste: {result['predictions']}")
+    if result.get("model_card"):
+        typer.echo(f"Model card: {result['model_card']}")
+    typer.echo("Sem FPR/FNR de referência humana; esta etapa não identifica Libras ou prontidão gloss-free.")
+
+
+@model_app.command("validar", help="Evidência experimental de atividade de sinalização em um vídeo ou pasta; não decide prontidão de dataset.")
+def validate_signing_activity(
+    video: Path | None = typer.Option(None, "--video", help="Caminho de um vídeo."),
+    folder: Path | None = typer.Option(None, "--pasta", help="Pasta processada recursivamente."),
+    model_path: Path | None = typer.Option(None, "--modelo", help="Pesos experimentais em app/model/."),
+    output: Path | None = typer.Option(None, "--saida", help="JSONL opcional; não sobrescreve saída existente."),
+) -> None:
+    import json
+    if (video is None) == (folder is None):
+        typer.echo("Informe exatamente uma opção: --video ou --pasta.", err=True)
+        raise typer.Exit(code=2)
+    if video is not None:
+        paths = [video]
+    else:
+        if not folder.is_dir():
+            typer.echo(f"Pasta não encontrada: {folder}", err=True)
+            raise typer.Exit(code=2)
+        paths = sorted(path for path in folder.rglob("*") if path.is_file() and path.suffix.lower() in {".mp4", ".avi", ".mov", ".mkv", ".webm"})
+        if not paths:
+            typer.echo("A pasta não contém vídeos suportados.", err=True)
+            raise typer.Exit(code=2)
+    try:
+        results = predict_activity_paths(paths, PROJECT_ROOT, model_path)
+        if output is not None:
+            if output.exists():
+                raise FileExistsError(f"A saída já existe: {output}")
+            output.parent.mkdir(parents=True, exist_ok=True)
+            with output.open("x", encoding="utf-8") as stream:
+                for item in results:
+                    stream.write(json.dumps(item, ensure_ascii=False) + "\n")
+    except (OSError, ValueError, RuntimeError) as exc:
+        typer.echo(f"Falha na validação experimental: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    for item in results:
+        typer.echo(f"{item['activity_status']} — {item['video']}")
+        if item.get("probability_preliminary_sign_activity_uncalibrated") is not None:
+            typer.echo(f"Probabilidade não calibrada: {item['probability_preliminary_sign_activity_uncalibrated']:.4f}; pose detectada em {item.get('diagnostics', {}).get('pose_frame_coverage', 0):.1%} dos frames.")
+        if item.get("reason"):
+            typer.echo(f"Motivo: {item['reason']}")
+    if output:
+        typer.echo(f"Relatório JSONL: {output}")
+    typer.echo("Escopo: detecção experimental de atividade visível; não identifica Libras nem aprova tradução gloss-free.")
 
 @reference_app.command("validate", help="Valida estruturalmente um arquivo de referências humanas sem acessar vídeos.")
 def validate_annotation_references(
