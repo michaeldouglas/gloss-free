@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import sys
 from pathlib import Path
 
 import typer
@@ -19,9 +20,18 @@ from .metadata_validation import DEFAULT_FPS_TOLERANCE, validate_dataset
 from .model.experiment import predict_directory, predict_video, run_experiment
 from .activity_data import build_source_inventory, save_inventory
 from .model.activity_detector import extract_inventory_features, predict_activity_paths, train_activity_adapter
+from .model.activity_generalization import run_activity_generalization
 from .model.robustness import run_robustness_experiment
 from .video_readiness import inspect_video
 from .vlibrasil_publication import finalize_vlibrasil
+
+if sys.platform == "win32":
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            try:
+                _stream.reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
 
 DATASET_CHOICES = (*DATASETS, "all")
 console = Console()
@@ -186,6 +196,29 @@ def train_signing_activity(
         typer.echo(f"Model card: {result['model_card']}")
     typer.echo("Sem FPR/FNR de referência humana; esta etapa não identifica Libras ou prontidão gloss-free.")
 
+
+@model_app.command("avaliar-generalizacao", help="Compara o detector por grupos de sinalizadores sem promover pesos nem decidir prontidão.")
+def evaluate_activity_generalization(
+    features: Path = typer.Option(..., "--features", help="CSV de features v2 já processadas."),
+    inventory: Path = typer.Option(..., "--inventario", help="CSV do inventário congelado que originou as features."),
+    baseline: Path = typer.Option(..., "--modelo-base", help="Pesos do detector full-v2 de referência."),
+    run_id: str | None = typer.Option(None, "--run-id", help="Identificador novo para os artefatos desta execução."),
+    output: Path | None = typer.Option(None, "--saida", help="Diretório novo em processed; não sobrescreve saídas."),
+) -> None:
+    from datetime import datetime, timezone
+    selected_run = run_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    try:
+        result = run_activity_generalization(features, inventory, baseline, PROJECT_ROOT, run_id=selected_run, output_dir=output)
+    except (OSError, ValueError, RuntimeError) as exc:
+        typer.echo(f"Falha na auditoria de generalização: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    report = result["summary"]
+    typer.echo("Comparação experimental concluída; nenhum modelo foi promovido.")
+    typer.echo(f"Grupos de sinalizadores avaliados: {len(report['folds'])}; nenhum dado bruto foi lido ou alterado.")
+    typer.echo(f"Pesos candidatos: {result['candidate']}")
+    typer.echo(f"Relatório: {result['report']}\nPredições: {result['predictions']}\nManifesto: {result['manifest']}")
+    typer.echo("Erros são condicionais a rótulos positivos preliminares e candidatos negativos fracos; probabilidades não calibradas.")
+    typer.echo("Não identifica Libras, não valida alvos textuais e não decide prontidão gloss-free.")
 
 @model_app.command("validar", help="Evidência experimental de atividade de sinalização em um vídeo ou pasta; não decide prontidão de dataset.")
 def validate_signing_activity(
@@ -627,3 +660,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+
+
+

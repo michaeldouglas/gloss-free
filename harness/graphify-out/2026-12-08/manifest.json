@@ -2382,27 +2382,27 @@
     "semantic_hash": ""
   },
   "artifacts/architecture/architecture-refresh.json": {
-    "mtime": 1796736706.559352,
-    "seen": 1796736854.6051726,
-    "ast_hash": "5dc5417a81df9d98f11e4a3e18a86b8b",
+    "mtime": 1796736952.2559302,
+    "seen": 1796737120.7354944,
+    "ast_hash": "70b0744e880b37259dd6128f4bc50a01",
     "semantic_hash": ""
   },
   "artifacts/architecture/html/libras-data-pipeline.browser-check.json": {
-    "mtime": 1796736705.2947426,
-    "seen": 1796736854.6051812,
-    "ast_hash": "f31544e9c9f472003bb5981450a87b0d",
+    "mtime": 1796736951.4660304,
+    "seen": 1796737120.7355018,
+    "ast_hash": "371336ba87ff4135c66a5cd4ac9f3c2d",
     "semantic_hash": ""
   },
   "artifacts/architecture/html/libras-data-pipeline.delivery.json": {
-    "mtime": 1796736611.1009648,
-    "seen": 1796736854.6051857,
-    "ast_hash": "fc75ec8d9bd41bcdf2d093f3a66e9d8a",
+    "mtime": 1796736858.6977742,
+    "seen": 1796737120.7355056,
+    "ast_hash": "4996685bb3b65a21443aeaef7694b07e",
     "semantic_hash": ""
   },
   "artifacts/architecture/html/libras-data-pipeline.finalize.json": {
-    "mtime": 1796736705.6728442,
-    "seen": 1796736854.605194,
-    "ast_hash": "f38382d15013f6368307470504565fe0",
+    "mtime": 1796736951.7171032,
+    "seen": 1796737120.735513,
+    "ast_hash": "4eca9abffbed14458d5b6c6ae96fcbdb",
     "semantic_hash": ""
   },
   "artifacts/architecture/html/libras-data-pipeline.review-2/libras-data-pipeline.finalize-summary.json": {
@@ -4584,9 +4584,9 @@
     "semantic_hash": ""
   },
   "artifacts/architecture/html/libras-data-pipeline.finalize-summary.json": {
-    "mtime": 1796736706.0964139,
-    "seen": 1796736854.60519,
-    "ast_hash": "e282fde644c0309e1cc1d25c43cec6f5",
+    "mtime": 1796736951.972818,
+    "seen": 1796737120.7355099,
+    "ast_hash": "84001065a11a8beec6d92e66f3a1a8fa",
     "semantic_hash": ""
   },
   "specs/005-gloss-free-dataset-readiness/evidence-map.md": {
@@ -4962,15 +4962,21 @@
     "semantic_hash": ""
   },
   "specs/011-signing-activity-detector/tasks.md": {
-    "mtime": 1796736547.6002247,
-    "seen": 1796736605.5904758,
-    "ast_hash": "ff253409f188e99b6a1898019548a27a",
+    "mtime": 1796737161.0037537,
+    "seen": 1796737476.7227993,
+    "ast_hash": "d8465ffa5812a30db2c7c7be6f5ca0ab",
     "semantic_hash": ""
   },
   "artifacts/architecture/html/libras-data-pipeline.html": {
-    "mtime": 1796736610.663119,
-    "seen": 1796736854.827067,
+    "mtime": 1796736858.33633,
+    "seen": 1796737120.9454556,
     "ast_hash": "b42117b1a1dc761efa0d4fe58471615b",
+    "semantic_hash": ""
+  },
+  "artifacts/reports/executions/feature011-signing-activity-detector-closeout-2026-12-06.md": {
+    "mtime": 1796737161.0123448,
+    "seen": 1796737476.6787276,
+    "ast_hash": "e6b845cc4bd3327ae3139dbebf3c5c32",
     "semantic_hash": ""
   },
   ".agents/skills/archify/package-lock.json": {
