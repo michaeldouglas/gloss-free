@@ -220,14 +220,16 @@ def evaluate_activity_generalization(
     typer.echo("Erros são condicionais a rótulos positivos preliminares e candidatos negativos fracos; probabilidades não calibradas.")
     typer.echo("Não identifica Libras, não valida alvos textuais e não decide prontidão gloss-free.")
 
-@model_app.command("validar", help="Evidência experimental de atividade de sinalização em um vídeo ou pasta; não decide prontidão de dataset.")
+@model_app.command("validar", help="Avalia evidências híbridas de um vídeo ou pasta; resultados seguem experimentais quando faltam referências validadas.")
 def validate_signing_activity(
     video: Path | None = typer.Option(None, "--video", help="Caminho de um vídeo."),
     folder: Path | None = typer.Option(None, "--pasta", help="Pasta processada recursivamente."),
     model_path: Path | None = typer.Option(None, "--modelo", help="Pesos experimentais em app/model/."),
-    output: Path | None = typer.Option(None, "--saida", help="JSONL opcional; não sobrescreve saída existente."),
+    output: Path | None = typer.Option(None, "--saida", help="JSONL derivado; não sobrescreve saída existente."),
+    task_profile: Path | None = typer.Option(None, "--perfil-tarefa", help="Perfil JSON que declara finalidade e requisitos da tarefa."),
+    references: Path | None = typer.Option(None, "--referencias", help="Troca JSONL de referências humanas; exige revisão especializada."),
+    visual_candidates: bool = typer.Option(False, "--visuais", help="Inclui medições candidatas de blur e luminância; não são thresholds de prontidão."),
 ) -> None:
-    import json
     if (video is None) == (folder is None):
         typer.echo("Informe exatamente uma opção: --video ou --pasta.", err=True)
         raise typer.Exit(code=2)
@@ -237,31 +239,43 @@ def validate_signing_activity(
         if not folder.is_dir():
             typer.echo(f"Pasta não encontrada: {folder}", err=True)
             raise typer.Exit(code=2)
-        paths = sorted(path for path in folder.rglob("*") if path.is_file() and path.suffix.lower() in {".mp4", ".avi", ".mov", ".mkv", ".webm"})
+        paths = sorted(
+            (path for path in folder.rglob("*") if path.is_file() and path.suffix.lower() in {".mp4", ".avi", ".mov", ".mkv", ".webm"}),
+            key=lambda path: path.as_posix().casefold(),
+        )
         if not paths:
             typer.echo("A pasta não contém vídeos suportados.", err=True)
             raise typer.Exit(code=2)
     try:
-        results = predict_activity_paths(paths, PROJECT_ROOT, model_path)
-        if output is not None:
-            if output.exists():
-                raise FileExistsError(f"A saída já existe: {output}")
-            output.parent.mkdir(parents=True, exist_ok=True)
-            with output.open("x", encoding="utf-8") as stream:
-                for item in results:
-                    stream.write(json.dumps(item, ensure_ascii=False) + "\n")
-    except (OSError, ValueError, RuntimeError) as exc:
-        typer.echo(f"Falha na validação experimental: {exc}", err=True)
+        from .readiness_assessment import run_hybrid_assessment
+        result = run_hybrid_assessment(
+            paths,
+            PROJECT_ROOT,
+            task_profile_path=task_profile,
+            reference_path=references,
+            model_path=model_path,
+            output_path=output,
+            visual_candidates=visual_candidates,
+        )
+    except (FileNotFoundError, FileExistsError, PermissionError, OSError, ValueError, RuntimeError) as exc:
+        typer.echo(f"Falha na avaliação híbrida: {exc}", err=True)
         raise typer.Exit(code=1) from exc
-    for item in results:
-        typer.echo(f"{item['activity_status']} — {item['video']}")
-        if item.get("probability_preliminary_sign_activity_uncalibrated") is not None:
-            typer.echo(f"Probabilidade não calibrada: {item['probability_preliminary_sign_activity_uncalibrated']:.4f}; pose detectada em {item.get('diagnostics', {}).get('pose_frame_coverage', 0):.1%} dos frames.")
-        if item.get("reason"):
-            typer.echo(f"Motivo: {item['reason']}")
-    if output:
-        typer.echo(f"Relatório JSONL: {output}")
-    typer.echo("Escopo: detecção experimental de atividade visível; não identifica Libras nem aprova tradução gloss-free.")
+
+    for item in result["results"]:
+        typer.echo(f"{item['decision_pt']} — {item.get('source', {}).get('path', 'vídeo sem caminho')}")
+        activity = item.get("activity_prediction", {})
+        if activity.get("activity_status"):
+            typer.echo(f"Atividade: {activity['activity_status']} (evidência experimental)")
+        for recommendation in item.get("recommendations", []):
+            typer.echo(f"Recomendação: {recommendation}")
+    counts = result["decision_counts"]
+    typer.echo(
+        "Resumo: "
+        f"ACEITO {counts['ACCEPTED']}; REVISÃO NECESSÁRIA {counts['REVIEW_REQUIRED']}; "
+        f"REJEITADO {counts['REJECTED']}; EVIDÊNCIAS INSUFICIENTES {counts['INSUFFICIENT_EVIDENCE']}."
+    )
+    typer.echo(f"Relatório JSONL: {result['output']}")
+    typer.echo("A atividade não identifica Libras; ausências de evidência não são convertidas em aprovação. Sem score, pesos ou thresholds.")
 
 @reference_app.command("validate", help="Valida estruturalmente um arquivo de referências humanas sem acessar vídeos.")
 def validate_annotation_references(

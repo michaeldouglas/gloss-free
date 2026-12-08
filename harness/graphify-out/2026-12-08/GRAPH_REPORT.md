@@ -1,17 +1,17 @@
 # Graph Report - harness  (2026-12-08)
 
 ## Corpus Check
-- 801 files · ~2,153,091 words
+- 816 files · ~2,163,314 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 143 file(s) not represented in the graph (top: .csv 48, .woff 20, .ttf 20)
 
 ## Summary
-- 17067 nodes · 60140 edges · 551 communities (477 shown, 74 thin omitted)
-- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 8167 edges (avg confidence: 0.85)
+- 17181 nodes · 60243 edges · 564 communities (489 shown, 75 thin omitted)
+- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 8168 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `33c7034d`
+- Built from commit: `6fc0cde1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,8 +24,8 @@
 - classDiagram-v2-K6ZTA64I-Cr8vKybp.js
 - index-iXOycd7m.js
 - "../../node_modules/.pnpm/elkjs@0.9.3/node_modules/elkjs/lib/elk.bundled.js"
-- _r
-- render-architecture.mjs
+- w
+- render-waterfall.mjs
 - shortcuts-DNVANo7H.js
 - chunk-6NZQATR6-DvoMvPU_.js
 - _r
@@ -51,12 +51,12 @@
 - brand-marks.mjs
 - vy
 - check-render-output.mjs
-- workflow-compiler.mjs
+- workflow-v2.mjs
 - render-erd.mjs
 - diagram-5JPMMYFP-DJ2Ej2SN.js
 - SlideWrapper-kXUqpAiV.js
 - connectSSE
-- o
+- b
 - stateDiagram-v2-MYRXERYP-BFCpBCKR.js
 - tn
 - dehydrateAstNode
@@ -72,13 +72,13 @@
 - $n
 - fn
 - atomic-output.mjs
-- render-sequence.mjs
+- render-lifecycle.mjs
 - metadata_validation.py
 - M
 - design_system.py
 - update
 - modern-screenshot.umd.js
-- render-lifecycle.mjs
+- render-architecture.mjs
 - validate_data.py
 - finalize.mjs
 - initPageChat
@@ -91,9 +91,9 @@
 - applyEditing
 - sequenceDiagram-HDG3M3BC-C-XH1nJC.js
 - visual-check.mjs
-- cose-bilkent-7SFLS5CW--3U2wuqy.js
+- architectureDiagram-X7FUPT5M-COs9MoIY.js
 - Handle `generate`
-- _t
+- ent
 - chunk-LJKG65JO-Cw2eiejW.js
 - peekChar
 - sankeyDiagram-KZ7VQICK-Du2Lcx6L.js
@@ -114,13 +114,13 @@
 - katex-SWIXSOGD-RbLBhLZk.js
 - Feature Specification: Etapa 3 — Gloss-Free Dataset Readiness Assessment
 - L4LY553T.js
-- classDiagram-v2-K6ZTA64I-Cr8vKybp.js
+- St
 - path-semantics.mjs
-- render-waterfall.mjs
-- ref_node_fs
-- render-architecture.mjs
-- chunk-LJKG65JO-Cw2eiejW.js
-- vennDiagram-UQOODVD3-Zam_uJrZ.js
+- Implementation Plan: Activity Detector Source and Signer Generalization Audit
+- hooks.test.ts
+- authoring-contract.md
+- prepare-presentation-release.ts
+- c4Diagram-IZYMEATF-DoHdvIX7.js
 - pandas
 - handleManualEditActivity
 - argparse
@@ -128,15 +128,15 @@
 - Effect Sizes and Power Analysis
 - enableRecording
 - quadrantDiagram-2IDJRW6B-CTnr6__e.js
-- ds
+- cu
 - live.md
 - slidev/SKILL.md
 - core.py
-- blt
+- ri
 - Literature Review (ML / Statistics)
 - Statistical Reporting Standards
 - Implementation Plan: Experimental Isolated-Sign Classifier
-- generate-brand-marks.mjs
+- archify/package.json
 - $impeccable hooks
 - t
 - Session Management Best Practices
@@ -145,19 +145,19 @@
 - gv
 - Implementation Plan: Signing Activity and Content Confounder Detector
 - Implementation Plan: Validar Metadados Técnicos de Vídeo
-- Workflow Renderer
+- Entity-Relationship Renderer
 - Session Handoff Protocol
 - Tasks: Visual Video Evidence for Readiness
 - spec-kit.ts
-- build-showroom.ts
+- Feature 012 — Activity Detector Source and Signer Generalization Audit
 - annotation_reference.py
-- Exploratory Data Analysis
+- Tasks: Activity Detector Source and Signer Generalization Audit
 - 4. Detection Passes (Token-Efficient Analysis)
-- v
+- ad
 - register
 - Implementation Plan: Deterministic Readiness Preflight for Libras Videos
 - "../../node_modules/.pnpm/vscode-languageserver-types@3.18.4/node_modules/vscode-languageserver-types/lib/esm/main.js"
-- Hb
+- jb
 - route-quality.mjs
 - 1. Comparing Groups
 - Per-Slide Frontmatter
@@ -179,27 +179,27 @@
 - Tasks: [FEATURE NAME]
 - 42UTT654.js
 - arxiv_search.py
-- parseExplainer
-- Responsive Design
+- General Scientific Formats and EDA Rigor
+- impeccable/SKILL.md
 - validate_review_pack.py
 - hh
-- sn
+- createWorkflowLaneGeometry
 - Common Cognitive Load Violations
-- getNode
+- iterator
 - checkIsTarget
 - Implementation Plan: Padronizar Aprovação de Slug
 - reader.js
-- atLeastOneInternal
+- Extract Flow
 - citation_tracker.py
 - "../../node_modules/.pnpm/vscode-jsonrpc@9.0.3/node_modules/vscode-jsonrpc/lib/common/is.js"
 - mountSvelteComponentVariant
-- speckit-analyze/SKILL.md
+- Comark Syntax
 - visualizations.py
-- chunk-WA6RL3DZ-CFmO6ptS.js
+- Generate Report
 - CliTests
 - Analytics and Data Analysis
 - n
-- speckit-plan/SKILL.md
+- Research: Signer and Source Generalization Audit
 - interface
 - interface
 - qt
@@ -216,8 +216,8 @@
 - interface
 - benchmark_results
 - interface
-- "../../node_modules/.pnpm/layout-base@2.0.1/node_modules/layout-base/layout-base.js"
-- an
+- vennDiagram-UQOODVD3-Zam_uJrZ.js
+- classDiagram-v2-K6ZTA64I-Cr8vKybp.js
 - actOnAgentTarget
 - read_openvino_docs.py
 - fetch
@@ -233,24 +233,24 @@
 - createLiveBrowserSessionState
 - paper_context_artifacts.py
 - statuskit
-- iOS platform
+- build-showroom.ts
 - Research: Visual Video Evidence for Readiness
 - "../../node_modules/.pnpm/vscode-jsonrpc@9.0.3/node_modules/vscode-jsonrpc/lib/common/messages.js"
 - Code Groups
-- hs
+- check.mjs
 - Ha
-- impeccable/SKILL.md
+- Operate mode depth (and Read notes)
 - Research: Synthetic Visual Robustness and Candidate Data Sources
 - project-inventory.ts
 - Y
-- open-artifact.mjs
+- getNode
 - presentations/package.json
-- collectValue
+- Implementation Plan: Hybrid Gloss-Free Readiness Evidence Integration
 - Readiness Contract — Gloss-Free Dataset Readiness Assessment
 - Authoring contract
 - Implementation Plan: Etapa 2 — Caracterização estatística e análise exploratória dos datasets
 - Etapa 2 — saneamento documental e proveniência
-- t
+- Mermaid Diagrams
 - Protocolo de referência e avaliação — Sign Language Content Validity
 - VS Code Extension
 - data-storytelling — detailed patterns and worked examples
@@ -261,13 +261,13 @@
 - Litreview — Academic Literature Orientation
 - Vt
 - UI/UX Pro Max - Design Intelligence
-- animate.md
+- parseExplainer
 - EJ5KOXYD.js
 - chunk-UETRLHRR-DkQUTw0g.js
 - Tasks: Human Reference Intake for Readiness Evaluation
 - Video Processing Docker
 - Global Layers
-- Ge
+- create-new-feature.ts
 - Tasks: Synthetic Visual Robustness Experiment
 - Exploratory Data Analysis Report
 - portable-path.mjs
@@ -279,7 +279,7 @@
 - Feature Reference
 - subruleInternal
 - document.md
-- browser-check.mjs
+- Data Model: Activity Detector Generalization Audit
 - Quickstart — Etapa 2 EDA
 - Microscopy and Scientific Imaging Formats
 - CatalogSummaryLineEndingsTest
@@ -290,26 +290,26 @@
 - Headmatter Configuration
 - Execution Steps
 - CatalogRefreshTest
-- p
+- PipeCdp
 - Feature 006 — Deterministic Video Preflight Closeout
 - Etapa 3 — closeout documental interno
-- Android platform
+- project-venv-policy.ts
 - IsolatedSignCliTests
 - Generate Combined Critique Report
-- ts
+- scripts
 - Proteomics and Metabolomics Formats
-- createLinkingError
+- z
 - Statistical Analysis
-- speckit-checklist/SKILL.md
+- Recording
 - Tasks: Deterministic Readiness Preflight for Libras Videos
-- Navigation Direction Variants
+- Frontmatter Merging
 - PlantUML Diagrams
 - Research: HMDB51 and Experimental Sign Activity Detection
-- geometry.mjs
+- workflow-compiler.mjs
 - expandOnce
 - Slide Scope Styles
 - Tasks: Experimental Isolated-Sign Classifier
-- bt
+- animate.md
 - Click Markers
 - Persona-Based Design Testing
 - Impeccable Asset Producer
@@ -325,7 +325,7 @@
 - scenarios.mjs
 - Example Report Templates
 - Explainer authoring
-- validate_coverage_questions
+- 012-activity-generalization-audit/quickstart.md
 - Matriz das dez dimensões
 - Feature 011 — Signing Activity Detector Closeout
 - Contract: Synthetic Visual Robustness Experiment
@@ -358,12 +358,12 @@
 - Slidev Markdown Syntax
 - Contract: Per-Video Readiness JSON
 - 2026-10-25-baseline/slides.md
-- Presenter Timer
+- generate-brand-marks.mjs
 - Standards
 - TestStackFlagWithDesignSystem
 - Power Analysis
-- ul
-- Zoom Slides
+- ts
+- speckit-analyze/SKILL.md
 - Research Notes — Deterministic Video Readiness Preflight
 - libras-translation
 - 010-synthetic-visual-robustness/quickstart.md
@@ -387,20 +387,20 @@
 - Core Principles
 - Data Model: Validar Metadados Técnicos de Vídeo
 - Contract: Human Reference Annotation JSONL
-- Diagnostic Scan
-- Integrated Editor
+- s
+- subruleInternal
 - kn
 - Cognitive Load Assessment
 - New visual work
 - Rough Markers
-- Notes Auto Ruby
+- generate-validators.mjs
 - Research: Human Reference Intake
-- Slot Sugar for Layouts
+- speckit-plan/SKILL.md
 - Tasks: Signing Activity and Content Confounder Detector
 - Protocolo experimental futuro — validador híbrido de readiness
 - Init flow
-- enqueue
-- isSubtype
+- build-presentations.ts
+- Tasks: Hybrid Gloss-Free Readiness Evidence Integration
 - Supplemental Gap Search
 - Framework Selection — PICO, SPIDER, Decomposition, Hybrid
 - Session Protocol
@@ -411,37 +411,37 @@
 - Quickstart: Validar Metadados Técnicos de Vídeo
 - 009-isolated-sign-classifier/quickstart.md
 - Quickstart: Human Reference Intake
-- Code Block Max Height
+- Responsive Design
 - Monaco Editor
 - Parte 2 — Mapa documental de evidências para métricas candidatas
 - Parte 5 — Leakage e protocolo de generalização
 - Parte 7 — Framework contextual de decisão
 - Design Engineering
 - Implementation Plan: Etapa 3 — Gloss-Free Dataset Readiness Assessment
-- speckit-clarify/SKILL.md
+- verify-harness.ts
 - Parte 1 — Definição operacional preliminar das dimensões
 - Prose Hygiene (no AI tells)
-- P
+- collectValue
 - Impeccable Finish Reviewer
 - Subagente coordenador de revisão de literatura
 - Implementation Plan: [FEATURE]
 - Entidades
 - Quickstart: Estruturar Projeto App
-- Data Model: Synthetic Visual Robustness Experiment
-- ft
+- Component Building Principles
+- speckit-checklist/SKILL.md
 - stage1_review.py
 - Data Model: Signing Activity Detector
 - LaTeX
-- G
+- ch
 - Importing Slides
 - Parte 3 — Readiness para representação visual
 - Parte 6 — Perfil de compatibilidade multimodal
 - Quickstart: Visual Video Evidence
 - Contract: Experimental Signing Activity Detector
 - Shape
-- lt
+- getCurrFollowKey
 - Search Strategy
-- Line Highlighting
+- resume.ts
 - TestMetricMath
 - Adversarial Literature Checklist
 - Search Strategy Template
@@ -454,15 +454,28 @@
 - package.json
 - Decisões
 - Research: Validar Metadados Técnicos de Vídeo
+- speckit-clarify/SKILL.md
+- Data Model: Synthetic Visual Robustness Experiment
+- Slot Sugar for Layouts
+- sizeCapture-AUIHAOQW-CuTwJ45p.js
+- Contract: Hybrid Readiness Assessment
+- Research: Hybrid Readiness Evidence Integration
 - Third-party notices
 - Frontend Design
 - Generate Report
+- Open Graph Image
+- Line Highlighting
+- Code Block Max Height
 - Impeccable Manual Edit Applier
 - live-browser-ignores.js
+- Navigation Direction Variants
 - Session Handoff Protocol
 - Domain Adapters
 - PRISMA 2020 Core Checklist (Operational)
 - Literature Discovery and Recall Assurance Contract
+- Jt
+- ro
+- 013-hybrid-readiness-integration/quickstart.md
 - PDF Translation Coordinator
 - Harness da dissertação
 - Quickstart de Validação: Padronizar Aprovação de Slug
@@ -550,91 +563,91 @@
 ## Import Cycles
 - None detected.
 
-## Communities (551 total, 74 thin omitted)
+## Communities (564 total, 75 thin omitted)
 
 ### Community 0 - "elk-V4PLJRSU-BPyaOoU3.js"
-Cohesion: 0.05
-Nodes (67): At(), Et(), Qe(), Rt(), St(), Ut(), Ee(), Ze() (+59 more)
+Cohesion: 0.04
+Nodes (78): At(), Et(), Mt(), Qe(), Rt(), St(), Ut(), bt() (+70 more)
 
 ### Community 1 - "shiki-DSwSl4kt.js"
 Cohesion: 0.01
-Nodes (402): qd(), _a(), aa(), ac(), activated(), $_addEventListeners(), Ae(), af() (+394 more)
+Nodes (410): Directive reference, qd(), limit(), _a(), aa(), ac(), activated(), $_addEventListeners() (+402 more)
 
 ### Community 2 - "chunk-OHNBJXQ2-DaDYlfgg.js"
 Cohesion: 0.01
-Nodes (299): Breakpoints: Content-Driven, Text Overflow & Wrapping, $a(), Cs(), Ea(), El(), Kl(), Za() (+291 more)
+Nodes (256): Breakpoints: Content-Driven, Text Overflow & Wrapping, $a(), Ea(), El(), Kl(), Za(), Ls() (+248 more)
 
 ### Community 3 - "chunk-II7VFZ6N-DAmTOYV2.js"
 Cohesion: 0.01
-Nodes (148): addDocument(), addEntry(), addHiddenNodes(), am(), appendChild(), appendChildren(), AT_LEAST_ONE_SEP(), AT_LEAST_ONE_SEP1() (+140 more)
+Nodes (149): addDocument(), addEntry(), addHiddenNodes(), am(), appendChild(), appendChildren(), AT_LEAST_ONE(), AT_LEAST_ONE1() (+141 more)
 
 ### Community 4 - "vue-Cc_VwK2l.js"
 Cohesion: 0.03
-Nodes (223): Mn(), bi(), Eo(), io(), jo(), lt(), na(), ni() (+215 more)
+Nodes (208): Mn(), Eo(), jo(), lt(), ni(), no(), Pa(), sc() (+200 more)
 
 ### Community 5 - "classDiagram-v2-K6ZTA64I-Cr8vKybp.js"
 Cohesion: 0.02
-Nodes (109): clear(), constructor(), fe(), ge(), getConfig(), getConfigField(), getDataStructures(), getNode() (+101 more)
+Nodes (92): de(), fe(), he(), J(), me(), pe(), q(), v() (+84 more)
 
 ### Community 6 - "index-iXOycd7m.js"
 Cohesion: 0.02
-Nodes (200): Only animate transform and opacity, The frontmatter: token schema, _a(), add(), addIn(), Ai(), Ao(), arc() (+192 more)
+Nodes (185): Only animate transform and opacity, The frontmatter: token schema, _a(), add(), addIn(), Ai(), Ao(), arc() (+177 more)
 
 ### Community 7 - ""../../node_modules/.pnpm/elkjs@0.9.3/node_modules/elkjs/lib/elk.bundled.js""
 Cohesion: 0.02
-Nodes (516): Z(), "../../node_modules/.pnpm/elkjs@0.9.3/node_modules/elkjs/lib/elk.bundled.js"(), _6e(), a2e(), a8e(), aa(), ace(), ade() (+508 more)
+Nodes (529): Schema lookup, Z(), "../../node_modules/.pnpm/elkjs@0.9.3/node_modules/elkjs/lib/elk.bundled.js"(), _0e(), _3e(), a2e(), a3e(), a8e() (+521 more)
 
-### Community 8 - "_r"
-Cohesion: 0.05
-Nodes (224): aat(), adt(), ai(), ak(), aot(), ape(), b0e(), b2e() (+216 more)
-
-### Community 9 - "render-architecture.mjs"
+### Community 8 - "w"
 Cohesion: 0.04
-Nodes (142): componentContext(), renderBoundaryFrame(), renderBoundaryLabel(), renderComponent(), renderConnectionLabel(), renderConnectionPath(), renderSvg(), renderRelationshipLabel() (+134 more)
+Nodes (305): Tf(), _1e(), _8e(), aat(), ab(), aft(), ak(), an() (+297 more)
+
+### Community 9 - "render-waterfall.mjs"
+Cohesion: 0.05
+Nodes (45): axisLabels, byId, children, cliArgs, details, { diagram: wf, template, outPath, sourceEvidence }, __dirname, footprint (+37 more)
 
 ### Community 10 - "shortcuts-DNVANo7H.js"
 Cohesion: 0.04
-Nodes (72): Dr(), vt(), Gn(), Ja(), Tn(), r(), o(), a() (+64 more)
+Nodes (75): Dr(), vt(), Wt(), so(), Gn(), Ja(), a(), i() (+67 more)
 
 ### Community 11 - "chunk-6NZQATR6-DvoMvPU_.js"
 Cohesion: 0.01
-Nodes (42): As(), Bc(), children(), Cl(), De(), Ec(), edge(), Eu() (+34 more)
+Nodes (64): As(), Au(), Bc(), bd(), children(), Cl(), constructor(), De() (+56 more)
 
 ### Community 12 - "_r"
-Cohesion: 0.05
-Nodes (310): _0e(), _5e(), _7e(), a1e(), a5e(), a9e(), abe(), act() (+302 more)
+Cohesion: 0.04
+Nodes (324): _5e(), _7e(), a0e(), a5e(), a9e(), act(), adt(), aet() (+316 more)
 
 ### Community 13 - "usecaseDiagram-WIC6AC6W-eKah0XPF.js"
 Cohesion: 0.02
-Nodes (82): Jn(), AT_LEAST_ONE(), AT_LEAST_ONE1(), AT_LEAST_ONE2(), AT_LEAST_ONE3(), AT_LEAST_ONE4(), AT_LEAST_ONE5(), AT_LEAST_ONE6() (+74 more)
+Nodes (78): AT_LEAST_ONE(), AT_LEAST_ONE1(), AT_LEAST_ONE2(), AT_LEAST_ONE3(), AT_LEAST_ONE4(), AT_LEAST_ONE5(), AT_LEAST_ONE6(), AT_LEAST_ONE7() (+70 more)
 
 ### Community 14 - "n"
-Cohesion: 0.03
-Nodes (87): a(), ao(), awaitBuilderState(), awaitDocumentState(), bo(), checkSourceFrameTypes(), Co(), constructor() (+79 more)
+Cohesion: 0.04
+Nodes (71): a(), awaitBuilderState(), awaitDocumentState(), bo(), checkSourceFrameTypes(), Co(), constructor(), Ef() (+63 more)
 
 ### Community 15 - "Delivery contract"
-Cohesion: 0.06
-Nodes (32): Architecture layout repair, Choose the repair scope, One coherent repair, Authoring defaults, Composition and meaning, Evidence and schema, Layout and routing, Presentation and modes (+24 more)
+Cohesion: 0.08
+Nodes (25): Architecture layout repair, Choose the repair scope, One coherent repair, A new candidate at an existing output path, Automated browser evidence, Delivery contract, Failed finalize and candidate repair, Handoff receipt (+17 more)
 
 ### Community 16 - "live-browser.js"
 Cohesion: 0.03
 Nodes (133): agentHasWorkInFlight(), applyGlobalBarLabelState(), applyLiveBarPreference(), applyParamDefaults(), applyParamValue(), applyPlaceholderSizingStyles(), applySavedParamValues(), averageRgb01() (+125 more)
 
 ### Community 17 - "a"
-Cohesion: 0.03
-Nodes (182): a(), ag(), age(), are(), ase(), au(), av(), az() (+174 more)
+Cohesion: 0.02
+Nodes (327): a(), a4e(), a6e(), a7e(), ac(), ae(), af(), ag() (+319 more)
 
 ### Community 18 - "t"
-Cohesion: 0.07
-Nodes (72): ds(), fc(), u(), ko(), nt(), Qn(), tt(), Wt() (+64 more)
+Cohesion: 0.08
+Nodes (65): ds(), fc(), u(), ko(), nt(), Qn(), tt(), Xr() (+57 more)
 
 ### Community 19 - "compileWorkflowInternal"
 Cohesion: 0.05
-Nodes (127): throwDiagnosticError(), withDiagnosticRecordingSuppressed(), workflow(), anchor(), collinearForward(), crossProduct(), isFinitePoint(), joinRoutePoints() (+119 more)
+Nodes (121): workflow(), anchor(), joinRoutePoints(), pointRectDistance(), segmentRectClearance(), variantAccent(), compileWorkflowInternal(), absoluteGeometrySizingDiagnostic() (+113 more)
 
 ### Community 20 - "chunk-PIRVTUE5-DxeGTFAp.js"
-Cohesion: 0.05
-Nodes (57): pe(), Ge(), i(), insert(), n(), Qe(), r(), t() (+49 more)
+Cohesion: 0.04
+Nodes (86): A(), d(), el(), f(), gu(), h(), Hl(), c() (+78 more)
 
 ### Community 21 - "archify.mjs"
 Cohesion: 0.06
@@ -645,40 +658,40 @@ Cohesion: 0.06
 Nodes (111): acquireOperation(), assertBoundedRegularFile(), assertCacheTargetAbsent(), assertRenameableCacheEntry(), assertSafeCacheEntry(), assertSafeDirectory(), assertSafeRegularFile(), cacheMkdir() (+103 more)
 
 ### Community 23 - "dagre-WMVPSHVI-CFMM0grN.js"
-Cohesion: 0.04
-Nodes (103): ac(), B(), $c(), f(), a(), H(), $i(), Kt() (+95 more)
+Cohesion: 0.03
+Nodes (117): ac(), B(), $c(), f(), a(), H(), $i(), Kt() (+109 more)
 
 ### Community 24 - "render-class.mjs"
-Cohesion: 0.04
-Nodes (79): attributeText(), autoViewBox(), bands, buildLayoutReport(), busGroups, busPaths, cliArgs, compartments() (+71 more)
+Cohesion: 0.05
+Nodes (58): attributeText(), autoViewBox(), bands, busGroups, busPaths, busRouteConflict(), cliArgs, compartments() (+50 more)
 
 ### Community 26 - "generated-validators.mjs"
 Cohesion: 0.03
 Nodes (114): func3(), pattern10, pattern11, pattern12, pattern13, pattern133, pattern14, pattern15 (+106 more)
 
 ### Community 27 - "swimlanes-7KI25NP3-B2B6gYJ_.js"
-Cohesion: 0.08
-Nodes (103): Jt(), bc(), K(), V(), A(), ae(), an(), At() (+95 more)
+Cohesion: 0.09
+Nodes (98): H(), K(), V(), A(), ae(), an(), At(), b() (+90 more)
 
 ### Community 28 - "visit"
-Cohesion: 0.04
-Nodes (88): Notebook Structure, accDescrStatement(), accTitleStatement(), actorDeclarationOnly(), actorDraft(), actorItem(), actorName(), actorOccurrence() (+80 more)
+Cohesion: 0.05
+Nodes (86): accDescrStatement(), accTitleStatement(), actorDeclarationOnly(), actorDraft(), actorItem(), actorName(), actorOccurrence(), actorStatement() (+78 more)
 
 ### Community 29 - "enableRecording"
 Cohesion: 0.08
-Nodes (29): atLeastOneInternalRecord(), atLeastOneSepFirstInternalRecord(), ba(), buildDuplicateFoundError(), buildEmptyRepetitionError(), computeLookaheadFunc(), consumeInternalRecord(), dc() (+21 more)
+Nodes (28): atLeastOneInternalRecord(), atLeastOneSepFirstInternalRecord(), ba(), buildDuplicateFoundError(), buildEmptyRepetitionError(), computeLookaheadFunc(), consumeInternalRecord(), dc() (+20 more)
 
 ### Community 30 - "chunk-VTNK77LY-BvwWh2gb.js"
 Cohesion: 0.03
-Nodes (62): Authenticate Codex Inside the Networked Session, Monorepo notes, After approval: the comp becomes a spec, Generate three compositional options, One approval point, Plates and provenance, Visualize: Direction Comps & Asset Production, Layout (+54 more)
+Nodes (55): Authenticate Codex Inside the Networked Session, Monorepo notes, ut(), begin(), blockquote(), blockTokens(), checkbox(), code() (+47 more)
 
 ### Community 31 - "chunk-VFTINRM2-D1PLwKSP.js"
-Cohesion: 0.04
-Nodes (104): t(), Fn(), s(), Be(), el(), gt(), I(), ie() (+96 more)
+Cohesion: 0.05
+Nodes (96): t(), Fn(), s(), _e(), ge(), Gn(), he(), Hn() (+88 more)
 
 ### Community 32 - "_n"
 Cohesion: 0.03
-Nodes (198): a0e(), ac(), ad(), af(), att(), aye(), bd(), bi() (+190 more)
+Nodes (166): _2e(), _6e(), _9e(), a1e(), ai(), am(), ax(), b4e() (+158 more)
 
 ### Community 33 - "brand-marks.mjs"
 Cohesion: 0.09
@@ -686,47 +699,47 @@ Nodes (36): asUrl(), BASIC_HTML_REFERENCES, beforeDeadline(), captureBrandRefere
 
 ### Community 34 - "vy"
 Cohesion: 0.06
-Nodes (41): addExportedSymbol(), addLocalSymbol(), cb(), collectExportedSymbols(), collectExportedSymbolsForNode(), collectLocalSymbols(), createDescriptions(), fy() (+33 more)
+Nodes (43): addExportedSymbol(), addLocalSymbol(), cb(), collectExportedSymbols(), collectExportedSymbolsForNode(), collectLocalSymbols(), createDescriptions(), fy() (+35 more)
 
 ### Community 35 - "check-render-output.mjs"
 Cohesion: 0.04
-Nodes (77): DECLARED_WIDE_READER_CONTRACT, DECLARED_WIDE_READER_MAX_WIDTH, DECLARED_WIDE_READER_RATIO, DECLARED_WIDE_REFERENCE_BODY_HORIZONTAL_PX, DECLARED_WIDE_REFERENCE_DIAGRAM_HORIZONTAL_PX, declaredWideReadabilityBudget(), describeFixedWidthOverflow(), DESKTOP_FIXED_VERTICAL_CHROME_PX (+69 more)
+Nodes (75): DECLARED_WIDE_READER_CONTRACT, DECLARED_WIDE_READER_MAX_WIDTH, DECLARED_WIDE_READER_RATIO, DECLARED_WIDE_REFERENCE_BODY_HORIZONTAL_PX, DECLARED_WIDE_REFERENCE_DIAGRAM_HORIZONTAL_PX, declaredWideReadabilityBudget(), describeFixedWidthOverflow(), DESKTOP_FIXED_VERTICAL_CHROME_PX (+67 more)
 
-### Community 36 - "workflow-compiler.mjs"
-Cohesion: 0.06
-Nodes (67): clone(), diagnostic(), expandableViewBox(), legacyLayoutProbe(), legacyRequirementProbe(), migrateWorkflowDocument(), requiredViewBoxFrom(), result() (+59 more)
+### Community 36 - "workflow-v2.mjs"
+Cohesion: 0.13
+Nodes (31): clone(), diagnostic(), expandableViewBox(), legacyLayoutProbe(), legacyRequirementProbe(), migrateWorkflowDocument(), requiredViewBoxFrom(), result() (+23 more)
 
 ### Community 37 - "render-erd.mjs"
 Cohesion: 0.04
-Nodes (79): bandedLayout(), DEFAULT_ER_GRID, entityHeight(), erGridLayout(), gridColumn(), resolvedEntityWidth(), resolveEntityPos(), validateErGridPlacement() (+71 more)
+Nodes (76): bandedLayout(), DEFAULT_ER_GRID, entityHeight(), erGridLayout(), gridColumn(), resolvedEntityWidth(), resolveEntityPos(), validateErGridPlacement() (+68 more)
 
 ### Community 38 - "diagram-5JPMMYFP-DJ2Ej2SN.js"
 Cohesion: 0.04
-Nodes (59): addConnector(), addConnectorMapping(), addEdgeMapping(), addLink(), addNodeFromVertex(), addSingleLink(), addSubGraph(), addSubgraphMapping() (+51 more)
+Nodes (61): addConnector(), addConnectorMapping(), addEdgeMapping(), addLink(), addNodeFromVertex(), addSingleLink(), addSubGraph(), addSubgraphMapping() (+53 more)
 
 ### Community 39 - "SlideWrapper-kXUqpAiV.js"
 Cohesion: 0.04
-Nodes (66): K(), it(), acceptsInput(), Ae(), _appendNode(), attr(), B(), be() (+58 more)
+Nodes (63): K(), acceptsInput(), Ae(), _appendNode(), attr(), B(), be(), cancel() (+55 more)
 
 ### Community 40 - "connectSSE"
 Cohesion: 0.06
 Nodes (87): applySavedSessionMeta(), buildParamsPanel(), checkpointPayload(), clampVariantIndex(), closedClipPath(), commitAcceptedVariantToDom(), completeParameterGenerationIfReady(), completeParameterPublication() (+79 more)
 
-### Community 41 - "o"
-Cohesion: 0.05
-Nodes (175): _8e(), a7e(), ae(), aje(), b3e(), bc(), be(), bg() (+167 more)
+### Community 41 - "b"
+Cohesion: 0.04
+Nodes (198): je(), _4e(), aae(), ame(), aqe(), au(), az(), b() (+190 more)
 
 ### Community 42 - "stateDiagram-v2-MYRXERYP-BFCpBCKR.js"
 Cohesion: 0.07
 Nodes (28): addDescription(), addLink(), addRelation(), addRelationObjs(), addState(), addStyleClass(), clear(), constructor() (+20 more)
 
 ### Community 43 - "tn"
-Cohesion: 0.18
-Nodes (39): tn(), A(), ae(), b(), C(), ce(), d(), de() (+31 more)
+Cohesion: 0.08
+Nodes (74): "../../node_modules/.pnpm/layout-base@1.0.2/node_modules/layout-base/layout-base.js"(), a(), e(), i(), o(), p(), r(), u() (+66 more)
 
 ### Community 44 - "dehydrateAstNode"
 Cohesion: 0.07
-Nodes (32): addAstNodeRegionWithAssignmentsTo(), cn(), createDehyrationContext(), createGrammarElementIdMap(), createHydrationContext(), dehydrate(), dehydrateAstNode(), dehydrateCstNode() (+24 more)
+Nodes (33): addAstNodeRegionWithAssignmentsTo(), cn(), createDehyrationContext(), createGrammarElementIdMap(), createHydrationContext(), dehydrate(), dehydrateAstNode(), dehydrateCstNode() (+25 more)
 
 ### Community 45 - "extraction_template.yaml"
 Cohesion: 0.05
@@ -734,15 +747,15 @@ Nodes (42): architecture_summary, arxiv_id, arxiv_version, authors, baselines, c
 
 ### Community 46 - "reduce"
 Cohesion: 0.03
-Nodes (87): Hs(), Ms(), ac(), addToResyncTokens(), al(), atLeastOneSepFirstInternalLogic(), buildFullFollowKeyStack(), buildLookaheadForAlternation() (+79 more)
+Nodes (104): Bs(), Hs(), Ms(), Zc(), Xc(), ac(), addToResyncTokens(), al() (+96 more)
 
 ### Community 47 - "chunk-GBM4U3XT-BLNtb0L5.js"
 Cohesion: 0.04
-Nodes (38): au(), b(), bh(), ch(), cm(), du(), fh(), fu() (+30 more)
+Nodes (39): au(), b(), bh(), cm(), du(), fh(), fu(), Hc() (+31 more)
 
 ### Community 48 - "setup"
-Cohesion: 0.04
-Nodes (93): Mt(), Br(), Do(), er(), Gr(), t(), Kr(), qr() (+85 more)
+Cohesion: 0.03
+Nodes (97): Br(), Do(), er(), Gr(), t(), Kr(), qr(), ae() (+89 more)
 
 ### Community 49 - "architecture-delta.mjs"
 Cohesion: 0.07
@@ -757,8 +770,8 @@ Cohesion: 0.10
 Nodes (57): abortSvelteComponentInjection(), beginNewLiveConfiguration(), cancelEditing(), cancelEditingToPicking(), cancelInsertConfigure(), cleanup(), cleanupAcceptedSession(), clearHandled() (+49 more)
 
 ### Community 52 - "LA"
-Cohesion: 0.04
-Nodes (74): cr(), addToResyncTokens(), atLeastOneInternalLogic(), atLeastOneSepFirstInternalLogic(), attemptInRepetitionRecovery(), BACKTRACK(), buildFullFollowKeyStack(), canPerformInRuleRecovery() (+66 more)
+Cohesion: 0.05
+Nodes (69): gi(), a(), addToResyncTokens(), atLeastOneInternalLogic(), atLeastOneSepFirstInternalLogic(), attemptInRepetitionRecovery(), BACKTRACK(), canPerformInRuleRecovery() (+61 more)
 
 ### Community 53 - "UKSIWDDN.js"
 Cohesion: 0.07
@@ -769,16 +782,16 @@ Cohesion: 0.27
 Nodes (10): $n(), bn(), Ir(), validate(), validateAmbiguousAlternationAlternatives(), validateEmptyOrAlternatives(), validateNoLeftRecursion(), validateSomeNonEmptyLookaheadPath() (+2 more)
 
 ### Community 55 - "fn"
-Cohesion: 0.10
-Nodes (42): Wh(), bg(), cg(), eg(), fg(), fn(), gg(), Gh() (+34 more)
+Cohesion: 0.09
+Nodes (47): bg(), Bh(), cg(), dirty(), eg(), et(), fg(), fn() (+39 more)
 
 ### Community 56 - "atomic-output.mjs"
-Cohesion: 0.08
-Nodes (82): atomicOutputError(), atomicOutputFailure(), captureOwnedDeliverySidecars(), captureOwnedDirectory(), cleanupOwnedDirectory(), cliPath, compactMessage(), diagramTypes (+74 more)
+Cohesion: 0.07
+Nodes (93): failureDetails(), launchTarget(), launchTimeout(), openArtifact(), OPENERS, openLoopbackUrl(), atomicOutputError(), atomicOutputFailure() (+85 more)
 
-### Community 57 - "render-sequence.mjs"
-Cohesion: 0.06
-Nodes (58): ensureAutoLegendFits(), autoViewBox(), arrowClass, automaticHeight, compositionFrames, contentBottom, __dirname, layout (+50 more)
+### Community 57 - "render-lifecycle.mjs"
+Cohesion: 0.05
+Nodes (65): assignArcLevels(), assignTracks(), bracketOf, brackets, bracketTargets, canvasWidth, countCrossings(), depth (+57 more)
 
 ### Community 59 - "metadata_validation.py"
 Cohesion: 0.03
@@ -794,15 +807,15 @@ Nodes (40): ansi_ljust(), _button_outline_text_color(), _contrast_ratio(), _deri
 
 ### Community 63 - "update"
 Cohesion: 0.05
-Nodes (40): bc(), build(), buildDocuments(), _c(), cleanUpDeleted(), create(), createAsync(), createLangiumDocument() (+32 more)
+Nodes (38): bc(), build(), buildDocuments(), _c(), cleanUpDeleted(), create(), createAsync(), createLangiumDocument() (+30 more)
 
 ### Community 64 - "modern-screenshot.umd.js"
 Cohesion: 0.08
 Nodes (56): e(), r(), ke(), ae(), be(), bt(), Ce(), Ct() (+48 more)
 
-### Community 65 - "render-lifecycle.mjs"
-Cohesion: 0.06
-Nodes (55): assignArcLevels(), assignTracks(), bracketOf, brackets, bracketTargets, canvasWidth, countCrossings(), depth (+47 more)
+### Community 65 - "render-architecture.mjs"
+Cohesion: 0.03
+Nodes (175): DEFAULT_GRID, gridLayout(), resolveComponentPos(), validateGridPlacement(), architectureLegendEntries, autoViewBoxFor(), boundaryLabelWidth(), boundaryRect() (+167 more)
 
 ### Community 66 - "validate_data.py"
 Cohesion: 0.04
@@ -810,7 +823,7 @@ Nodes (72): deduplicate(), filter_min_citations(), filter_year(), format_markdow
 
 ### Community 67 - "finalize.mjs"
 Cohesion: 0.07
-Nodes (68): childPath, normalize(), startDeliveryUpdateCheck(), unavailable(), allChecksPassed(), browserEvidence(), captureReceipt(), compactFinalizeReceipt() (+60 more)
+Nodes (65): childPath, normalize(), startDeliveryUpdateCheck(), unavailable(), allChecksPassed(), browserEvidence(), captureReceipt(), compactFinalizeReceipt() (+57 more)
 
 ### Community 68 - "initPageChat"
 Cohesion: 0.09
@@ -822,7 +835,7 @@ Nodes (50): collect_additional_configurations(), collect_live(), collect_openvin
 
 ### Community 70 - "render.mjs"
 Cohesion: 0.06
-Nodes (58): compileExplainerChart(), pieLegend(), fileName(), parseExplainerDiff(), fail(), finishHunk(), startFile(), sourceLines() (+50 more)
+Nodes (54): compileExplainerChart(), pieLegend(), fileName(), parseExplainerDiff(), fail(), finishHunk(), startFile(), sourceLines() (+46 more)
 
 ### Community 71 - "el"
 Cohesion: 0.07
@@ -845,28 +858,28 @@ Cohesion: 0.08
 Nodes (34): addManualContextText(), applyEditing(), buildLocatorForLeaf(), canRestoreManualEditElement(), collectManualContextPieces(), walk(), contextElementForManualEdit(), copyEditContainerContext() (+26 more)
 
 ### Community 76 - "sequenceDiagram-HDG3M3BC-C-XH1nJC.js"
-Cohesion: 0.04
-Nodes (42): D(), i(), n(), o(), r(), s(), t(), activationCount() (+34 more)
+Cohesion: 0.06
+Nodes (36): D(), activationCount(), addActor(), addALink(), addBox(), addDetails(), addLinks(), addMessage() (+28 more)
 
 ### Community 77 - "visual-check.mjs"
-Cohesion: 0.06
-Nodes (60): appendEvidenceCleanupWarning(), appendEvidencePublicationFailure(), baseReceipt(), beginVisualEvidenceWrite(), browserEnvironment(), CHROME_NO_SANDBOX_ENV, CHROME_STARTUP_TIMEOUT_MS, ChromeVisualBrowser (+52 more)
+Cohesion: 0.08
+Nodes (54): appendEvidenceCleanupWarning(), appendEvidencePublicationFailure(), baseReceipt(), beginVisualEvidenceWrite(), CAPTURE_VIEWPORTS, CHROME_NO_SANDBOX_ENV, CHROME_STARTUP_TIMEOUT_MS, contactSheetHtml() (+46 more)
 
-### Community 78 - "cose-bilkent-7SFLS5CW--3U2wuqy.js"
-Cohesion: 0.13
-Nodes (20): t(), d(), f(), g(), h(), m(), "../../node_modules/.pnpm/cose-base@1.0.3/node_modules/cose-base/cose-base.js"(), "../../node_modules/.pnpm/cytoscape-cose-bilkent@4.1.0_cytoscape@3.34.0/node_modules/cytoscape-cose-bilkent/cytoscape-cose-bilkent.js"() (+12 more)
+### Community 78 - "architectureDiagram-X7FUPT5M-COs9MoIY.js"
+Cohesion: 0.05
+Nodes (39): clear(), constructor(), fe(), ge(), getConfig(), getConfigField(), getDataStructures(), getEdges() (+31 more)
 
 ### Community 79 - "Handle `generate`"
 Cohesion: 0.12
 Nodes (18): Step 1: Parse the request, 1. Read the screenshot (if present), 2. Wrap the element, 3. Load the action's reference, 4. Plan three variants: identity first, then mode, then axes, 5. Apply the freeform prompt (if present), 6. Deliver variants, 7. Parameters (composition-sized, 0-4 per variant) (+10 more)
 
-### Community 80 - "_t"
-Cohesion: 0.03
-Nodes (245): Tf(), _2e(), _3e(), _4e(), _9e(), a4e(), ab(), aj() (+237 more)
+### Community 80 - "ent"
+Cohesion: 0.43
+Nodes (8): ent(), ij(), n7e(), on(), pt(), v8e(), w9e(), zye()
 
 ### Community 81 - "chunk-LJKG65JO-Cw2eiejW.js"
 Cohesion: 0.02
-Nodes (70): de(), fe(), he(), J(), me(), pe(), q(), v() (+62 more)
+Nodes (83): a(), h(), addLink(), addNodeFromVertex(), addSingleLink(), addSubGraph(), addVertex(), clear() (+75 more)
 
 ### Community 82 - "peekChar"
 Cohesion: 0.10
@@ -885,16 +898,16 @@ Cohesion: 0.08
 Nodes (41): NATIVE, u(), Ge(), E(), h(), I(), k(), L() (+33 more)
 
 ### Community 86 - "xychartDiagram-CU35J34J-D3_rp0jc.js"
-Cohesion: 0.06
-Nodes (42): A(), ou(), a(), ru(), pt(), C(), calculateHorizontalSpace(), calculateOffsetByRotation() (+34 more)
+Cohesion: 0.07
+Nodes (41): ou(), a(), ru(), pt(), C(), calculateHorizontalSpace(), calculateOffsetByRotation(), calculateSpace() (+33 more)
 
 ### Community 87 - "new-work.md"
-Cohesion: 0.04
-Nodes (40): Audit Health Score, Detailed Findings by Severity, Executive Summary, Generate Report, Patterns & Systemic Issues, Platform Conformance Verdict, Positive Findings, Recommended Actions (+32 more)
+Cohesion: 0.03
+Nodes (56): Android platform, Color & theming, Components & motion, Layout & structure, The Android slop test, Touch targets, Typography, Verifying the build (+48 more)
 
 ### Community 88 - "createRouter"
-Cohesion: 0.06
-Nodes (102): createRouter(), alignFacingPorts(), automaticEndpoint(), cachePath(), candidateSidePairs(), collinearBacktrack(), collinearOverlapLength(), computePath() (+94 more)
+Cohesion: 0.07
+Nodes (98): createRouter(), alignFacingPorts(), automaticEndpoint(), cachePath(), candidateSidePairs(), collinearBacktrack(), collinearOverlapLength(), computePath() (+90 more)
 
 ### Community 89 - "Search Strategies for ML / Statistics Literature"
 Cohesion: 0.07
@@ -913,28 +926,28 @@ Cohesion: 0.07
 Nodes (37): ai(), all(), allElements(), B(), bn(), ci(), collectValues(), createDescription() (+29 more)
 
 ### Community 93 - "cli.mjs"
-Cohesion: 0.07
-Nodes (38): __dirname, applyLocaleTranslations(), isFilesystemError(), loadDiagram(), loadDiagramWithBrandMarks(), outputPathGuards, RELATIONSHIP_COLLECTIONS, SEMANTIC_COLLECTIONS (+30 more)
+Cohesion: 0.03
+Nodes (98): __dirname, applyLocaleTranslations(), isFilesystemError(), loadDiagram(), loadDiagramWithBrandMarks(), outputPathGuards, RELATIONSHIP_COLLECTIONS, SEMANTIC_COLLECTIONS (+90 more)
 
 ### Community 94 - "diagrams.mjs"
-Cohesion: 0.09
-Nodes (43): attrs(), changesPreview(), compileExplainerDiagram(), decode(), duplicateCheck(), fail(), freezeBytes(), inferredId() (+35 more)
+Cohesion: 0.08
+Nodes (48): attrs(), changesPreview(), compileExplainerDiagram(), decode(), duplicateCheck(), fail(), freezeBytes(), inferredId() (+40 more)
 
 ### Community 95 - "Systematic Literature Review Skill"
-Cohesion: 0.07
-Nodes (25): Examples, Notes, Overview, Phase 1: Plan, Phase 2: Search arXiv, Phase 3: Extract metadata in parallel, Phase 4: Synthesize and format, Phase 5: Save and present (+17 more)
+Cohesion: 0.06
+Nodes (32): Examples, Notes, Overview, Phase 1: Plan, Phase 2: Search arXiv, Phase 3: Extract metadata in parallel, Phase 4: Synthesize and format, Phase 5: Save and present (+24 more)
 
 ### Community 96 - "initGlobalBar"
 Cohesion: 0.09
 Nodes (40): agentStatusText(), barPaletteForTheme(), brandMarkSvg(), buildDesignHeader(), cursorForInsertAxis(), designPanelCss(), detectPageTheme(), ensureAgentPollTooltip() (+32 more)
 
 ### Community 97 - "md-B-SsjALw.js"
-Cohesion: 0.06
-Nodes (40): Y(), d(), o(), Ai(), bi(), Di(), Ei(), Fi() (+32 more)
+Cohesion: 0.02
+Nodes (97): lr(), Q(), r(), Zt(), ic(), rc(), dt(), ft() (+89 more)
 
 ### Community 98 - "katex-SWIXSOGD-RbLBhLZk.js"
 Cohesion: 0.05
-Nodes (23): $r(), An(), bn(), endGroup(), endGroups(), extend(), fontMetrics(), havingBaseSizing() (+15 more)
+Nodes (24): $r(), An(), bn(), endGroup(), endGroups(), extend(), fontMetrics(), havingBaseSizing() (+16 more)
 
 ### Community 99 - "Feature Specification: Etapa 3 — Gloss-Free Dataset Readiness Assessment"
 Cohesion: 0.11
@@ -944,33 +957,33 @@ Nodes (18): Assumptions, Conceito: Dataset Readiness, Contexto de evidência her
 Cohesion: 0.13
 Nodes (14): addPlot(), Je(), K(), O(), oe(), ot(), plotData(), re() (+6 more)
 
-### Community 101 - "classDiagram-v2-K6ZTA64I-Cr8vKybp.js"
-Cohesion: 0.06
-Nodes (29): addAnnotation(), addClass(), addClassesToNamespace(), addInterface(), addMember(), addMembers(), addNamespace(), addRelation() (+21 more)
+### Community 101 - "St"
+Cohesion: 0.13
+Nodes (17): dt(), ft(), d(), u(), Ge(), ht(), mt(), a() (+9 more)
 
 ### Community 102 - "path-semantics.mjs"
-Cohesion: 0.12
-Nodes (44): visualEvidenceOwnershipMatches(), createOwnedTempDirectory(), remove(), directoryIdentity(), retryable, verifyIdentity(), absolutePath(), compareFutureLocations() (+36 more)
+Cohesion: 0.15
+Nodes (38): visualEvidenceOwnershipMatches(), absolutePath(), compareFutureLocations(), compareKnownEntries(), compareUnmaterializedNames(), containedBy(), futureWindowsNameRisk(), hasStableIdentity() (+30 more)
 
-### Community 103 - "render-waterfall.mjs"
-Cohesion: 0.03
-Nodes (84): BUNDLED_CATALOGS, bundledCatalog(), bundledLocaleFor(), CANONICAL_KEYS, CANONICAL_PLACEHOLDERS, catalogFor(), classifyTranslations(), DEFAULT_LOCALE (+76 more)
+### Community 103 - "Implementation Plan: Activity Detector Source and Signer Generalization Audit"
+Cohesion: 0.07
+Nodes (26): Content Quality, Notes, Requirement Completeness, Scientific and Data Boundaries, Specification Quality Checklist: Activity Detector Source and Signer Generalization Audit, Complexity Tracking, Constitution Check, Implementation Plan: Activity Detector Source and Signer Generalization Audit (+18 more)
 
-### Community 104 - "ref_node_fs"
-Cohesion: 0.04
-Nodes (73): colorEnabled, lines, phaseIndex, appGraphPath, CommandRunner, handlePostToolUse(), isRelevantEdit(), commandText (+65 more)
+### Community 104 - "hooks.test.ts"
+Cohesion: 0.11
+Nodes (28): appGraphPath, CommandRunner, handlePostToolUse(), isRelevantEdit(), lines, paths, toolInputString(), createHarnessPaths() (+20 more)
 
-### Community 105 - "render-architecture.mjs"
-Cohesion: 0.05
-Nodes (53): DEFAULT_GRID, gridLayout(), resolveComponentPos(), validateGridPlacement(), architectureLegendEntries, autoViewBoxFor(), boundaryLabelWidth(), buildLayoutReport() (+45 more)
+### Community 105 - "authoring-contract.md"
+Cohesion: 0.11
+Nodes (12): Bundled Viewer catalogs, Authoring defaults, Composition and meaning, Evidence and schema, Layout and routing, Presentation and modes, Agent decision path, Brand marks (+4 more)
 
-### Community 106 - "chunk-LJKG65JO-Cw2eiejW.js"
-Cohesion: 0.06
-Nodes (37): addLink(), addNodeFromVertex(), addSingleLink(), addSubGraph(), addVertex(), clear(), constructor(), countChar() (+29 more)
+### Community 106 - "prepare-presentation-release.ts"
+Cohesion: 0.28
+Nodes (14): collectSummaryFiles(), isObject(), JsonObject, knownSeverities, paths, pickNumbers(), prepareRelease(), readJson() (+6 more)
 
-### Community 107 - "vennDiagram-UQOODVD3-Zam_uJrZ.js"
-Cohesion: 0.09
-Nodes (47): He(), Ae(), C(), A(), F(), b(), be(), ce() (+39 more)
+### Community 107 - "c4Diagram-IZYMEATF-DoHdvIX7.js"
+Cohesion: 0.07
+Nodes (26): "../../node_modules/.pnpm/cose-base@2.2.0/node_modules/cose-base/cose-base.js"(), Ge(), i(), insert(), n(), Qe(), r(), t() (+18 more)
 
 ### Community 108 - "pandas"
 Cohesion: 0.03
@@ -993,32 +1006,32 @@ Cohesion: 0.05
 Nodes (37): A Priori Power Analysis (Planning), Adjusted R², ANOVA, APA Style Guidelines, Bayes Factor (BF), Bayesian Evidence (Not an Effect Size), Bootstrap Confidence Intervals, Categorical Data Analysis (+29 more)
 
 ### Community 113 - "enableRecording"
-Cohesion: 0.08
-Nodes (33): gi(), Ai(), at(), atLeastOneInternalRecord(), atLeastOneSepFirstInternalRecord(), Be(), computeLookaheadFunc(), consumeInternalRecord() (+25 more)
+Cohesion: 0.06
+Nodes (38): Ai(), Ar(), at(), atLeastOneInternalRecord(), atLeastOneSepFirstInternalRecord(), Be(), buildDuplicateFoundError(), buildEmptyRepetitionError() (+30 more)
 
 ### Community 114 - "quadrantDiagram-2IDJRW6B-CTnr6__e.js"
 Cohesion: 0.09
 Nodes (29): A(), b(), build(), C(), calculateSpace(), clear(), constructor(), D() (+21 more)
 
-### Community 115 - "ds"
-Cohesion: 0.14
-Nodes (29): cu(), ds(), eae(), f4e(), fh(), frt(), gj(), h1e() (+21 more)
+### Community 115 - "cu"
+Cohesion: 0.40
+Nodes (11): cu(), b(), d(), f(), g(), h(), m(), p() (+3 more)
 
 ### Community 116 - "live.md"
-Cohesion: 0.07
-Nodes (27): Apply at system scale, Audit before choosing, Choose a strategy, Contrast and perception, Live-mode signature params, Verify, Visitor mode, Step 2: Reuse the page, then start (+19 more)
+Cohesion: 0.06
+Nodes (33): Repository evidence, Apply at system scale, Audit before choosing, Choose a strategy, Contrast and perception, Live-mode signature params, Verify, Visitor mode (+25 more)
 
 ### Community 117 - "slidev/SKILL.md"
-Cohesion: 0.04
-Nodes (36): Auto-generate, Custom URL, Local Image, Open Graph Image, Available Options, Configuration, SEO Meta Tags, Basic Usage (+28 more)
+Cohesion: 0.06
+Nodes (27): Available Options, Configuration, SEO Meta Tags, Features, Integrated Editor, Open Editor, Use Case, Configuration (+19 more)
 
 ### Community 118 - "core.py"
 Cohesion: 0.03
 Nodes (42): BM25, _contains_phrase(), detect_domain(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _exact_stack_identifier(), _file_signature() (+34 more)
 
-### Community 119 - "blt"
-Cohesion: 0.09
-Nodes (44): a3e(), a6e(), a_e(), aae(), ane(), b4e(), blt(), bu() (+36 more)
+### Community 119 - "ri"
+Cohesion: 0.11
+Nodes (50): a_e(), at(), ay(), bu(), cot(), eft(), eo(), eot() (+42 more)
 
 ### Community 120 - "Literature Review (ML / Statistics)"
 Cohesion: 0.06
@@ -1032,17 +1045,17 @@ Nodes (34): Additional Resources, Always Report, ANOVA, Assumption Checks, Bayes
 Cohesion: 0.04
 Nodes (43): Actual empirical results, Artifact paths, Data and protocol, Delivered, Executable verification, Feature 009 Closeout — Experimental Isolated-Sign Classifier, Scientific boundary and remaining evidence, Scientific references (+35 more)
 
-### Community 123 - "generate-brand-marks.mjs"
-Cohesion: 0.05
-Nodes (46): bin, archify, description, devDependencies, ajv@^8.17.1, simple-icons@16.28.0, engines, node (+38 more)
+### Community 123 - "archify/package.json"
+Cohesion: 0.12
+Nodes (17): bin, archify, description, devDependencies, ajv@^8.17.1, simple-icons@16.28.0, engines, node (+9 more)
 
 ### Community 124 - "$impeccable hooks"
 Cohesion: 0.07
-Nodes (27): Canonical exports, Embedded reading addresses, Exploration, Motion and presentation, Reach Share Card, Route Share Card, Truth boundary, Viewer Runtime reference (+19 more)
+Nodes (26): Canonical exports, Embedded reading addresses, Exploration, Motion and presentation, Reach Share Card, Route Share Card, Truth boundary, Viewer Runtime reference (+18 more)
 
 ### Community 125 - "t"
 Cohesion: 0.14
-Nodes (33): a(), cu(), b(), d(), f(), g(), h(), m() (+25 more)
+Nodes (35): a(), ar(), c(), d(), i(), fn(), g(), r() (+27 more)
 
 ### Community 126 - "Session Management Best Practices"
 Cohesion: 0.06
@@ -1050,15 +1063,15 @@ Nodes (33): Advanced Techniques, ❌ Bad Next Actions (Vague), Common Patterns, 
 
 ### Community 127 - "sources"
 Cohesion: 0.04
-Nodes (62): row(), kind(), Bundled Viewer catalogs, Architecture, Class, Dataflow, Mode placement, Sequence (+54 more)
+Nodes (56): row(), kind(), Architecture, Class, Dataflow, ERD, Mode placement, Sequence (+48 more)
 
 ### Community 128 - "sources.mjs"
 Cohesion: 0.12
 Nodes (33): chartFromData(), deriveRepository(), digest(), fail(), gitBytes(), imageMime(), location(), readContained() (+25 more)
 
 ### Community 129 - "gv"
-Cohesion: 0.05
-Nodes (56): aa(), Ar(), ay(), buildKeywordTokens(), buildTerminalToken(), buildTerminalTokens(), buildTokens(), computeRuleType() (+48 more)
+Cohesion: 0.06
+Nodes (52): aa(), Ar(), ay(), buildKeywordTokens(), buildTerminalTokens(), buildTokens(), computeRuleType(), convert() (+44 more)
 
 ### Community 130 - "Implementation Plan: Signing Activity and Content Confounder Detector"
 Cohesion: 0.07
@@ -1068,9 +1081,9 @@ Nodes (27): Content Quality, Feature Readiness, Notes, Requirement Completeness,
 Cohesion: 0.06
 Nodes (30): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Validar Metadados Técnicos de Vídeo, Application, Complexity Tracking, Constitution Check (+22 more)
 
-### Community 132 - "Workflow Renderer"
-Cohesion: 0.20
-Nodes (9): Design Rules, Fixed v1, Input, Layout contracts, Legend, Migration and layout receipt, Optional semantic checks, Readable v2 (+1 more)
+### Community 132 - "Entity-Relationship Renderer"
+Cohesion: 0.12
+Nodes (17): Cardinality ink, Domain bands, Entity-Relationship Renderer, Reading a schema, The legend band, Typography, Design Rules, Fixed v1 (+9 more)
 
 ### Community 133 - "Session Handoff Protocol"
 Cohesion: 0.06
@@ -1081,32 +1094,32 @@ Cohesion: 0.11
 Nodes (17): Dependencies & Execution Order, Implementation for User Story 1, Implementation for User Story 2, Implementation for User Story 3, Implementation Strategy, Notes, Parallel Opportunities, Phase 1: Setup and current-contract confirmation (+9 more)
 
 ### Community 135 - "spec-kit.ts"
-Cohesion: 0.08
-Nodes (39): FeaturePaths, featurePathsForScript(), findSpecifyRoot(), getCurrentBranch(), getFeaturePaths(), getRepoRoot(), getSortedIds(), hasEntries() (+31 more)
+Cohesion: 0.14
+Nodes (24): FeaturePaths, featurePathsForScript(), findSpecifyRoot(), getCurrentBranch(), getFeaturePaths(), getRepoRoot(), getSortedIds(), hasEntries() (+16 more)
 
-### Community 136 - "build-showroom.ts"
-Cohesion: 0.17
-Nodes (31): assertShowroomNarrative(), buildShowroom(), collectPublishedSummaries(), collectSummaries(), countLabel(), datasetDashboardCard(), datasetLabel(), date() (+23 more)
+### Community 136 - "Feature 012 — Activity Detector Source and Signer Generalization Audit"
+Cohesion: 0.22
+Nodes (8): Acceptance coverage, Artifacts, Decision, Feature 012 — Activity Detector Source and Signer Generalization Audit, Integrity and limitations, Method, Results, Verification
 
 ### Community 137 - "annotation_reference.py"
 Cohesion: 0.08
 Nodes (25): _compare_records(), _comparison_key(), _finding(), _is_identifier(), _is_within(), _keys_are_allowed(), ReferenceRecord, _required_identifier() (+17 more)
 
-### Community 138 - "Exploratory Data Analysis"
-Cohesion: 0.13
-Nodes (14): 1. Confirm authorization and root, 2. Manifest before content analysis, 3. Run the narrowest automated tool, 4. Add scientific context, 5. Create the report scaffold, Citing Scientific Agent Skills, Exact capability matrix, Exploratory Data Analysis (+6 more)
+### Community 138 - "Tasks: Activity Detector Source and Signer Generalization Audit"
+Cohesion: 0.22
+Nodes (8): Dependencies, Execution Strategy, Phase 1: Foundation, Phase 2: User Story 1 — Inspect held-out signer behavior (P1), Phase 3: User Story 2 — Compare a fixed group-balanced candidate (P2), Phase 4: User Story 3 — Run and reproduce the audit (P3), Tasks: Activity Detector Source and Signer Generalization Audit, Traceability
 
 ### Community 139 - "4. Detection Passes (Token-Efficient Analysis)"
 Cohesion: 0.15
 Nodes (13): 1. Initialize Analysis Context, 2. Load Artifacts (Progressive Disclosure), 3. Build Semantic Models, 4. Detection Passes (Token-Efficient Analysis), 5. Severity Assignment, 6. Produce Compact Analysis Report, A. Duplication Detection, B. Ambiguity Detection (+5 more)
 
-### Community 140 - "v"
-Cohesion: 0.09
-Nodes (64): _1e(), ame(), ant(), b1e(), br(), cue(), db(), dx() (+56 more)
+### Community 140 - "ad"
+Cohesion: 0.05
+Nodes (82): abe(), ad(), b5e(), bje(), cet(), di(), Do(), dse() (+74 more)
 
 ### Community 141 - "register"
-Cohesion: 0.10
-Nodes (31): AT(), ax(), BT(), cy(), DE(), DT(), ensureBeforeEOL(), fE() (+23 more)
+Cohesion: 0.08
+Nodes (37): AT(), ax(), BT(), buildTerminalToken(), cy(), DE(), DT(), ensureBeforeEOL() (+29 more)
 
 ### Community 142 - "Implementation Plan: Deterministic Readiness Preflight for Libras Videos"
 Cohesion: 0.06
@@ -1116,9 +1129,9 @@ Nodes (31): Content Quality, Feature Readiness, Notes, Requirement Completeness,
 Cohesion: 0.21
 Nodes (6): "../../node_modules/.pnpm/vscode-languageserver-types@3.18.4/node_modules/vscode-languageserver-types/lib/esm/main.js"(), a(), f(), i(), n(), r()
 
-### Community 144 - "Hb"
-Cohesion: 0.53
-Nodes (6): Bb(), Hb(), Rb(), Ub(), Vb(), zb()
+### Community 144 - "jb"
+Cohesion: 0.12
+Nodes (19): Bb(), Db(), documentationLinkRenderer(), documentationTagRenderer(), Eb(), Fb(), findNameInGlobalScope(), findNameInLocalSymbols() (+11 more)
 
 ### Community 145 - "route-quality.mjs"
 Cohesion: 0.12
@@ -1129,12 +1142,12 @@ Cohesion: 0.07
 Nodes (28): 1. Comparing Groups, 2. Relationships Between Variables, 3. Agreement and Reliability, 4. Categorical Data Analysis, 5. Bayesian Alternatives, Agreement Between Methods, Binary Outcome, Contingency Tables (+20 more)
 
 ### Community 147 - "Per-Slide Frontmatter"
-Cohesion: 0.12
-Nodes (16): Background, Click Count, Draggable Positions, Full Example, Hide Slide, Iframe Layouts, Image Layouts, Import External File (+8 more)
+Cohesion: 0.06
+Nodes (28): Containment, Painted material, Region map, What varies independently, After approval: the comp becomes a spec, Generate three compositional options, One approval point, Plates and provenance (+20 more)
 
 ### Community 148 - "Na"
 Cohesion: 0.09
-Nodes (26): Na(), Br(), buildKeywordPattern(), buildKeywordToken(), ca(), da(), di(), fa() (+18 more)
+Nodes (25): Na(), Br(), buildKeywordPattern(), buildKeywordToken(), ca(), da(), fa(), findLongerAlt() (+17 more)
 
 ### Community 149 - "visit"
 Cohesion: 0.08
@@ -1204,33 +1217,33 @@ Nodes (34): addClass(), addPoint(), B(), ct(), Ht(), Kt(), parse(), qt() (+26 mo
 Cohesion: 0.03
 Nodes (74): build_parser(), default_output(), find_repo_root(), load_template(), main(), parse_args(), slugify(), update_title() (+66 more)
 
-### Community 188 - "parseExplainer"
-Cohesion: 0.07
-Nodes (45): csv(), parseExplainer(), addBlock(), assessment(), attributes(), boolean(), cells(), directive() (+37 more)
-
-### Community 189 - "Responsive Design"
+### Community 188 - "General Scientific Formats and EDA Rigor"
 Cohesion: 0.06
-Nodes (31): Assess Adaptation Challenge, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Detect Input Method, Not Just Screen Size, Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Patterns, Layout Adaptation Techniques (+23 more)
+Nodes (34): csv(), json(), Authoritative sources, Bundled approach, Capability boundary, CSV and TSV, Excel, General Scientific Formats and EDA Rigor (+26 more)
+
+### Community 189 - "impeccable/SKILL.md"
+Cohesion: 0.05
+Nodes (34): Assess Adaptation Challenge, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Techniques, Mobile Adaptation (Desktop → Mobile), Adaptation Strategies (+26 more)
 
 ### Community 190 - "validate_review_pack.py"
-Cohesion: 0.27
-Nodes (16): main(), parse_non_negative(), parse_prisma(), parse_table(), read_json(), read_text(), require_columns(), section() (+8 more)
+Cohesion: 0.18
+Nodes (20): meaningful(), split_ids(), unresolved_high_priority_novelty_questions(), validate_coverage_questions(), main(), parse_non_negative(), parse_prisma(), parse_table() (+12 more)
 
 ### Community 191 - "hh"
-Cohesion: 0.20
-Nodes (12): f(), hh(), Hl(), Im(), Lm(), Om(), Pm(), Uh() (+4 more)
+Cohesion: 0.18
+Nodes (14): Am(), Dm(), Em(), hh(), Hl(), Im(), km(), Lm() (+6 more)
 
-### Community 192 - "sn"
-Cohesion: 0.08
-Nodes (23): at(), bt(), dt(), Ft(), a(), Je(), e(), t() (+15 more)
+### Community 192 - "createWorkflowLaneGeometry"
+Cohesion: 0.36
+Nodes (6): createWorkflowLaneGeometry(), laneHeight(), laneTop(), lastLaneBottom(), legendY(), nodeContext()
 
 ### Community 193 - "Common Cognitive Load Violations"
 Cohesion: 0.22
 Nodes (9): 1. The Wall of Options, 2. The Memory Bridge, 3. The Hidden Navigation, 4. The Jargon Barrier, 5. The Visual Noise Floor, 6. The Inconsistent Pattern, 7. The Multi-Task Demand, 8. The Context Switch (+1 more)
 
-### Community 194 - "getNode"
-Cohesion: 0.16
-Nodes (21): add(), cacheForContext(), clear(), delete(), dispose(), find(), findAll(), findChildren() (+13 more)
+### Community 194 - "iterator"
+Cohesion: 0.09
+Nodes (22): count(), entries(), every(), findIndex(), forEach(), head(), includes(), indexOf() (+14 more)
 
 ### Community 195 - "checkIsTarget"
 Cohesion: 0.12
@@ -1244,9 +1257,9 @@ Nodes (23): Content Quality, Feature Readiness, Notes, Requirement Completeness,
 Cohesion: 0.11
 Nodes (26): applyTheme(), cropDiagramPreviews(), ensureDiagramReadability(), exportImage(), fitDiagrams(), fitLaneFrames(), layoutBoard(), plan() (+18 more)
 
-### Community 198 - "atLeastOneInternal"
-Cohesion: 0.07
-Nodes (28): Bs(), Zc(), Xc(), AT_LEAST_ONE(), AT_LEAST_ONE1(), AT_LEAST_ONE2(), AT_LEAST_ONE3(), AT_LEAST_ONE4() (+20 more)
+### Community 198 - "Extract Flow"
+Cohesion: 0.25
+Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
 
 ### Community 199 - "citation_tracker.py"
 Cohesion: 0.33
@@ -1260,29 +1273,29 @@ Nodes (4): "../../node_modules/.pnpm/vscode-jsonrpc@9.0.3/node_modules/vscode-js
 Cohesion: 0.21
 Nodes (15): acceptedDomAlreadyClean(), applyOriginalAttrsToSvelteAnchor(), clearHandledWrapperReloadStamp(), commitAcceptedSvelteComponentToDom(), deferredRecoverySuperseded(), ensureAcceptedDomClean(), findAcceptedRuntimeWrappers(), handledWrapperReloadKey() (+7 more)
 
-### Community 202 - "speckit-analyze/SKILL.md"
-Cohesion: 0.15
-Nodes (12): 7. Provide Next Actions, 8. Offer Remediation, 9. Check for extension hooks, Analysis Guidelines, Context, Context Efficiency, Goal, Operating Constraints (+4 more)
+### Community 202 - "Comark Syntax"
+Cohesion: 0.25
+Nodes (7): Block Components, Comark Syntax, Enable, Image Attributes, Inline Components, Inline Styles, Use Cases
 
 ### Community 203 - "visualizations.py"
 Cohesion: 0.07
 Nodes (54): _alpha(), _array(), check_homogeneity_of_variance(), check_linearity(), check_normality(), check_normality_per_group(), check_regression_diagnostics(), _clean() (+46 more)
 
-### Community 204 - "chunk-WA6RL3DZ-CFmO6ptS.js"
-Cohesion: 0.10
-Nodes (14): ic(), rc(), G(), H(), J(), q(), w(), Y() (+6 more)
+### Community 204 - "Generate Report"
+Cohesion: 0.29
+Nodes (7): Audit Health Score, Detailed Findings by Severity, Executive Summary, Generate Report, Patterns & Systemic Issues, Platform Conformance Verdict, Positive Findings
 
 ### Community 206 - "Analytics and Data Analysis"
 Cohesion: 0.08
 Nodes (23): Accessibility in Visualizations, Analytics and Data Analysis, Analytics Implementation, Code Organization, Core Dependencies, Data Analysis with Pandas, Data Manipulation Best Practices, Data Validation (+15 more)
 
 ### Community 207 - "n"
-Cohesion: 0.06
-Nodes (45): n(), r(), decorateNode(), br(), buildLookaheadForAlternation(), buildLookaheadForOptional(), consume(), Cr() (+37 more)
+Cohesion: 0.09
+Nodes (28): n(), br(), buildLookaheadForAlternation(), buildLookaheadForOptional(), consume(), Cr(), dr(), fr() (+20 more)
 
-### Community 208 - "speckit-plan/SKILL.md"
-Cohesion: 0.18
-Nodes (10): Completion Report, Done When, Key rules, Mandatory Post-Execution Hooks, Outline, Phase 0: Outline & Research, Phase 1: Design & Contracts, Phases (+2 more)
+### Community 208 - "Research: Signer and Source Generalization Audit"
+Cohesion: 0.29
+Nodes (6): External scientific evidence, Interpretation, Local evidence and limits, Protocol decision, Research: Signer and Source Generalization Audit, Resultados da execução experimental 012
 
 ### Community 209 - "interface"
 Cohesion: 0.29
@@ -1294,7 +1307,7 @@ Nodes (6): interface, default_prompt, display_name, icon_large, icon_small, shor
 
 ### Community 211 - "qt"
 Cohesion: 0.06
-Nodes (47): dep(), dirty(), Dt(), et(), c(), wp(), xt(), zr() (+39 more)
+Nodes (54): Dh(), ge(), it(), ue(), c(), wp(), Ae(), at() (+46 more)
 
 ### Community 212 - "createLiveBrowserDomHelpers"
 Cohesion: 0.10
@@ -1348,13 +1361,13 @@ Nodes (5): benchmark_results, dataset, metric, note, value
 Cohesion: 0.40
 Nodes (4): interface, default_prompt, display_name, short_description
 
-### Community 225 - ""../../node_modules/.pnpm/layout-base@2.0.1/node_modules/layout-base/layout-base.js""
-Cohesion: 0.21
-Nodes (13): getEdges(), getNodes(), "../../node_modules/.pnpm/cytoscape-fcose@2.2.0_cytoscape@3.34.0/node_modules/cytoscape-fcose/cytoscape-fcose.js"(), a(), e(), "../../node_modules/.pnpm/layout-base@2.0.1/node_modules/layout-base/layout-base.js"(), a(), e() (+5 more)
+### Community 225 - "vennDiagram-UQOODVD3-Zam_uJrZ.js"
+Cohesion: 0.09
+Nodes (46): Ae(), C(), A(), F(), b(), be(), ce(), de() (+38 more)
 
-### Community 226 - "an"
-Cohesion: 0.17
-Nodes (27): an(), A(), b(), C(), d(), E(), ee(), f() (+19 more)
+### Community 226 - "classDiagram-v2-K6ZTA64I-Cr8vKybp.js"
+Cohesion: 0.06
+Nodes (29): addAnnotation(), addClass(), addClassesToNamespace(), addInterface(), addMember(), addMembers(), addNamespace(), addRelation() (+21 more)
 
 ### Community 228 - "actOnAgentTarget"
 Cohesion: 0.22
@@ -1369,8 +1382,8 @@ Cohesion: 0.18
 Nodes (26): callFunction(), consume(), consumeSpaces(), expect(), fetch(), formatUnsupportedCmd(), formLigatures(), handleInfixNodes() (+18 more)
 
 ### Community 231 - "po"
-Cohesion: 0.13
-Nodes (14): go(), jo(), n(), po(), qs(), So(), r(), To() (+6 more)
+Cohesion: 0.22
+Nodes (9): jo(), n(), po(), So(), r(), To(), n(), yo() (+1 more)
 
 ### Community 232 - "yv"
 Cohesion: 0.15
@@ -1416,9 +1429,9 @@ Nodes (15): _build_parser(), _context_md(), _decision_json(), _evidence_table_md
 Cohesion: 0.10
 Nodes (20): sync(), The declaration offer, 1. Preflight, degrading per source and never failing wholesale, 2. Survey, collecting signals read-only, 3. Rank and crown one finish-first move, 4. Output: the dashboard, then one crowned move, 5. Write the status snapshot, the default rather than an offer, `critical` is the one thing that outranks finish-first (+12 more)
 
-### Community 243 - "iOS platform"
-Cohesion: 0.22
-Nodes (9): Color & materials, Components & controls, iOS platform, Layout & structure, Motion, The iOS slop test, Touch targets, Typography (+1 more)
+### Community 243 - "build-showroom.ts"
+Cohesion: 0.17
+Nodes (31): assertShowroomNarrative(), buildShowroom(), collectPublishedSummaries(), collectSummaries(), countLabel(), datasetDashboardCard(), datasetLabel(), date() (+23 more)
 
 ### Community 244 - "Research: Visual Video Evidence for Readiness"
 Cohesion: 0.20
@@ -1428,17 +1441,17 @@ Nodes (9): Decisions, Evidence versus hypothesis, Existing application interface
 Cohesion: 0.33
 Nodes (5): Code Groups, Custom Icons, Requirements, Syntax, Title Icon Matching
 
-### Community 247 - "hs"
-Cohesion: 0.22
-Nodes (10): av(), buildAlternationAmbiguityError(), buildAlternationPrefixAmbiguityError(), buildEarlyExitMessage(), buildMismatchTokenMessage(), buildNoViableAltMessage(), gs(), hs() (+2 more)
+### Community 247 - "check.mjs"
+Cohesion: 0.14
+Nodes (22): activate(), evaluate(), EXPLAINER_VIEWPORTS, explainerObservation(), explainerObservationDiagnostics(), expression(), inspectExplainerBrowser(), inspectNativePreviewLayout() (+14 more)
 
 ### Community 248 - "Ha"
 Cohesion: 0.17
 Nodes (10): eo(), Ga(), Ha(), Ja(), n(), lo(), oo(), n() (+2 more)
 
-### Community 249 - "impeccable/SKILL.md"
-Cohesion: 0.06
-Nodes (28): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Craft floor, Refuse, Verify (+20 more)
+### Community 249 - "Operate mode depth (and Read notes)"
+Cohesion: 0.22
+Nodes (9): Color, Components, Layout, Motion, Operate mode depth (and Read notes), Product constraints, Product permissions, The product slop test (+1 more)
 
 ### Community 250 - "Research: Synthetic Visual Robustness and Candidate Data Sources"
 Cohesion: 0.25
@@ -1452,25 +1465,25 @@ Nodes (18): collectManifests(), collectPackageJson(), collectSymbols(), exists()
 Cohesion: 0.21
 Nodes (26): ag(), Bg(), Cg(), Dg(), Eg(), Fg(), Hg(), Ig() (+18 more)
 
-### Community 253 - "open-artifact.mjs"
-Cohesion: 0.48
-Nodes (6): failureDetails(), launchTarget(), launchTimeout(), openArtifact(), OPENERS, openLoopbackUrl()
+### Community 253 - "getNode"
+Cohesion: 0.16
+Nodes (21): add(), cacheForContext(), clear(), delete(), dispose(), find(), findAll(), findChildren() (+13 more)
 
 ### Community 254 - "presentations/package.json"
 Cohesion: 0.13
 Nodes (18): dependencies, @fontsource/atkinson-hyperlegible@5.3.0, @fontsource/crimson-pro@5.3.0, playwright-chromium@1.64.1, @slidev/theme-default@0.25.0, devDependencies, @slidev/cli@53.0.0, name (+10 more)
 
-### Community 255 - "collectValue"
-Cohesion: 0.33
-Nodes (9): collect(), collectArray(), collectObject(), collectValue(), consumeLiteral(), consumeNumber(), deletePointerSubtree(), readString() (+1 more)
+### Community 255 - "Implementation Plan: Hybrid Gloss-Free Readiness Evidence Integration"
+Cohesion: 0.10
+Nodes (19): Constitution Check, Design, Implementation Plan: Hybrid Gloss-Free Readiness Evidence Integration, Project Structure, Risks and mitigations, Summary, Technical Context, Validation (+11 more)
 
 ### Community 256 - "Readiness Contract — Gloss-Free Dataset Readiness Assessment"
 Cohesion: 0.11
 Nodes (19): Decisão por tarefa e target, Determinismo, publicação e preservação, Dimensões e limites obrigatórios, Entradas canônicas, Evidências permitidas, Gating e thresholds, Protocolo de generalização e leakage, Rastreabilidade dos critérios de aceitação (+11 more)
 
 ### Community 257 - "Authoring contract"
-Cohesion: 0.05
-Nodes (50): icon(), Authoring contract, Composition repair, Engineering profile default, ERD, Executable geometry rules, Explicit `via` coordinates, Hand-placed fallback (+42 more)
+Cohesion: 0.06
+Nodes (36): icon(), Authoring contract, Composition repair, Engineering profile default, Executable geometry rules, Explicit `via` coordinates, Hand-placed fallback, Label repair (+28 more)
 
 ### Community 258 - "Implementation Plan: Etapa 2 — Caracterização estatística e análise exploratória dos datasets"
 Cohesion: 0.06
@@ -1480,9 +1493,9 @@ Nodes (31): Contrato de saída, Contrato metodológico e estrutural — Etapa 2,
 Cohesion: 0.13
 Nodes (14): Diferenças de aquisição, Estado das partes após saneamento, Estado final, Etapa 2 — saneamento documental e proveniência, Evidence map, Limitações e implicações, Parte 1 — Caracterização geral, Parte 2 — Distribuições temporais (+6 more)
 
-### Community 260 - "t"
-Cohesion: 0.09
-Nodes (23): Diagram Types, Au(), bd(), constructor(), du(), filterNodes(), ga(), graph() (+15 more)
+### Community 260 - "Mermaid Diagrams"
+Cohesion: 0.33
+Nodes (5): Basic Usage, Diagram Types, Mermaid Diagrams, Resources, With Options
 
 ### Community 261 - "Protocolo de referência e avaliação — Sign Language Content Validity"
 Cohesion: 0.22
@@ -1517,16 +1530,16 @@ Cohesion: 0.14
 Nodes (14): Agent Integrity Rules (Research-Pack Convention), Anti-Patterns To Reject, Cross-Search Intelligence, DOCX Technical Requirements, Error Handling, Free-lane URL templates (exact), Litreview — Academic Literature Orientation, Output (+6 more)
 
 ### Community 269 - "Vt"
-Cohesion: 0.17
-Nodes (12): computeNewColumn(), dt(), handleModes(), I(), jt(), kt(), match(), matchLength() (+4 more)
+Cohesion: 0.08
+Nodes (27): computeNewColumn(), dn(), dt(), et(), gn(), handleModes(), hn(), Ht() (+19 more)
 
 ### Community 270 - "UI/UX Pro Max - Design Intelligence"
 Cohesion: 0.11
 Nodes (17): Before Delivering App UI, Example Workflow, If a search returns 0 results, Output Formats, Query Contract, Rule Categories by Priority, Running the search tool, Step 1: Analyze User Requirements (+9 more)
 
-### Community 271 - "animate.md"
-Cohesion: 0.12
-Nodes (14): Accessibility and control, Choose material by meaning, Find the job, Implement to the runtime, Set the motion thesis, Timing and easing, Verify, Visitor mode (+6 more)
+### Community 271 - "parseExplainer"
+Cohesion: 0.15
+Nodes (25): parseExplainer(), addBlock(), assessment(), attributes(), boolean(), cells(), directive(), fail() (+17 more)
 
 ### Community 272 - "EJ5KOXYD.js"
 Cohesion: 0.26
@@ -1548,9 +1561,9 @@ Nodes (8): Construir a imagem, Código e evidência da execução, Inspecionar u
 Cohesion: 0.29
 Nodes (6): Conditional Rendering, Example: Footer, Export Note, Global Layers, Layer Files, Z-Order (top to bottom)
 
-### Community 277 - "Ge"
-Cohesion: 0.15
-Nodes (8): Et(), Ge(), e(), n(), Ze(), n(), r(), t()
+### Community 277 - "create-new-feature.ts"
+Cohesion: 0.12
+Nodes (15): args, branchFromDescription(), branchName, cleanBranch(), description, featureDesc, featureDir, flags (+7 more)
 
 ### Community 278 - "Tasks: Synthetic Visual Robustness Experiment"
 Cohesion: 0.22
@@ -1589,16 +1602,16 @@ Cohesion: 0.12
 Nodes (16): Animation & Interaction, Basic Syntax, Code & Editor, Core References, Diagrams & Math, Editor & Tools, Export & Build, Feature Reference (+8 more)
 
 ### Community 287 - "subruleInternal"
-Cohesion: 0.15
-Nodes (14): cstPostNonTerminal(), ei(), SUBRULE1(), SUBRULE2(), SUBRULE3(), SUBRULE4(), SUBRULE5(), SUBRULE6() (+6 more)
+Cohesion: 0.17
+Nodes (13): cstPostNonTerminal(), SUBRULE1(), SUBRULE2(), SUBRULE3(), SUBRULE4(), SUBRULE5(), SUBRULE6(), SUBRULE7() (+5 more)
 
 ### Community 288 - "document.md"
 Cohesion: 0.15
 Nodes (12): Pitfalls, Scan mode (approach C: auto-extract, then confirm descriptive language), Step 1: Find the design assets, Step 2: Auto-extract what can be auto-extracted, Step 2b: Stage the frontmatter, Step 3: Ask the user for qualitative language, Step 4: Write DESIGN.md, Step 5: Confirm and refine (+4 more)
 
-### Community 289 - "browser-check.mjs"
-Cohesion: 0.14
-Nodes (22): activate(), evaluate(), EXPLAINER_VIEWPORTS, explainerObservation(), explainerObservationDiagnostics(), expression(), inspectExplainerBrowser(), inspectNativePreviewLayout() (+14 more)
+### Community 289 - "Data Model: Activity Detector Generalization Audit"
+Cohesion: 0.33
+Nodes (5): ComparisonRun, Data Model: Activity Detector Generalization Audit, FrozenFeatureRow, GeneralizationFold, GroupBalancedCandidate
 
 ### Community 290 - "Quickstart — Etapa 2 EDA"
 Cohesion: 0.33
@@ -1610,7 +1623,7 @@ Nodes (15): Authoritative sources, DICOM, Exact capability matrix, Imaging EDA r
 
 ### Community 293 - "Feature Specification: Visual Video Evidence for Readiness"
 Cohesion: 0.06
-Nodes (29): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Visual Video Evidence for Readiness, Complexity Tracking, Constitution Check, Execution Plan (+21 more)
+Nodes (28): Content Quality, Feature Readiness, Notes, Requirement Completeness, Specification Quality Checklist: Visual Video Evidence for Readiness, Complexity Tracking, Constitution Check, Execution Plan (+20 more)
 
 ### Community 294 - "Icons"
 Cohesion: 0.29
@@ -1632,9 +1645,9 @@ Nodes (15): Addons & Themes, Code & Highlighting, Defaults, Export & Build, Feat
 Cohesion: 0.12
 Nodes (15): 1. Initialize Convergence Context, 2. Load Artifacts (Progressive Disclosure), 3. Build the Intent Inventory, 4. Assess the Codebase and Classify Findings, 5. Assign Severity, 6. Present the In-Session Findings Summary, 7. Append Convergence Tasks (or report converged), 8. Provide Next Actions (Handoff) (+7 more)
 
-### Community 300 - "p"
-Cohesion: 0.22
-Nodes (12): Am(), d(), Dm(), Em(), km(), Mu(), Nu(), a() (+4 more)
+### Community 300 - "PipeCdp"
+Cohesion: 0.20
+Nodes (5): browserEnvironment(), ChromeVisualBrowser, chromeVisualBrowserArgs(), evaluate(), PipeCdp
 
 ### Community 301 - "Feature 006 — Deterministic Video Preflight Closeout"
 Cohesion: 0.29
@@ -1644,41 +1657,41 @@ Nodes (6): Acceptance conclusion, Delivered, Feature 006 — Deterministic Video
 Cohesion: 0.40
 Nodes (4): Checklist de encerramento, Etapa 3 — closeout documental interno, Evidências e artefatos, Limites e dependências reais
 
-### Community 303 - "Android platform"
-Cohesion: 0.25
-Nodes (8): Android platform, Color & theming, Components & motion, Layout & structure, The Android slop test, Touch targets, Typography, Verifying the build
+### Community 303 - "project-venv-policy.ts"
+Cohesion: 0.18
+Nodes (13): commandText, destructive, command, hookEvent, paths, codebaseQuestion, prompt, emitContext() (+5 more)
 
 ### Community 305 - "Generate Combined Critique Report"
 Cohesion: 0.18
 Nodes (11): Design Health Score, Design Specificity Verdict, Generate Combined Critique Report, Minor Observations, Overall Impression, Persona Red Flags, Priority Issues, Questions to Consider (+3 more)
 
-### Community 306 - "ts"
-Cohesion: 0.18
-Nodes (13): as(), cs(), ds(), initRecognizerEngine(), is(), ls(), ns(), os() (+5 more)
+### Community 306 - "scripts"
+Cohesion: 0.12
+Nodes (16): scripts, build:gallery, build:guide, build:readme-showcase, build:start, check:brand-marks, check:release-identity, check:validators (+8 more)
 
 ### Community 307 - "Proteomics and Metabolomics Formats"
 Cohesion: 0.13
 Nodes (14): Authoritative sources, Design, leakage, and inference, Distribution and outlier sensitivity, Exact capability boundary, HDF5 and related containers, Identification formats, Missingness, censoring, and limits, mzIdentML (+6 more)
 
-### Community 308 - "createLinkingError"
-Cohesion: 0.29
-Nodes (14): Handle `steer`, createLinkingError(), doLink(), error(), getCandidate(), getCandidates(), getLinkedNode(), loadAstNode() (+6 more)
+### Community 308 - "z"
+Cohesion: 0.12
+Nodes (27): createLinkingError(), deserialize(), doLink(), doParse(), getAllSubTypes(), getAllTypes(), getCandidate(), getCandidates() (+19 more)
 
 ### Community 309 - "Statistical Analysis"
 Cohesion: 0.14
 Nodes (14): Analysis Workflow, Assumption Checking, Bayesian Statistics, Bundled Resources, Citing Scientific Agent Skills, Installation, Overview, Quick Reference: Choosing the Right Test (+6 more)
 
-### Community 310 - "speckit-checklist/SKILL.md"
-Cohesion: 0.25
-Nodes (7): Anti-Examples: What NOT To Do, Checklist Purpose: "Unit Tests for English", Example Checklist Types & Sample Items, Execution Steps, Post-Execution Checks, Pre-Execution Checks, User Input
+### Community 310 - "Recording"
+Cohesion: 0.40
+Nodes (4): Camera View, Recording, Start Recording, Technology
 
 ### Community 311 - "Tasks: Deterministic Readiness Preflight for Libras Videos"
 Cohesion: 0.17
 Nodes (11): Dependencies & Execution Order, Implementation Strategy, Notes, Parallel Opportunities, Phase 1: Setup and current-interface confirmation, Phase 2: Foundational result and safety behavior, Phase 3: User Story 1 — Inspectar um vídeo novo (Priority: P1), Phase 4: User Story 2 — Entender limites de prontidão (Priority: P1) (+3 more)
 
-### Community 312 - "Navigation Direction Variants"
+### Community 312 - "Frontmatter Merging"
 Cohesion: 0.40
-Nodes (4): CSS Classes, Navigation Direction Variants, UnoCSS Variants, Use Case
+Nodes (4): Example, Frontmatter Merging, Priority Rule, Result
 
 ### Community 313 - "PlantUML Diagrams"
 Cohesion: 0.33
@@ -1688,9 +1701,9 @@ Nodes (5): Basic Usage, Diagram Types, PlantUML Diagrams, Resources, Server Conf
 Cohesion: 0.17
 Nodes (11): Alternatives considered, Authorized HMDB51 acquisition, Existing positive-source evidence, Full v2 execution and measured diagnostics, Implementation smoke-check (not model performance evidence), Label reliability and evaluation design, Leakage and shortcut controls, Pretrained model candidates and license review (+3 more)
 
-### Community 315 - "geometry.mjs"
-Cohesion: 0.07
-Nodes (79): boundaryRect(), validateArchitecture(), busRouteConflict(), validateClassDiagram(), validateDataflow(), validateEr(), automaticCanvasWidth(), participantSpreadGeometry() (+71 more)
+### Community 315 - "workflow-compiler.mjs"
+Cohesion: 0.04
+Nodes (186): validateArchitecture(), headerWidth(), nameWidth(), validateClassDiagram(), compileDataflow(), attempt(), validateDataflow(), nodeTextFit (+178 more)
 
 ### Community 316 - "expandOnce"
 Cohesion: 0.22
@@ -1704,9 +1717,9 @@ Nodes (5): Global Styles, Nested CSS with UnoCSS, Scoped by Default, Slide Scope
 Cohesion: 0.25
 Nodes (7): Dependencies, Phase 1: Data and feature pipeline, Phase 2: Grouped experiment and artifact, Phase 3: Portuguese inference CLI, Phase 4: Actual run and verification, Requirement and success-criterion traceability, Tasks: Experimental Isolated-Sign Classifier
 
-### Community 319 - "bt"
-Cohesion: 0.22
-Nodes (6): tn(), bt(), l(), r(), cn(), xt()
+### Community 319 - "animate.md"
+Cohesion: 0.12
+Nodes (14): Accessibility and control, Choose material by meaning, Find the job, Implement to the runtime, Set the motion thesis, Timing and easing, Verify, Visitor mode (+6 more)
 
 ### Community 320 - "Click Markers"
 Cohesion: 0.40
@@ -1765,12 +1778,8 @@ Cohesion: 0.33
 Nodes (6): Bayesian Analysis, Example Report Templates, Independent T-Test, Multiple Regression, One-Way ANOVA, Reporting Results
 
 ### Community 334 - "Explainer authoring"
-Cohesion: 0.08
-Nodes (23): Repository evidence, Charts, Choose the form by the shape of the information, Delivery, Directive reference, Draft, Explainer authoring, Inline links and sources (+15 more)
-
-### Community 335 - "validate_coverage_questions"
-Cohesion: 0.50
-Nodes (4): meaningful(), split_ids(), unresolved_high_priority_novelty_questions(), validate_coverage_questions()
+Cohesion: 0.18
+Nodes (10): Charts, Choose the form by the shape of the information, Delivery, Draft, Explainer authoring, Inline links and sources, Panel replacement, Panels and layout (+2 more)
 
 ### Community 336 - "Matriz das dez dimensões"
 Cohesion: 0.18
@@ -1845,8 +1854,8 @@ Cohesion: 0.40
 Nodes (5): ANOVA, Linear Regression, Logistic Regression, T-Tests, Test-Specific Assumptions
 
 ### Community 356 - "s"
-Cohesion: 0.12
-Nodes (28): ar(), c(), fn(), g(), gh(), h(), Ir(), i() (+20 more)
+Cohesion: 0.27
+Nodes (14): f(), lh(), m(), s(), b(), C(), D(), E() (+6 more)
 
 ### Community 357 - "Import Code Snippets"
 Cohesion: 0.25
@@ -1896,9 +1905,9 @@ Nodes (6): Constraints, Contract: Per-Video Readiness JSON, Estados de campo, Lo
 Cohesion: 0.17
 Nodes (11): A base empírica está sendo auditada antes dos experimentos, A inspeção técnica dos metadados foi concluída, Como o campo `fps` se relaciona com os vídeos?, Estado de implementação e estado formal da feature, Evidências que sustentam este retrato, O que estamos preparando para investigar?, O que já sabemos — e o que ainda não foi medido, Os datasets estão em estados de validação diferentes (+3 more)
 
-### Community 369 - "Presenter Timer"
-Cohesion: 0.33
-Nodes (5): Configuration, Duration Format, Features, Options, Presenter Timer
+### Community 369 - "generate-brand-marks.mjs"
+Cohesion: 0.18
+Nodes (13): catalog, catalogPath, domains, fail(), generated, here, ids, lookupForms() (+5 more)
 
 ### Community 370 - "Standards"
 Cohesion: 0.18
@@ -1908,13 +1917,13 @@ Nodes (10): Analyze Data Quality, Automated Test Guidance, Core Checks, Defaults
 Cohesion: 0.67
 Nodes (3): A Priori Power Analysis (Study Planning), Power Analysis, Sensitivity Analysis (Post-Study)
 
-### Community 375 - "ul"
-Cohesion: 0.33
-Nodes (7): cl(), dl(), getBaseCstVisitorConstructor(), getBaseCstVisitorConstructorWithDefaults(), ml(), pl(), ul()
+### Community 375 - "ts"
+Cohesion: 0.16
+Nodes (14): Cs(), as(), cs(), ds(), initRecognizerEngine(), is(), ls(), ns() (+6 more)
 
-### Community 376 - "Zoom Slides"
-Cohesion: 0.33
-Nodes (5): Related Features, Usage, Use Cases, Values, Zoom Slides
+### Community 376 - "speckit-analyze/SKILL.md"
+Cohesion: 0.15
+Nodes (12): 7. Provide Next Actions, 8. Offer Remediation, 9. Check for extension hooks, Analysis Guidelines, Context, Context Efficiency, Goal, Operating Constraints (+4 more)
 
 ### Community 377 - "Research Notes — Deterministic Video Readiness Preflight"
 Cohesion: 0.33
@@ -2000,13 +2009,13 @@ Nodes (10): CSV Video Record, Data Model: Validar Metadados Técnicos de Vídeo,
 Cohesion: 0.25
 Nodes (7): Adjudication event, Allowed judgments, Contract: Human Reference Annotation JSONL, Exchange format, Identifiers and privacy, Report states and limits, Structural validation
 
-### Community 406 - "Diagnostic Scan"
-Cohesion: 0.33
-Nodes (6): 1. Accessibility (VoiceOver / TalkBack), 2. Performance, 3. Appearance & Theming, 4. Platform Conformance (CRITICAL), 5. Adaptivity, Diagnostic Scan
+### Community 406 - "s"
+Cohesion: 0.17
+Nodes (9): go(), Ir(), i(), qs(), s(), Vs(), Ws(), n() (+1 more)
 
-### Community 407 - "Integrated Editor"
-Cohesion: 0.40
-Nodes (4): Features, Integrated Editor, Open Editor, Use Case
+### Community 407 - "subruleInternal"
+Cohesion: 0.17
+Nodes (13): cstPostNonTerminal(), ol(), SUBRULE1(), SUBRULE2(), SUBRULE3(), SUBRULE4(), SUBRULE5(), SUBRULE6() (+5 more)
 
 ### Community 408 - "kn"
 Cohesion: 0.40
@@ -2024,17 +2033,17 @@ Nodes (10): 1. Decide what is already true, 2. Ask what will change the work, 4.
 Cohesion: 0.29
 Nodes (6): Click Timing, Colors, Full Options, Marker Types, Rough Markers, v-mark Directive
 
-### Community 412 - "Notes Auto Ruby"
-Cohesion: 0.40
-Nodes (4): Configuration, Example, Notes Auto Ruby, Use Case
+### Community 412 - "generate-validators.mjs"
+Cohesion: 0.18
+Nodes (10): ajv, diagramTypes, __dirname, output, portableOutputWrappers, RESERVED_TYPE_NAMES, root, schemaIds (+2 more)
 
 ### Community 413 - "Research: Human Reference Intake"
 Cohesion: 0.29
 Nodes (6): Design decisions, Existing authoritative project evidence, External literature, Privacy boundary, Research: Human Reference Intake, Scope
 
-### Community 414 - "Slot Sugar for Layouts"
-Cohesion: 0.33
-Nodes (5): Common Layouts with Slots, Explicit Default Slot, Shorthand Syntax, Slot Sugar for Layouts, Standard Vue Slot Syntax
+### Community 414 - "speckit-plan/SKILL.md"
+Cohesion: 0.18
+Nodes (10): Completion Report, Done When, Key rules, Mandatory Post-Execution Hooks, Outline, Phase 0: Outline & Research, Phase 1: Design & Contracts, Phases (+2 more)
 
 ### Community 415 - "Tasks: Signing Activity and Content Confounder Detector"
 Cohesion: 0.20
@@ -2048,13 +2057,13 @@ Nodes (9): Baselines e sistema sob teste, Critérios de sucesso e decisão, Desf
 Cohesion: 0.20
 Nodes (10): Completion gate, Init flow, Step 1: Load current state, Step 2: Explore the project, Step 3: Interview for product truth, Step 4: Write PRODUCT.md, Step 5: Record workflow defaults, Step 6: Wrap up or resume (+2 more)
 
-### Community 418 - "enqueue"
-Cohesion: 0.40
-Nodes (5): cancelWrite(), enqueue(), hy(), performNextOperation(), write()
+### Community 418 - "build-presentations.ts"
+Cohesion: 0.31
+Nodes (10): build(), catalogHtml(), defaultPaths, escapeHtml(), isObject(), JsonObject, parseArgs(), readJson() (+2 more)
 
-### Community 419 - "isSubtype"
-Cohesion: 0.50
-Nodes (4): getAllSubTypes(), getAllTypes(), isInstance(), isSubtype()
+### Community 419 - "Tasks: Hybrid Gloss-Free Readiness Evidence Integration"
+Cohesion: 0.20
+Nodes (9): Dependencies and order, Implementation strategy, Phase 1: Foundational decision contract, Phase 2: User Story 1 — Assess one video (Priority: P1), Phase 3: User Story 2 — Assess a folder (Priority: P1), Phase 4: User Story 3 — Use task and human-reference evidence (Priority: P2), Phase 5: Verification and closeout, Requirement traceability (+1 more)
 
 ### Community 420 - "Supplemental Gap Search"
 Cohesion: 0.20
@@ -2073,8 +2082,8 @@ Cohesion: 0.20
 Nodes (9): Blocked or Paused, Bug Fix During Verification, Context Full Mid-Phase, Creating Checkpoints, Examples, Git Checkpoint Commit Format, Guidelines, Phase Complete (+1 more)
 
 ### Community 424 - "CLI Commands"
-Cohesion: 0.20
-Nodes (10): Boolean Options, Build, CLI Commands, Dev Server, Export, Format, Install CLI Globally, MCP Server (+2 more)
+Cohesion: 0.12
+Nodes (14): Boolean Options, Build, CLI Commands, Dev Server, Export, Format, Install CLI Globally, MCP Server (+6 more)
 
 ### Community 425 - "Scientific Data Analysis Coordinator"
 Cohesion: 0.20
@@ -2092,9 +2101,9 @@ Nodes (9): Executar a validação, Executar testes determinísticos, Ler os resu
 Cohesion: 0.40
 Nodes (4): Interpretation, Local tests, Quickstart: Human Reference Intake, Validate an exchange file
 
-### Community 430 - "Code Block Max Height"
-Cohesion: 0.40
-Nodes (4): Code Block Max Height, Usage, Use Case, With Line Highlighting Placeholder
+### Community 430 - "Responsive Design"
+Cohesion: 0.22
+Nodes (9): Detect Input Method, Not Just Screen Size, Layout Adaptation Patterns, Mobile-First: Write It Right, Picture Element for Art Direction, Responsive Design, Responsive Images: Get It Right, Safe Areas: Handle the Notch, srcset with Width Descriptors (+1 more)
 
 ### Community 431 - "Monaco Editor"
 Cohesion: 0.33
@@ -2114,15 +2123,15 @@ Nodes (7): Checkpoint interno e resultado atual, Decisão por contexto, Estados 
 
 ### Community 435 - "Design Engineering"
 Cohesion: 0.04
-Nodes (52): 1. Should this animate at all?, 2. What is the purpose?, 3. What easing should it use?, 4. How fast should it be?, Accessibility, Animate enter states with @starting-style, Asymmetric enter/exit timing, Beauty is leverage (+44 more)
+Nodes (44): 1. Should this animate at all?, 2. What is the purpose?, 3. What easing should it use?, 4. How fast should it be?, Accessibility, Asymmetric enter/exit timing, Beauty is leverage, clip-path for Animation (+36 more)
 
 ### Community 436 - "Implementation Plan: Etapa 3 — Gloss-Free Dataset Readiness Assessment"
 Cohesion: 0.25
 Nodes (8): Constitution Check, Entradas canônicas e proveniência, Estado atual, Estrutura futura de artefatos, Implementation Plan: Etapa 3 — Gloss-Free Dataset Readiness Assessment, Sequência de execução, Summary, Technical Context
 
-### Community 437 - "speckit-clarify/SKILL.md"
-Cohesion: 0.29
-Nodes (6): Completion Report, Done When, Mandatory Post-Execution Hooks, Outline, Pre-Execution Checks, User Input
+### Community 437 - "verify-harness.ts"
+Cohesion: 0.28
+Nodes (5): hasUnresolvedSpecKitPlaceholder(), duplicateGraphPath, failures, paths, warnings
 
 ### Community 438 - "Parte 1 — Definição operacional preliminar das dimensões"
 Cohesion: 0.25
@@ -2132,9 +2141,9 @@ Nodes (8): Evidência vs. hipótese, Fundamentação científica e hipóteses me
 Cohesion: 0.22
 Nodes (8): A. Phrase-level cuts, B. Structural tells (the strongest "AI smell" in surveys), C. Rhythm — break the paper-by-paper cadence, D. Survey-specific discipline, E. Academic exceptions (relax these stop-slop rules), Per-paragraph checklist (fast pass), Precedence, Prose Hygiene (no AI tells)
 
-### Community 440 - "P"
-Cohesion: 0.38
-Nodes (6): Ar(), buildDuplicateFoundError(), buildEmptyRepetitionError(), jr(), kr(), P()
+### Community 440 - "collectValue"
+Cohesion: 0.33
+Nodes (9): collect(), collectArray(), collectObject(), collectValue(), consumeLiteral(), consumeNumber(), deletePointerSubtree(), readString() (+1 more)
 
 ### Community 441 - "Impeccable Finish Reviewer"
 Cohesion: 0.29
@@ -2156,13 +2165,13 @@ Nodes (8): Acquisition Result, Artefatos de Governança, Data Model: Estruturar 
 Cohesion: 0.22
 Nodes (8): Baixar uma amostra limitada, Limites do projeto, Listar um dataset sem baixar vídeos, Preparar o ambiente, Pré-requisitos, Quickstart: Estruturar Projeto App, Validar a suíte local, Verificar a CLI
 
-### Community 446 - "Data Model: Synthetic Visual Robustness Experiment"
-Cohesion: 0.29
-Nodes (6): Data Model: Synthetic Visual Robustness Experiment, FoldAssignment, FoldPrediction, RobustnessReport, SourceExample, SyntheticDerivative
+### Community 446 - "Component Building Principles"
+Cohesion: 0.25
+Nodes (8): Animate enter states with @starting-style, Buttons must feel responsive, Component Building Principles, Make popovers origin-aware, Never animate from scale(0), Tooltips: skip delay on subsequent hovers, Use blur to mask imperfect transitions, Use CSS transitions over keyframes for interruptible UI
 
-### Community 447 - "ft"
-Cohesion: 0.67
-Nodes (4): ft(), a(), i(), kt()
+### Community 447 - "speckit-checklist/SKILL.md"
+Cohesion: 0.25
+Nodes (7): Anti-Examples: What NOT To Do, Checklist Purpose: "Unit Tests for English", Example Checklist Types & Sample Items, Execution Steps, Post-Execution Checks, Pre-Execution Checks, User Input
 
 ### Community 448 - "stage1_review.py"
 Cohesion: 0.06
@@ -2176,9 +2185,9 @@ Nodes (6): Data Model: Signing Activity Detector, DetectorRun and Prediction, Pa
 Cohesion: 0.33
 Nodes (5): Block Math, Chemical Equations, Inline Math, LaTeX, Line Highlighting
 
-### Community 451 - "G"
-Cohesion: 1.00
-Nodes (3): G(), Ge(), a()
+### Community 451 - "ch"
+Cohesion: 0.25
+Nodes (8): ch(), gh(), h(), Sh(), vh(), yh(), ah(), Th()
 
 ### Community 452 - "Importing Slides"
 Cohesion: 0.33
@@ -2193,8 +2202,8 @@ Cohesion: 0.33
 Nodes (6): Escolha e versionamento do perfil, Interpretação e limites, Matriz requisito × evidência × estado, Parte 6 — Perfil de compatibilidade multimodal, Próximo passo, Tarefas e checkpoint
 
 ### Community 455 - "Quickstart: Visual Video Evidence"
-Cohesion: 0.33
-Nodes (5): Inspect one new video, Interpretation, Prerequisite, Quickstart: Visual Video Evidence, Validate without existing corpus data
+Cohesion: 0.18
+Nodes (9): Notebook Structure, ctxLocation(), metadata(), Technical Context, Inspect one new video, Interpretation, Prerequisite, Quickstart: Visual Video Evidence (+1 more)
 
 ### Community 456 - "Contract: Experimental Signing Activity Detector"
 Cohesion: 0.33
@@ -2204,13 +2213,17 @@ Nodes (5): Contract: Experimental Signing Activity Detector, Inputs, Raw-data in
 Cohesion: 0.22
 Nodes (8): Cadence, Confirm and stop, Phase 1: Discovery interview, Phase 2: Resolve the design direction, Phase 3: Write the brief, Round 1: purpose, people, and outcome, Round 2: material, behavior, and boundaries, Shape
 
+### Community 458 - "getCurrFollowKey"
+Cohesion: 0.29
+Nodes (8): buildFullFollowKeyStack(), flattenFollowSet(), getCurrFollowKey(), getFollowSetFromFollowKey(), getLastExplicitRuleOccurrenceIndex(), getPreviousExplicitRuleShortName(), isInCurrentRuleReSyncSet(), shortRuleNameToFullName()
+
 ### Community 459 - "Search Strategy"
 Cohesion: 0.25
 Nodes (7): Candidate Recording Rules, Database Order, Fallback Search Strings, Primary Search String, Search Logging Rules, Search Strategy, Stopping Rule
 
-### Community 460 - "Line Highlighting"
-Cohesion: 0.40
-Nodes (4): Dynamic (Click-based), Line Highlighting, Special Values, Static Highlighting
+### Community 460 - "resume.ts"
+Cohesion: 0.29
+Nodes (3): colorEnabled, lines, phaseIndex
 
 ### Community 462 - "Adversarial Literature Checklist"
 Cohesion: 0.25
@@ -2248,6 +2261,30 @@ Nodes (7): Decisão: implementar a regra nas instruções do subagente, Decisão
 Cohesion: 0.25
 Nodes (7): Decision 1: Preserve multiple frame-rate signals, Decision 2: Treat frame count as nullable and auditable, Decision 3: Keep inspection separate from notebook presentation, Decision 4: Classify FPS hypotheses independently, Decision 5: Failure isolation and stream ambiguity, Decision 6: Toolchain traceability, Research: Validar Metadados Técnicos de Vídeo
 
+### Community 473 - "speckit-clarify/SKILL.md"
+Cohesion: 0.29
+Nodes (6): Completion Report, Done When, Mandatory Post-Execution Hooks, Outline, Pre-Execution Checks, User Input
+
+### Community 474 - "Data Model: Synthetic Visual Robustness Experiment"
+Cohesion: 0.29
+Nodes (6): Data Model: Synthetic Visual Robustness Experiment, FoldAssignment, FoldPrediction, RobustnessReport, SourceExample, SyntheticDerivative
+
+### Community 475 - "Slot Sugar for Layouts"
+Cohesion: 0.33
+Nodes (5): Common Layouts with Slots, Explicit Default Slot, Shorthand Syntax, Slot Sugar for Layouts, Standard Vue Slot Syntax
+
+### Community 476 - "sizeCapture-AUIHAOQW-CuTwJ45p.js"
+Cohesion: 0.60
+Nodes (5): a(), i(), n(), o(), r()
+
+### Community 477 - "Contract: Hybrid Readiness Assessment"
+Cohesion: 0.33
+Nodes (5): Commands, Contract: Hybrid Readiness Assessment, Decision vocabulary, Evidence requirements, Folder and safety behavior
+
+### Community 478 - "Research: Hybrid Readiness Evidence Integration"
+Cohesion: 0.33
+Nodes (5): Design decision, Existing evidence and limits, References, Research: Hybrid Readiness Evidence Integration, Scientific considerations
+
 ### Community 479 - "Third-party notices"
 Cohesion: 0.29
 Nodes (6): JetBrains Mono, No additional rights granted, OpenAI mark, Pele, Simple Icons, Third-party notices
@@ -2260,6 +2297,18 @@ Nodes (6): Design principles, Frontend Design, Ground your designs in the subjec
 Cohesion: 0.13
 Nodes (14): 1. Accessibility (A11y), 2. Performance, 3. Theming, 4. Responsive Design, 5. Implementation Integrity (CRITICAL), Audit Health Score, Detailed Findings by Severity, Diagnostic Scan (+6 more)
 
+### Community 482 - "Open Graph Image"
+Cohesion: 0.40
+Nodes (4): Auto-generate, Custom URL, Local Image, Open Graph Image
+
+### Community 483 - "Line Highlighting"
+Cohesion: 0.40
+Nodes (4): Dynamic (Click-based), Line Highlighting, Special Values, Static Highlighting
+
+### Community 484 - "Code Block Max Height"
+Cohesion: 0.40
+Nodes (4): Code Block Max Height, Usage, Use Case, With Line Highlighting Placeholder
+
 ### Community 485 - "Impeccable Manual Edit Applier"
 Cohesion: 0.29
 Nodes (6): Checks, Entry Atomicity, Impeccable Manual Edit Applier, Input Contract, Output Contract, Workflow
@@ -2267,6 +2316,10 @@ Nodes (6): Checks, Entry Atomicity, Impeccable Manual Edit Applier, Input Contra
 ### Community 487 - "live-browser-ignores.js"
 Cohesion: 0.52
 Nodes (6): globToRegex(), matchesScope(), normalizeIgnoreRule(), normalizeIgnoreValue(), pageCandidates(), resolveDetectIgnores()
+
+### Community 488 - "Navigation Direction Variants"
+Cohesion: 0.40
+Nodes (4): CSS Classes, Navigation Direction Variants, UnoCSS Variants, Use Case
 
 ### Community 489 - "Session Handoff Protocol"
 Cohesion: 0.29
@@ -2283,6 +2336,14 @@ Nodes (6): Bias and confidence, Data extraction and synthesis, Discovery and sel
 ### Community 492 - "Literature Discovery and Recall Assurance Contract"
 Cohesion: 0.29
 Nodes (6): Corpus manifest, Hard failures, Literature Discovery and Recall Assurance Contract, Recall-audit artifact, Required assurance for systematic profiles, Review profiles
+
+### Community 493 - "Jt"
+Cohesion: 0.40
+Nodes (5): Jt(), ct(), ot(), st(), xt()
+
+### Community 494 - "ro"
+Cohesion: 0.50
+Nodes (4): ao(), io(), ro(), so()
 
 ### Community 502 - "PDF Translation Coordinator"
 Cohesion: 0.29
@@ -2329,8 +2390,8 @@ Cohesion: 0.33
 Nodes (5): Enable Remote Access, Password Protection, Remote Access, Remote Tunnel, Use Cases
 
 ### Community 567 - "subrule"
-Cohesion: 0.06
-Nodes (43): Outline, ACTION(), after(), assign(), assignWithoutOverride(), before(), construct(), constructInfix() (+35 more)
+Cohesion: 0.07
+Nodes (34): Outline, ACTION(), after(), assign(), assignWithoutOverride(), before(), construct(), constructInfix() (+26 more)
 
 ### Community 570 - "Relatório da execução — minds-libras-raw"
 Cohesion: 0.33
@@ -2462,23 +2523,23 @@ Nodes (4): Calculating Effect Sizes, Confidence Intervals for Effect Sizes, Effe
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `libras-translation`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5179 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **74 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5269 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **75 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `"../../node_modules/.pnpm/elkjs@0.9.3/node_modules/elkjs/lib/elk.bundled.js"()` connect `"../../node_modules/.pnpm/elkjs@0.9.3/node_modules/elkjs/lib/elk.bundled.js"` to `elk-V4PLJRSU-BPyaOoU3.js`, `_n`, `Authoring contract`, `_r`, `o`, `v`, `_r`, `_t`, `a`, `ds`, `blt`, `Y`?**
-  _High betweenness centrality (0.124) - this node is a cross-community bridge._
+- **Why does `"../../node_modules/.pnpm/elkjs@0.9.3/node_modules/elkjs/lib/elk.bundled.js"()` connect `"../../node_modules/.pnpm/elkjs@0.9.3/node_modules/elkjs/lib/elk.bundled.js"` to `elk-V4PLJRSU-BPyaOoU3.js`, `_n`, `ch`, `w`, `b`, `_r`, `ad`, `ent`, `a`, `ri`, `Y`?**
+  _High betweenness centrality (0.123) - this node is a cross-community bridge._
 - **Are the 1979 inferred relationships involving `"../../node_modules/.pnpm/elkjs@0.9.3/node_modules/elkjs/lib/elk.bundled.js"()` (e.g. with `_0e()` and `_1e()`) actually correct?**
   _`"../../node_modules/.pnpm/elkjs@0.9.3/node_modules/elkjs/lib/elk.bundled.js"()` has 1979 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `libras-translation` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `elk-V4PLJRSU-BPyaOoU3.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.05365296803652968 - nodes in this community are weakly interconnected._
-- **Why does `Native diagram authoring` connect `class` to `Authoring contract`, `render.mjs`, `v`, `Delivery contract`, `compileWorkflowInternal`, `sources`?**
-  _High betweenness centrality (0.088) - this node is a cross-community bridge._
+  _Cohesion score 0.04331612162937464 - nodes in this community are weakly interconnected._
+- **Why does `Native diagram authoring` connect `class` to `Entity-Relationship Renderer`, `render.mjs`, `Delivery contract`, `a`, `compileWorkflowInternal`, `sources`?**
+  _High betweenness centrality (0.087) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `_n()` (e.g. with `chunk-II7VFZ6N-DAmTOYV2.js` and `yn()`) actually correct?**
   _`_n()` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **Should `shiki-DSwSl4kt.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.009940582853909271 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.009658038577946424 - nodes in this community are weakly interconnected._

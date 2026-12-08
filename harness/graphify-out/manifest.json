@@ -2382,27 +2382,27 @@
     "semantic_hash": ""
   },
   "artifacts/architecture/architecture-refresh.json": {
-    "mtime": 1796737828.9721513,
-    "seen": 1796740168.955829,
-    "ast_hash": "b02ed9d0db79090be2aa019ce82cb15c",
+    "mtime": 1796750993.561531,
+    "seen": 1796751645.2819626,
+    "ast_hash": "526f84e7f142704e1a7770201eec434f",
     "semantic_hash": ""
   },
   "artifacts/architecture/html/libras-data-pipeline.browser-check.json": {
-    "mtime": 1796737828.9796073,
-    "seen": 1796740168.9558375,
-    "ast_hash": "634c83345c9828322f3f5d4fa0e8d04d",
+    "mtime": 1796750992.8086877,
+    "seen": 1796751645.2819705,
+    "ast_hash": "f1f69fe96448255175ec8a45a19c6e43",
     "semantic_hash": ""
   },
   "artifacts/architecture/html/libras-data-pipeline.delivery.json": {
-    "mtime": 1796737828.982644,
-    "seen": 1796740168.9558415,
-    "ast_hash": "d30ee8a8fb68046ee8955cbf9423f474",
+    "mtime": 1796750900.593042,
+    "seen": 1796751645.281974,
+    "ast_hash": "edc443ccdeb059ea2cc5add6ebf415f4",
     "semantic_hash": ""
   },
   "artifacts/architecture/html/libras-data-pipeline.finalize.json": {
-    "mtime": 1796737828.9856834,
-    "seen": 1796740168.95585,
-    "ast_hash": "cae07c95942222eb522fcedb96e825ad",
+    "mtime": 1796750993.0364554,
+    "seen": 1796751645.281981,
+    "ast_hash": "80f644c01292ca3d8aef0af51d0e87bb",
     "semantic_hash": ""
   },
   "artifacts/architecture/html/libras-data-pipeline.review-2/libras-data-pipeline.finalize-summary.json": {
@@ -4584,9 +4584,9 @@
     "semantic_hash": ""
   },
   "artifacts/architecture/html/libras-data-pipeline.finalize-summary.json": {
-    "mtime": 1796737828.984667,
-    "seen": 1796740168.955846,
-    "ast_hash": "aad7d28813940afccb3b9c356bc5aa9c",
+    "mtime": 1796750993.273694,
+    "seen": 1796751645.2819777,
+    "ast_hash": "54b01adf51321208613055c86a487aaa",
     "semantic_hash": ""
   },
   "specs/005-gloss-free-dataset-readiness/evidence-map.md": {
@@ -4920,111 +4920,159 @@
     "semantic_hash": ""
   },
   "specs/011-signing-activity-detector/spec.md": {
-    "mtime": 1796737829.5942993,
-    "seen": 1796740169.1989162,
+    "mtime": 1796741056.579874,
+    "seen": 1796741477.008939,
     "ast_hash": "9bb98f4dec1232808b74b7dffa29b328",
     "semantic_hash": ""
   },
   "specs/011-signing-activity-detector/checklists/requirements.md": {
-    "mtime": 1796737829.578735,
-    "seen": 1796740169.1988926,
+    "mtime": 1796741056.559857,
+    "seen": 1796741477.0089185,
     "ast_hash": "996fd26a4af9d6dae770ebc713fa019c",
     "semantic_hash": ""
   },
   "specs/011-signing-activity-detector/contracts/activity-detector-output.md": {
-    "mtime": 1796737829.580753,
-    "seen": 1796740169.1988974,
+    "mtime": 1796741056.5617228,
+    "seen": 1796741477.0089228,
     "ast_hash": "2c4652f639fc64f0d32ff2cc2d14c610",
     "semantic_hash": ""
   },
   "specs/011-signing-activity-detector/data-model.md": {
-    "mtime": 1796737829.5872228,
-    "seen": 1796740169.1989014,
+    "mtime": 1796741056.5696614,
+    "seen": 1796741477.0089264,
     "ast_hash": "47f8b8e70ead4efa0554173b01fac0c6",
     "semantic_hash": ""
   },
   "specs/011-signing-activity-detector/plan.md": {
-    "mtime": 1796737829.5907288,
-    "seen": 1796740169.1989062,
+    "mtime": 1796741056.5744326,
+    "seen": 1796741477.0089302,
     "ast_hash": "04312bf1697098a0c25d33e9f80e9f08",
     "semantic_hash": ""
   },
   "specs/011-signing-activity-detector/quickstart.md": {
-    "mtime": 1796737829.5927544,
-    "seen": 1796740169.1989095,
+    "mtime": 1796741056.5744326,
+    "seen": 1796741477.0089335,
     "ast_hash": "6d810ec50efe064a09da02fbbcf4c6ab",
     "semantic_hash": ""
   },
   "specs/011-signing-activity-detector/research.md": {
-    "mtime": 1796737829.5942993,
-    "seen": 1796740169.198913,
+    "mtime": 1796741056.5744326,
+    "seen": 1796741477.0089364,
     "ast_hash": "84a6294cec4f33071ef53fade570f34b",
     "semantic_hash": ""
   },
   "specs/011-signing-activity-detector/tasks.md": {
-    "mtime": 1796737829.5980425,
-    "seen": 1796740169.1989198,
+    "mtime": 1796741056.579874,
+    "seen": 1796741477.0089424,
     "ast_hash": "3d4909b0785c10aed050d5ca19451e58",
     "semantic_hash": ""
   },
   "artifacts/architecture/html/libras-data-pipeline.html": {
-    "mtime": 1796736858.33633,
-    "seen": 1796737120.9454556,
+    "mtime": 1796750900.3608713,
+    "seen": 1796751645.4861882,
     "ast_hash": "b42117b1a1dc761efa0d4fe58471615b",
     "semantic_hash": ""
   },
   "artifacts/reports/executions/feature011-signing-activity-detector-closeout-2026-12-06.md": {
-    "mtime": 1796737828.9887395,
-    "seen": 1796740169.1607757,
+    "mtime": 1796741055.910029,
+    "seen": 1796741476.9719245,
     "ast_hash": "55ac15c5e571ce1b452e471c53c94131",
     "semantic_hash": ""
   },
   "artifacts/reports/executions/feature012-activity-generalization-closeout-2026-12-08.md": {
-    "mtime": 1796740223.311749,
-    "seen": 1796740631.217291,
-    "ast_hash": "bb6a4279507f4ce9f70e64b3d7db60fa",
+    "mtime": 1796741065.0495796,
+    "seen": 1796741476.9719298,
+    "ast_hash": "2594e046d63f08b23e2367a5ff4efd28",
     "semantic_hash": ""
   },
   "specs/012-activity-generalization-audit/checklists/requirements.md": {
-    "mtime": 1796738006.2388482,
-    "seen": 1796740169.1989236,
-    "ast_hash": "d4dbb34a7813e8fc06cdf41467b073fa",
+    "mtime": 1796741065.369479,
+    "seen": 1796741477.0089457,
+    "ast_hash": "86c9b5feb33f235334fd05e9ec88cb72",
     "semantic_hash": ""
   },
   "specs/012-activity-generalization-audit/data-model.md": {
-    "mtime": 1796738317.1146,
-    "seen": 1796740169.1989267,
-    "ast_hash": "49fe4b08f7a57a7173e66a69cfd73673",
+    "mtime": 1796741065.369479,
+    "seen": 1796741477.0089502,
+    "ast_hash": "04c6ba417d93ec5706a008eacab2f91e",
     "semantic_hash": ""
   },
   "specs/012-activity-generalization-audit/plan.md": {
-    "mtime": 1796738260.2115524,
-    "seen": 1796740169.1989293,
-    "ast_hash": "854c31e00ac48ccb2b5276771a8fd7d9",
+    "mtime": 1796741065.3796926,
+    "seen": 1796741477.0089545,
+    "ast_hash": "67ca0ac83ddb6025470074d1de19242c",
     "semantic_hash": ""
   },
   "specs/012-activity-generalization-audit/quickstart.md": {
-    "mtime": 1796738317.1146,
-    "seen": 1796740169.1989324,
-    "ast_hash": "8aaacf94a400986e487ed79f63783111",
+    "mtime": 1796741065.3796926,
+    "seen": 1796741477.0089595,
+    "ast_hash": "0ea1c9790d36e29ddbe4ba45ad658f76",
     "semantic_hash": ""
   },
   "specs/012-activity-generalization-audit/research.md": {
-    "mtime": 1796739797.444767,
-    "seen": 1796740169.1989353,
-    "ast_hash": "9e2fe70bd59ac0e2dfc8543d919b6ef5",
+    "mtime": 1796741065.3829205,
+    "seen": 1796741477.008963,
+    "ast_hash": "8fb73016aebe66c4cd2ecbc6b4b7afb4",
     "semantic_hash": ""
   },
   "specs/012-activity-generalization-audit/spec.md": {
-    "mtime": 1796740223.3023374,
-    "seen": 1796740631.266286,
-    "ast_hash": "3b7f86cf52f40bc9c2347414e24ed44e",
+    "mtime": 1796741065.3829205,
+    "seen": 1796741477.0089662,
+    "ast_hash": "bf97b3c91b69de9f9cff0fc625f49fe7",
     "semantic_hash": ""
   },
   "specs/012-activity-generalization-audit/tasks.md": {
-    "mtime": 1796740223.2934165,
-    "seen": 1796740631.266291,
-    "ast_hash": "56dbc427c22b5c7364fe2de161b1e056",
+    "mtime": 1796741065.3896563,
+    "seen": 1796741477.0089693,
+    "ast_hash": "f90462c8e6a2b449e12d55550c830289",
+    "semantic_hash": ""
+  },
+  "specs/013-hybrid-readiness-integration/contracts/readiness-assessment.md": {
+    "mtime": 1796751051.8574467,
+    "seen": 1796751645.5303829,
+    "ast_hash": "ebc34cca9eaeabe165b183f845e2dbec",
+    "semantic_hash": ""
+  },
+  "specs/013-hybrid-readiness-integration/data-model.md": {
+    "mtime": 1796751051.8594618,
+    "seen": 1796751645.5303872,
+    "ast_hash": "11e2a977864a1b48e9adff47f3c8f03c",
+    "semantic_hash": ""
+  },
+  "specs/013-hybrid-readiness-integration/plan.md": {
+    "mtime": 1796741753.7237608,
+    "seen": 1796750896.370671,
+    "ast_hash": "5810a3dc71b2dbf8dc5bbb7f71021e0d",
+    "semantic_hash": ""
+  },
+  "specs/013-hybrid-readiness-integration/quickstart.md": {
+    "mtime": 1796751051.861481,
+    "seen": 1796751645.5307488,
+    "ast_hash": "b5e6fcead19da2429b777ba0a8b0c9ef",
+    "semantic_hash": ""
+  },
+  "specs/013-hybrid-readiness-integration/research.md": {
+    "mtime": 1796751121.6547675,
+    "seen": 1796751645.5307543,
+    "ast_hash": "56700b14b55b8e5f23b0f8e1355dc3ff",
+    "semantic_hash": ""
+  },
+  "specs/013-hybrid-readiness-integration/spec.md": {
+    "mtime": 1796741753.6790562,
+    "seen": 1796750896.3706803,
+    "ast_hash": "f479e193357eba15e66542403d8804ca",
+    "semantic_hash": ""
+  },
+  "specs/013-hybrid-readiness-integration/tasks.md": {
+    "mtime": 1796751677.2743948,
+    "seen": 1796751962.7429824,
+    "ast_hash": "ea3c217187ffa734011392012dcc7063",
+    "semantic_hash": ""
+  },
+  "artifacts/reports/executions/feature013-hybrid-readiness-closeout-2026-12-08.md": {
+    "mtime": 1796751677.2660246,
+    "seen": 1796751962.6764786,
+    "ast_hash": "011b8fe99064e3dc3fe7dd9dfab48657",
     "semantic_hash": ""
   },
   ".agents/skills/archify/package-lock.json": {
