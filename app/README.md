@@ -187,3 +187,38 @@ O resultado permanece pending_human_review para o V-LIBRASIL. A execução não
 emite decisão global da Etapa 1, não processa o MINDS-Libras e não inicia EDA,
 Etapa 2 ou treinamento. Os sete eixos do relatório são um agrupamento operacional
 dos requisitos existentes; cada status inclui justificativa e evidências.
+
+
+## Identificação experimental em vídeo
+
+O modelo tem dois sinais separados: um detector temporal procura atividade compatível com sinalização e um cabeçote de conteúdo compara janelas com exemplos preliminares de sinais isolados e candidatos fracos de gestos/ações. O cabeçote v2 ainda confunde gestos humanos comuns com sinais: no teste oficial por sujeitos não vistos do IPN Hand, marcou como sinais 50 dos 52 vídeos candidatos fracos de gesto/background. Isso não é uma taxa científica de falso positivo, mas mostra que esta versão ainda não separa Libras de gestos comuns de modo confiável.
+
+A versão v2 é **experimental e não validada cientificamente**. `LIBRAS_EVIDENCE` significa somente que o classificador encontrou janelas parecidas com exemplos preliminares. Não comprova que o vídeo está em Libras. Os scores não são percentuais de certeza, e o modelo não avalia tradução gloss-free nem anotações textuais.
+
+Avaliar um vídeo local:
+
+```powershell
+uv run libras modelo identificar-video `
+  --video "C:\videos\exemplo.mp4" `
+  --modelo-conteudo model/libras-temporal-content-head-experimental-feature015-20261227T224500Z-v2-ipn.joblib
+```
+
+Avaliar uma pasta e gerar um relatório JSON único:
+
+```powershell
+uv run libras modelo identificar-pasta `
+  --pasta "C:\videos\dataset" `
+  --modelo-conteudo model/libras-temporal-content-head-experimental-feature015-20261227T224500Z-v2-ipn.joblib
+```
+
+Esses comandos usam a CLI existente e dependências do `pyproject.toml`, mas também precisam do checkpoint de atividade e dos arquivos MediaPipe usados pelo extrator. O código não está embutido nos pesos. A revisão evoluída ainda não foi publicada: o upload está bloqueado até documentar os direitos dos pesos treinados com V-LIBRASIL e associar o subset MINDS local a uma revisão licenciada. O destino planejado continua sendo [mdba/libras-temporal-sign-activity-detector](https://huggingface.co/mdba/libras-temporal-sign-activity-detector), na mesma URL.
+
+Artefatos e resultados estão em `model/libras-temporal-content-head-experimental-feature015-20261227T224500Z-v2-ipn.json` e `data/processed/libras-identification/feature015-ipn-temporal-20261227T220000Z/`.
+
+
+## Tentativa de balanceamento por fonte
+
+Uma v3 local foi treinada com peso total igual por conjunto dentro de cada classe de supervisão. Ela teve balanced accuracy 0,762 contra rótulos fracos na validação (a v2: 0,964), e marcou 51/52 candidatos IPN e 194/413 candidatos HMDB como exemplos de sinais. Essa política não foi selecionada. Como a hipótese surgiu após observar erros IPN da v2, os resultados v3 no mesmo teste são diagnósticos pós-hoc, não uma avaliação independente. O artefato v3 e seu relatório ficam preservados ao lado da v2.
+
+
+O fluxo de pasta também foi executado localmente em um diretório de um vídeo de teste IPN, usando um hard link para não alterar o original. A CLI gerou um relatório consolidado com uma linha. O estado foi `LIBRAS_EVIDENCE`; por se tratar do mesmo candidato fraco IPN, isso confirma o funcionamento da CLI, mas também mantém visível o erro de conteúdo observado.
