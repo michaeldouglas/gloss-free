@@ -471,6 +471,7 @@ def run_hybrid_assessment(
     task_profile_path: "Any" = None,
     reference_path: "Any" = None,
     model_path: "Any" = None,
+    temporal_model_path: "Any" = None,
     output_path: "Any" = None,
     visual_candidates: bool = False,
 ) -> dict[str, Any]:
@@ -484,6 +485,7 @@ def run_hybrid_assessment(
     from pathlib import Path
 
     from .model.activity_detector import predict_activity_paths
+    from .model.temporal_activity import assess_temporal_paths
     from .annotation_reference import validate_annotation_file
     from .config import Settings
     from .video_readiness import inspect_video
@@ -532,6 +534,13 @@ def run_hybrid_assessment(
         for result in activity_results
         if result.get("video")
     }
+    temporal_by_path = {}
+    if temporal_model_path is not None:
+        temporal_results = assess_temporal_paths(ordered_paths, root, Path(temporal_model_path).expanduser().resolve())
+        temporal_by_path = {
+            Path(result["input_path"]).expanduser().resolve(): result
+            for result in temporal_results
+        }
 
     results: list[dict[str, Any]] = []
     for index, path in enumerate(ordered_paths):
@@ -554,13 +563,21 @@ def run_hybrid_assessment(
                 "visual_observations": None,
             }
         try:
-            results.append(build_video_assessment(
+            assessment = build_video_assessment(
                 path,
                 activity,
                 task_profile=profile,
                 technical_result=technical,
                 reference_report=reference_report,
-            ))
+            )
+            if temporal_model_path is not None:
+                assessment["temporal_activity_evidence"] = temporal_by_path.get(path, {
+                    "schema_version": "temporal-assessment.v1",
+                    "model": {"status": "UNAVAILABLE"}, "intervals": [],
+                    "readiness_effect": "SIGN_ACTIVITY_ALONE_CANNOT_PRODUCE_ACEITO",
+                    "limitations": ["Evidência temporal não foi produzida para este vídeo."],
+                })
+            results.append(assessment)
         except Exception as exc:
             results.append({
                 "schema_version": ASSESSMENT_SCHEMA,

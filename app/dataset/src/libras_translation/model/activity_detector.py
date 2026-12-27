@@ -10,6 +10,7 @@ import joblib
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score, confusion_matrix, precision_recall_fscore_support
+from libras_translation.model.temporal_activity import TemporalFeatureSequence, flow_timestamps
 
 ACTIVITY_MODEL_VERSION = "mediapipe-local-activity-features-v2-square-letterbox"
 SAMPLE_FPS = 10.0
@@ -183,6 +184,45 @@ class ActivityFeatureExtractor:
         return features, {
             "status": "SUCCESS", "reason": None, "duration_seconds": duration, "input_sha256": _sha(video_path), **diagnostics,
         }
+
+    def extract_temporal(self, video_path: Path) -> tuple[TemporalFeatureSequence, np.ndarray, dict]:
+        """Extract ordered pairwise motion without changing the legacy video vector."""
+        frames, duration = _decode_video(video_path)
+        points, visible, diagnostics = _landmarks_from_frames(
+            frames, self.pose_landmarker, self.hand_landmarker, self.mp,
+        )
+        diagnostics["pose_model_sha256"] = _sha(self.pose_task)
+        diagnostics["hand_model_sha256"] = _sha(self.hand_task)
+        frame_timestamps = np.arange(len(frames), dtype=np.float64) / SAMPLE_FPS
+        timestamps = flow_timestamps(frame_timestamps)
+        if len(frames) < 2:
+            flow = np.zeros((0, 75), dtype=np.float32)
+            pair_visibility = np.zeros((0, 75), dtype=np.float32)
+        else:
+            flow = _flow_sequence(points, visible)
+            pair_visibility = np.minimum(visible[:-1], visible[1:])
+        status = "SUCCESS" if diagnostics["pose_frame_coverage"] > 0 and len(flow) else "INSUFFICIENT_EVIDENCE"
+        sequence = TemporalFeatureSequence.from_arrays(
+            timestamps_seconds=timestamps,
+            flow=flow,
+            visibility=pair_visibility,
+            extraction_status=status,
+        )
+        legacy_features = (
+            _video_feature_vector(flow, pair_visibility)
+            if len(flow)
+            else np.zeros(19, dtype=np.float32)
+        )
+        diagnostics.update({
+            "status": status,
+            "reason": None if status == "SUCCESS" else "INSUFFICIENT_TEMPORAL_LANDMARK_EVIDENCE",
+            "duration_seconds": duration,
+            "input_sha256": _sha(video_path),
+            "temporal_feature_schema": sequence.feature_schema_version,
+            "temporal_sample_count": int(len(timestamps)),
+            "temporal_timestamp_reference": "midpoint_between_adjacent_samples_at_existing_10_fps",
+        })
+        return sequence, legacy_features, diagnostics
 
     def __enter__(self):
         return self
