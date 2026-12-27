@@ -266,9 +266,15 @@ def normalize_probe_payload(
             "codec": "available" if not _is_missing(stream.get("codec_name")) else "missing",
         },
         "raw": {
+            "width": stream.get("width"),
+            "height": stream.get("height"),
+            "avg_frame_rate": avg_rate_raw,
+            "r_frame_rate": nominal_rate_raw,
             "nb_frames": stream.get("nb_frames"),
             "nb_read_frames": fallback_stream.get("nb_read_frames"),
             "duration": duration_raw if duration_raw is not None else stream.get("duration"),
+            "codec_name": stream.get("codec_name"),
+            "format_name": format_payload.get("format_name"),
         },
         "error": fallback_error,
     }
@@ -278,6 +284,7 @@ def probe_video(
     video_path: Path,
     *,
     ffprobe_executable: str = "ffprobe",
+    timeout_seconds: float = 60.0,
     runner: ProbeRunner = subprocess.run,
 ) -> dict[str, Any]:
     """Probe one video and optionally count frames, isolating file failures."""
@@ -288,7 +295,9 @@ def probe_video(
         return _error_payload("arquivo de vídeo inexistente", command=command, exit_code=None)
 
     try:
-        primary = runner(command, shell=False, capture_output=True, text=True, check=False)
+        primary = runner(command, shell=False, capture_output=True, text=True, check=False, timeout=timeout_seconds)
+    except subprocess.TimeoutExpired:
+        return _error_payload("tempo limite excedido durante a inspeção", command=command, exit_code=None)
     except OSError as exc:
         return _error_payload(str(exc), command=command, exit_code=None)
     if primary.returncode != 0:
@@ -329,6 +338,17 @@ def probe_video(
             capture_output=True,
             text=True,
             check=False,
+            timeout=timeout_seconds,
+        )
+    except subprocess.TimeoutExpired:
+        return normalize_probe_payload(
+            payload,
+            command=command,
+            exit_code=primary.returncode,
+            fallback_payload={},
+            fallback_command=fallback_command,
+            fallback_exit_code=None,
+            fallback_stderr="tempo limite excedido durante a contagem complementar",
         )
     except OSError as exc:
         return normalize_probe_payload(

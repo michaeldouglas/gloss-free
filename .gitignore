@@ -1,5 +1,8 @@
 old/
 
+# Disposable project status snapshots
+docs/status/
+
 # Generated Python and test artifacts
 __pycache__/
 *.py[cod]

@@ -74,6 +74,132 @@ class CliTests(unittest.TestCase):
         self.assertIn("Usage:", result.output)
         self.assertNotIn("Selecione", result.output)
 
+    def test_reference_validate_help_and_success_remain_structural_only(self):
+        help_result = self.invoke(["reference", "validate", "--help"])
+        self.assertEqual(help_result.exit_code, 0, help_result.output)
+        self.assertIn("--input", help_result.output)
+
+        with TemporaryDirectory() as temporary_directory:
+            source = Path(temporary_directory) / "references.jsonl"
+            source.write_text("fixture\n", encoding="utf-8")
+            result_payload = {
+                "structural_status": "STRUCTURALLY_VALID",
+                "expert_review_status": "REQUIRED",
+                "records_seen": 2,
+                "human_reference_records": 2,
+                "non_reference_records": 0,
+                "invalid_records": 0,
+                "disagreements": [{"status": "UNRESOLVED_HUMAN_REVIEW"}],
+                "segment_alignment_reviews": [],
+                "report_path": str(Path(temporary_directory) / "derived" / "report.json"),
+            }
+            with patch.object(cli, "validate_annotation_file", return_value=result_payload) as validator:
+                result = self.invoke(["reference", "validate", "--input", str(source)])
+        self.assertEqual(result.exit_code, 0, result.output)
+        self.assertIn("estruturalmente válido", result.output)
+        self.assertIn("revisão especializada obrigatória", result.output)
+        self.assertIn("discordâncias pendentes", result.output.lower())
+        self.assertEqual(validator.call_args.args[0], source)
+
+    def test_reference_validate_invalid_report_and_failure_are_nonzero_in_portuguese(self):
+        with TemporaryDirectory() as temporary_directory:
+            source = Path(temporary_directory) / "references.jsonl"
+            source.write_text("fixture\n", encoding="utf-8")
+            invalid_payload = {
+                "structural_status": "INVALID", "expert_review_status": "REQUIRED",
+                "records_seen": 1, "human_reference_records": 0,
+                "non_reference_records": 0, "invalid_records": 1,
+                "disagreements": [], "segment_alignment_reviews": [],
+                "report_path": str(Path(temporary_directory) / "derived" / "report.json"),
+            }
+            with patch.object(cli, "validate_annotation_file", return_value=invalid_payload):
+                invalid = self.invoke(["reference", "validate", "--input", str(source)])
+            with patch.object(cli, "validate_annotation_file", side_effect=FileExistsError("private path")):
+                failure = self.invoke(["reference", "validate", "--input", str(source)])
+        self.assertEqual(invalid.exit_code, 2, invalid.output)
+        self.assertIn("inconsistências estruturais", invalid.output)
+        self.assertEqual(failure.exit_code, 1, failure.output)
+        self.assertIn("Falha na validação estrutural", failure.output)
+        self.assertNotIn("private path", failure.output)
+
+    def test_video_inspect_requires_one_input_and_reports_non_linguistic_scope(self):
+        help_result = self.invoke(["video", "inspect", "--help"])
+        self.assertEqual(help_result.exit_code, 0, help_result.output)
+        self.assertIn("--input", help_result.output)
+
+        with TemporaryDirectory() as temporary_directory:
+            video = Path(temporary_directory) / "clip.mp4"
+            video.write_bytes(b"fixture")
+            result_payload = {
+                "inspection": {"status": "SUCCESS"},
+                "report_path": str(Path(temporary_directory) / "derived" / "video_readiness.json"),
+            }
+            with patch.object(cli, "inspect_video", return_value=result_payload) as inspector:
+                result = self.invoke(["video", "inspect", "--input", str(video), "--output", str(Path(temporary_directory) / "derived")])
+        self.assertEqual(result.exit_code, 0, result.output)
+        self.assertIn("conteúdo de Libras e adequação gloss-free: não avaliados", result.output)
+        self.assertIn("Relatório JSON:", result.output)
+        self.assertEqual(inspector.call_args.args[0], video)
+
+    def test_video_inspect_visual_candidates_are_opt_in_and_described_in_portuguese(self):
+        help_result = self.invoke(["video", "inspect", "--help"])
+        self.assertEqual(help_result.exit_code, 0, help_result.output)
+        self.assertIn("--visual-candidates", help_result.output)
+        self.assertIn("--sample-fps", help_result.output)
+
+        with TemporaryDirectory() as temporary_directory:
+            video = Path(temporary_directory) / "clip.mp4"
+            video.write_bytes(b"fixture")
+            result_payload = {
+                "inspection": {"status": "SUCCESS"},
+                "visual_observations": {"status": "COMPLETE"},
+                "report_path": str(Path(temporary_directory) / "derived" / "video_readiness.json"),
+            }
+            with patch.object(cli, "inspect_video", return_value=result_payload) as inspector:
+                result = self.invoke(["video", "inspect", "--input", str(video), "--visual-candidates", "--sample-fps", "2.0"])
+        self.assertEqual(result.exit_code, 0, result.output)
+        self.assertIn("observações candidatas registradas", result.output)
+        self.assertIn("não avaliadas", result.output)
+        self.assertTrue(inspector.call_args.kwargs["visual_candidates"])
+        self.assertEqual(inspector.call_args.kwargs["sample_fps"], 2.0)
+
+    def test_video_inspect_visual_tool_failure_returns_nonzero_in_portuguese(self):
+        with TemporaryDirectory() as temporary_directory:
+            video = Path(temporary_directory) / "clip.mp4"
+            video.write_bytes(b"fixture")
+            result_payload = {
+                "inspection": {"status": "SUCCESS"},
+                "visual_observations": {"status": "ERROR", "error": {"code": "FFMPEG_UNAVAILABLE"}},
+                "report_path": str(Path(temporary_directory) / "derived" / "video_readiness.json"),
+            }
+            with patch.object(cli, "inspect_video", return_value=result_payload):
+                result = self.invoke(["video", "inspect", "--input", str(video), "--visual-candidates"])
+        self.assertEqual(result.exit_code, 2, result.output)
+        self.assertIn("falha ao registrar observações candidatas", result.output)
+
+    def test_video_inspect_probe_failure_exits_nonzero_in_portuguese(self):
+        with TemporaryDirectory() as temporary_directory:
+            video = Path(temporary_directory) / "clip.mp4"
+            video.write_bytes(b"fixture")
+            with patch.object(cli, "inspect_video", side_effect=OSError("ffprobe indisponível")):
+                result = self.invoke(["video", "inspect", "--input", str(video)])
+        self.assertEqual(result.exit_code, 1)
+        self.assertIn("Falha na inspeção", result.output)
+
+    def test_video_inspect_missing_input_and_output_failure_exit_nonzero(self):
+        with TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            missing = self.invoke(["video", "inspect", "--input", str(root / "missing.mp4")])
+            self.assertEqual(missing.exit_code, 1)
+            self.assertIn("Falha na inspeção", missing.output)
+
+            video = root / "clip.mp4"
+            video.write_bytes(b"fixture")
+            with patch.object(cli, "inspect_video", side_effect=FileExistsError("report already exists")):
+                output_failure = self.invoke(["video", "inspect", "--input", str(video)])
+        self.assertEqual(output_failure.exit_code, 1)
+        self.assertIn("Falha na inspeção", output_failure.output)
+
     def test_invalid_dataset_uses_usage_exit_code(self):
         result = self.invoke(["data", "download", "--dataset", "unknown"])
         self.assertEqual(result.exit_code, 2)

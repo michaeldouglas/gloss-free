@@ -24,6 +24,12 @@ dependencies = [
 [project.scripts]
 libras = "libras_translation.cli:main"
 
+[project.optional-dependencies]
+activity-model = [
+    "imageio-ffmpeg==0.6.0",
+    "mediapipe==0.10.31",
+]
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"

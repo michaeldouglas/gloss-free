@@ -5,7 +5,7 @@
   "status": "fail",
   "type": "architecture",
   "quality": "showcase",
-  "startedAt": "2026-11-07T19:02:15.867Z",
+  "startedAt": "2026-12-26T18:28:01.185Z",
   "specification": {
     "path": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\source\\libras-data-pipeline.architecture.json",
     "sha256": "6eed2b37ecdd7b79a3c196ce6671e8ed1544cfe13191170ba4b1892a46250fac",
@@ -18,45 +18,13 @@
   },
   "stages": {
     "validate": {
-      "status": "pass",
-      "exitCode": 0,
-      "durationMs": null,
-      "execution": "embedded-in-deliver",
-      "command": [
-        "C:\\Users\\mdbaa\\AppData\\Local\\nvm\\v24.11.1\\node_modules\\bun\\bin\\bun.exe",
-        "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\.agents\\skills\\archify\\bin\\archify.mjs",
-        "deliver",
-        "architecture",
-        "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\source\\libras-data-pipeline.architecture.json",
-        "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html",
-        "--quality",
-        "showcase",
-        "--repo-root",
-        "C:\\Users\\mdbaa\\development\\Dissertacao",
-        "--json"
-      ],
-      "receipt": {
-        "schemaVersion": 1,
-        "ok": true,
-        "command": "validate",
-        "specification": {
-          "sha256": "6eed2b37ecdd7b79a3c196ce6671e8ed1544cfe13191170ba4b1892a46250fac",
-          "bytes": 8038
-        },
-        "validation": {
-          "checksPassed": 9,
-          "checkCount": 9,
-          "compositionProfile": "showcase",
-          "compositionStatus": "pass",
-          "errors": 0,
-          "warnings": 0
-        }
-      }
+      "status": "not-run",
+      "execution": "embedded-in-deliver"
     },
     "deliver": {
-      "status": "pass",
-      "exitCode": 0,
-      "durationMs": 988,
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 106,
       "command": [
         "C:\\Users\\mdbaa\\AppData\\Local\\nvm\\v24.11.1\\node_modules\\bun\\bin\\bun.exe",
         "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -70,396 +38,37 @@
         "C:\\Users\\mdbaa\\development\\Dissertacao",
         "--json"
       ],
-      "receipt": {
-        "schemaVersion": 1,
-        "receiptId": "643206f4-9d7e-4c8d-b36d-12c0f704be66",
-        "ok": true,
-        "command": "deliver",
-        "type": "architecture",
-        "input": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\source\\libras-data-pipeline.architecture.json",
-        "output": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html",
-        "specification": {
-          "sha256": "6eed2b37ecdd7b79a3c196ce6671e8ed1544cfe13191170ba4b1892a46250fac",
-          "bytes": 8038
-        },
-        "artifact": {
-          "sha256": "51007bd8b06d4d99b7ea9cb4498caa24914f40c346c8fa3284979aea56cb016f",
-          "bytes": 857540
-        },
-        "validation": {
-          "checksPassed": 9,
-          "checkCount": 9,
-          "compositionProfile": "showcase",
-          "compositionStatus": "pass",
-          "errors": 0,
-          "warnings": 0
-        },
-        "evidence": {
-          "verified": true,
-          "repository": "https://github.com/michaeldouglas/gloss-free",
-          "revision": "ff10875537fd99af0855a632aa9d4fee3ab5784b",
-          "references": 20
-        },
-        "update": {
-          "status": "unavailable",
-          "installedVersion": null,
-          "availableVersion": null,
-          "releaseNotes": null,
-          "checkedAt": null,
-          "source": null,
-          "noticeRequired": false,
-          "noticeText": null,
-          "reason": "disabled"
-        }
-      }
-    },
-    "check": {
-      "status": "pass",
-      "exitCode": 0,
-      "durationMs": 299,
-      "command": [
-        "C:\\Users\\mdbaa\\AppData\\Local\\nvm\\v24.11.1\\node_modules\\bun\\bin\\bun.exe",
-        "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\.agents\\skills\\archify\\bin\\archify.mjs",
-        "check",
-        "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html",
-        "--require-provenance"
-      ],
-      "receipt": {
-        "ok": true,
-        "file": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html",
-        "artifact": {
-          "sha256": "51007bd8b06d4d99b7ea9cb4498caa24914f40c346c8fa3284979aea56cb016f",
-          "bytes": 857540
-        },
-        "checks": [
-          {
-            "name": "single_svg",
-            "ok": true,
-            "details": [
-              "found 1 <svg> block(s)"
-            ]
-          },
-          {
-            "name": "finite_svg",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "orthogonal_arrows",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "label_route_clearance",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "relationship_crossings",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "relationship_corridors",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "container_border_runs",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "route_rhythm",
-            "ok": true,
-            "details": []
-          },
-          {
-            "name": "legend_clearance",
-            "ok": true,
-            "details": []
-          }
-        ],
-        "composition": {
-          "schemaVersion": 1,
-          "profile": "showcase",
-          "status": "pass",
-          "summary": {
-            "errors": 0,
-            "warnings": 0
-          },
-          "metrics": {
-            "properCrossings": 0,
-            "resolvedCrossovers": 2,
-            "ambiguousCorridors": 0,
-            "arrowheadCollisions": 0,
-            "containerBorderRuns": 0,
-            "labelRouteClearanceIssues": 0,
-            "labelCanvasOverflowIssues": 0,
-            "minLabelRouteClearance": 9.5,
-            "desktopReadabilityIssues": 0,
-            "viewportHeightIssues": 0,
-            "minProjectedNodeTextPx": 7.5,
-            "maxBends": 4,
-            "routesOverSuggestedBends": 5,
-            "maxStretch": 1.328,
-            "routesOverSuggestedStretch": 0,
-            "minSegmentPx": 24,
-            "minInteriorSegmentPx": 61,
-            "shortSegmentCount": 0,
-            "shortEndpointSegmentCount": 0,
-            "shortInteriorSegmentCount": 0,
-            "microSegmentCount": 0
-          },
-          "suggestedLimits": {
-            "bendsPerRelationship": 2,
-            "stretch": 1.35,
-            "segmentPx": 16,
-            "microSegmentPx": 8
-          },
-          "routeReview": {
-            "crossings": [
-              {
-                "left": {
-                  "id": "docker-to-raw",
-                  "from": "video-processing",
-                  "to": "raw-datasets",
-                  "label": "monta somente leitura",
-                  "collectionIndex": 5,
-                  "artifactIndex": 6
-                },
-                "right": {
-                  "id": "docker-to-quality",
-                  "from": "video-processing",
-                  "to": "quality-validator",
-                  "label": "executa validate-quality",
-                  "collectionIndex": 8,
-                  "artifactIndex": 9
-                },
-                "point": [
-                  527,
-                  398
-                ],
-                "sharedNode": "video-processing"
-              },
-              {
-                "left": {
-                  "id": "docker-to-quality",
-                  "from": "video-processing",
-                  "to": "quality-validator",
-                  "label": "executa validate-quality",
-                  "collectionIndex": 8,
-                  "artifactIndex": 9
-                },
-                "right": {
-                  "id": "metadata-to-quality",
-                  "from": "metadata-validator",
-                  "to": "quality-validator",
-                  "label": "metadata JSON",
-                  "collectionIndex": 9,
-                  "artifactIndex": 10
-                },
-                "point": [
-                  867,
-                  337
-                ],
-                "sharedNode": "quality-validator"
-              }
-            ],
-            "detours": [
-              {
-                "relationship": {
-                  "id": "docker-to-raw",
-                  "from": "video-processing",
-                  "to": "raw-datasets",
-                  "label": "monta somente leitura",
-                  "collectionIndex": 5,
-                  "artifactIndex": 6
-                },
-                "bends": 3,
-                "stretch": 1.194
-              },
-              {
-                "relationship": {
-                  "id": "docker-to-metadata",
-                  "from": "video-processing",
-                  "to": "metadata-validator",
-                  "label": "executa validate-metadata",
-                  "collectionIndex": 6,
-                  "artifactIndex": 7
-                },
-                "bends": 3,
-                "stretch": 1.314
-              },
-              {
-                "relationship": {
-                  "id": "docker-to-quality",
-                  "from": "video-processing",
-                  "to": "quality-validator",
-                  "label": "executa validate-quality",
-                  "collectionIndex": 8,
-                  "artifactIndex": 9
-                },
-                "bends": 4,
-                "stretch": 1.328,
-                "directCorridorBlockers": [
-                  {
-                    "id": "metadata-validator",
-                    "label": "Validação técnica",
-                    "box": [
-                      650,
-                      300,
-                      180,
-                      74
-                    ]
-                  }
-                ]
-              },
-              {
-                "relationship": {
-                  "id": "metadata-to-quality",
-                  "from": "metadata-validator",
-                  "to": "quality-validator",
-                  "label": "metadata JSON",
-                  "collectionIndex": 9,
-                  "artifactIndex": 10
-                },
-                "bends": 3,
-                "stretch": 1.314
-              },
-              {
-                "relationship": {
-                  "id": "quality-to-derived",
-                  "from": "quality-validator",
-                  "to": "derived-artifacts",
-                  "label": "reports + manifests",
-                  "collectionIndex": 10,
-                  "artifactIndex": 11
-                },
-                "bends": 3,
-                "stretch": 1.327
-              }
-            ]
-          },
-          "leadingSpace": {
-            "measured": true,
-            "emptyTopPx": 72,
-            "emptyTopRatio": 0.109,
-            "occupiedTop": 72,
-            "viewBoxTop": 0,
-            "canvasHeight": 658,
-            "typicalNodeHeight": 70,
-            "reviewSuggested": false
-          },
-          "desktopReadability": {
-            "budgetBasis": "recognized-declared-wide",
-            "readerContract": "declared-wide-v1",
-            "availableDiagramWidth": 1254.375,
-            "actualBudgetPx": 1254.375,
-            "actualReaderWidth": 1284.375,
-            "desiredReaderWidth": 1284.375,
-            "viewportCap": 1376,
-            "limit": "source-size",
-            "requestedTargetPx": 7.5,
-            "requestedTargetMet": true,
-            "hardFloorPx": 6,
-            "hardFloorMet": true,
-            "minimumOwner": {
-              "kind": "edge",
-              "id": "researcher-to-cli",
-              "from": "researcher",
-              "to": "libras-cli"
-            },
-            "minimumSourceTextPx": 8,
-            "minimumProjectedTextPx": 7.5,
-            "semanticTextCount": 32
-          },
-          "issues": []
-        },
-        "provenance": "current",
-        "deliveryReceiptId": "643206f4-9d7e-4c8d-b36d-12c0f704be66"
-      }
-    },
-    "browser-check": {
-      "status": "fail",
-      "exitCode": 1,
-      "durationMs": 91074,
-      "command": [
-        "C:\\Users\\mdbaa\\AppData\\Local\\nvm\\v24.11.1\\node_modules\\bun\\bin\\bun.exe",
-        "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\.agents\\skills\\archify\\bin\\archify.mjs",
-        "browser-check",
-        "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html",
-        "--json",
-        "--require-provenance"
-      ],
-      "execution": "in-process",
       "receipt": {
         "schemaVersion": 1,
         "ok": false,
-        "command": "browser-check",
-        "evidenceKind": "automated-browser",
-        "status": "fail",
-        "visualReview": "not-requested",
-        "provenance": "current",
-        "deliveryReceiptId": "643206f4-9d7e-4c8d-b36d-12c0f704be66",
-        "artifact": {
-          "path": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html",
-          "sha256": "51007bd8b06d4d99b7ea9cb4498caa24914f40c346c8fa3284979aea56cb016f",
-          "bytes": 857540
-        },
-        "state": {
-          "detail": "read",
-          "motion": "still"
-        },
-        "chrome": {
-          "status": "available",
-          "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
-        },
+        "command": "deliver",
+        "receiptId": "30dfb10d-6841-4a8e-971a-38e74370876a",
+        "stage": "prepare",
+        "type": "architecture",
+        "input": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\source\\libras-data-pipeline.architecture.json",
+        "output": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html",
+        "error": "The HTML artifact target is hard-linked and cannot be replaced atomically.",
         "diagnostics": [
           {
-            "code": "viewer/chrome-startup-timeout",
+            "code": "output/target-hardlinked",
             "severity": "error",
-            "message": "Chrome did not finish its initial DevTools handshake within the startup window.",
+            "message": "The HTML artifact target is hard-linked and cannot be replaced atomically.",
             "subject": {
-              "artifact": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html"
+              "output": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html",
+              "role": "HTML artifact"
             },
             "evidence": {
-              "reason": "Chrome DevTools protocol timeout failed: Target.getTargets: timed out after 90000ms [ERR_CHROME_CDP_TIMEOUT]\nChrome process: still running.\nChrome stderr:\nCreated TensorFlow Lite XNNPACK delegate for CPU.\nWindows browser startup may have relaunched before connecting to the DevTools pipe. Retry from a non-elevated PowerShell opened normally, outside an elevated or compatibility-mode parent. Archify does not disable browser de-elevation or the sandbox to preserve pipe handles.\nChrome transport: Node v24.3.0, libuv 1.51.1-dev, win32; pid=11024, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=0, writtenBytes=0, bufferedBytes=50."
+              "targetState": {
+                "code": "target-hardlinked",
+                "commitPath": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html",
+                "links": "2"
+              }
             },
             "supportedFixes": [
-              "do not edit or simplify the artifact because this is a browser-startup failure",
-              "retry browser-check once after host load subsides; if it repeats, stop and report the environment failure"
+              "remove extra hard links or choose a new output path, then rerun deliver"
             ]
           }
-        ],
-        "containment": {
-          "status": "fail",
-          "policy": "fit-or-reader-declared-readable-vertical-scroll",
-          "viewports": []
-        },
-        "themeStates": {
-          "status": "fail",
-          "viewports": []
-        },
-        "readability": {
-          "status": "fail",
-          "minimumProjectedNodeTextPx": 6,
-          "viewports": []
-        },
-        "viewerChrome": {
-          "status": "fail",
-          "viewports": []
-        },
-        "captures": {
-          "status": "not-requested",
-          "screenshots": [],
-          "contactSheet": null
-        },
-        "sidecars": {
-          "receipt": "libras-data-pipeline.browser-check.json",
-          "files": []
-        },
-        "error": "Chrome DevTools protocol timeout failed: Target.getTargets: timed out after 90000ms [ERR_CHROME_CDP_TIMEOUT]\nChrome process: still running.\nChrome stderr:\nCreated TensorFlow Lite XNNPACK delegate for CPU.\nWindows browser startup may have relaunched before connecting to the DevTools pipe. Retry from a non-elevated PowerShell opened normally, outside an elevated or compatibility-mode parent. Archify does not disable browser de-elevation or the sandbox to preserve pipe handles.\nChrome transport: Node v24.3.0, libuv 1.51.1-dev, win32; pid=11024, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=0, writtenBytes=0, bufferedBytes=50."
+        ]
       }
     }
   },
@@ -469,39 +78,44 @@
   },
   "diagnostics": [
     {
-      "code": "viewer/chrome-startup-timeout",
+      "code": "output/target-hardlinked",
       "severity": "error",
-      "message": "Chrome did not finish its initial DevTools handshake within the startup window.",
+      "message": "The HTML artifact target is hard-linked and cannot be replaced atomically.",
       "subject": {
-        "artifact": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html"
+        "output": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html",
+        "role": "HTML artifact"
       },
       "evidence": {
-        "reason": "Chrome DevTools protocol timeout failed: Target.getTargets: timed out after 90000ms [ERR_CHROME_CDP_TIMEOUT]\nChrome process: still running.\nChrome stderr:\nCreated TensorFlow Lite XNNPACK delegate for CPU.\nWindows browser startup may have relaunched before connecting to the DevTools pipe. Retry from a non-elevated PowerShell opened normally, outside an elevated or compatibility-mode parent. Archify does not disable browser de-elevation or the sandbox to preserve pipe handles.\nChrome transport: Node v24.3.0, libuv 1.51.1-dev, win32; pid=11024, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=0, writtenBytes=0, bufferedBytes=50."
+        "targetState": {
+          "code": "target-hardlinked",
+          "commitPath": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html",
+          "links": "2"
+        }
       },
       "supportedFixes": [
-        "do not edit or simplify the artifact because this is a browser-startup failure",
-        "retry browser-check once after host load subsides; if it repeats, stop and report the environment failure"
+        "remove extra hard links or choose a new output path, then rerun deliver"
       ]
     }
   ],
   "evidence": {
     "receipt": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.finalize.json",
-    "summaryReceipt": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.finalize-summary.json",
-    "browserCheckReceipt": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.browser-check.json"
+    "summaryReceipt": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.finalize-summary.json"
   },
   "visualReview": "not-requested",
-  "failedStage": "browser-check",
-  "finishedAt": "2026-11-07T19:03:49.158Z",
-  "durationMs": 93291,
+  "failedStage": "deliver",
+  "finishedAt": "2026-12-26T18:28:01.549Z",
+  "durationMs": 363,
   "update": {
-    "status": "unavailable",
-    "installedVersion": null,
-    "availableVersion": null,
-    "releaseNotes": null,
-    "checkedAt": null,
-    "source": null,
-    "noticeRequired": false,
-    "noticeText": null,
-    "reason": "cache-valid"
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.4.0",
+    "severity": "normal",
+    "summary": "Ships offline Direct Edit, four hand-drawn presets, Direction 1 icons, .pptx/.excalidraw export, Big-3 layout upgrades, and Kotlin/TS fixes.",
+    "checkedAt": "2026-12-26T18:23:48.465Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.4.0. A previous check at 2026-12-26T18:23:48.465Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.4.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:559015d0ad1e863ad381d6fe42c0b7362a966a5d3ac41b161681603213dfa799"
   }
 }

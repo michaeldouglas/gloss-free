@@ -106,6 +106,19 @@ class VideoMetadataTests(unittest.TestCase):
             self.assertEqual(runner.call_args_list[1].kwargs["shell"], False)
             self.assertIn("-count_frames", runner.call_args_list[1].args[0])
 
+    def test_probe_sanitizes_timeout_missing_executable_nonzero_and_invalid_json(self):
+        cases = (
+            (subprocess.TimeoutExpired("ffprobe", 60), "error"),
+            (FileNotFoundError("ffprobe"), "error"),
+            (subprocess.CompletedProcess(args=[], returncode=2, stdout="", stderr="private"), "error"),
+            (subprocess.CompletedProcess(args=[], returncode=0, stdout="not-json", stderr=""), "error"),
+        )
+        for outcome, expected_status in cases:
+            with self.subTest(outcome=type(outcome).__name__):
+                runner = Mock(side_effect=outcome) if isinstance(outcome, BaseException) else Mock(return_value=outcome)
+                result = probe_video(Path(__file__), runner=runner)
+                self.assertEqual(result["status"], expected_status)
+
 
 if __name__ == "__main__":
     unittest.main()

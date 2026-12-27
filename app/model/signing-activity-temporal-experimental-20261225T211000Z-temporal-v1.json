@@ -1,0 +1,3088 @@
+{
+  "status": "EXPERIMENTAL_NOT_SCIENTIFICALLY_VALIDATED",
+  "model_version": "temporal-window-activity-v1",
+  "run_id": "20261225T211000Z-temporal-v1",
+  "feature_schema_version": "temporal-landmark-flow-v1",
+  "window_seconds_candidate": 1.0,
+  "window_duration_status": "PROVISIONAL_NOT_SCIENTIFICALLY_VALIDATED",
+  "class_order": [
+    "HMDB_WEAK_NEGATIVE_CANDIDATE",
+    "SIGN_ACTIVITY_PRELIMINARY"
+  ],
+  "selected_C_validation_weak_labels": 10.0,
+  "candidate_activity_threshold_validation_weak_parent_labels": 0.75,
+  "candidate_threshold_status": "UNVALIDATED_PENDING_INDEPENDENT_SCIENTIFIC_VALIDATION",
+  "candidate_search_validation_only": [
+    {
+      "C": 0.01,
+      "video_candidate_threshold": 0.25,
+      "validation_parent_balanced_accuracy_on_weak_labels": 0.7139737991266375
+    },
+    {
+      "C": 0.01,
+      "video_candidate_threshold": 0.5,
+      "validation_parent_balanced_accuracy_on_weak_labels": 0.9358863005917586
+    },
+    {
+      "C": 0.01,
+      "video_candidate_threshold": 0.75,
+      "validation_parent_balanced_accuracy_on_weak_labels": 0.9588240862903734
+    },
+    {
+      "C": 0.1,
+      "video_candidate_threshold": 0.25,
+      "validation_parent_balanced_accuracy_on_weak_labels": 0.9203056768558953
+    },
+    {
+      "C": 0.1,
+      "video_candidate_threshold": 0.5,
+      "validation_parent_balanced_accuracy_on_weak_labels": 0.947432206216922
+    },
+    {
+      "C": 0.1,
+      "video_candidate_threshold": 0.75,
+      "validation_parent_balanced_accuracy_on_weak_labels": 0.957898430291792
+    },
+    {
+      "C": 1.0,
+      "video_candidate_threshold": 0.25,
+      "validation_parent_balanced_accuracy_on_weak_labels": 0.935589519650655
+    },
+    {
+      "C": 1.0,
+      "video_candidate_threshold": 0.5,
+      "validation_parent_balanced_accuracy_on_weak_labels": 0.9516803060675548
+    },
+    {
+      "C": 1.0,
+      "video_candidate_threshold": 0.75,
+      "validation_parent_balanced_accuracy_on_weak_labels": 0.959903767840667
+    },
+    {
+      "C": 10.0,
+      "video_candidate_threshold": 0.25,
+      "validation_parent_balanced_accuracy_on_weak_labels": 0.9497816593886463
+    },
+    {
+      "C": 10.0,
+      "video_candidate_threshold": 0.5,
+      "validation_parent_balanced_accuracy_on_weak_labels": 0.9570794651631769
+    },
+    {
+      "C": 10.0,
+      "video_candidate_threshold": 0.75,
+      "validation_parent_balanced_accuracy_on_weak_labels": 0.964495983314149
+    }
+  ],
+  "candidate_abstention_margin_validation_weak_labels": 0.9515901803970337,
+  "abstention_curve_validation_weak_windows": [
+    {
+      "validation_margin_quantile": 0.0,
+      "candidate_margin_cutoff_uncalibrated": 0.001040816307067871,
+      "coverage": 1.0,
+      "conditional_accuracy_against_inherited_weak_window_labels": 0.9732215036378334,
+      "status": "EXPLORATORY_WEAK_LABEL_CONDITIONAL_NOT_CALIBRATED"
+    },
+    {
+      "validation_margin_quantile": 0.25,
+      "candidate_margin_cutoff_uncalibrated": 0.9515901803970337,
+      "coverage": 0.7759700889248181,
+      "conditional_accuracy_against_inherited_weak_window_labels": 0.99179580674567,
+      "status": "EXPLORATORY_WEAK_LABEL_CONDITIONAL_NOT_CALIBRATED"
+    },
+    {
+      "validation_margin_quantile": 0.5,
+      "candidate_margin_cutoff_uncalibrated": 0.9766420722007751,
+      "coverage": 0.5,
+      "conditional_accuracy_against_inherited_weak_window_labels": 0.9890864995957963,
+      "status": "EXPLORATORY_WEAK_LABEL_CONDITIONAL_NOT_CALIBRATED"
+    },
+    {
+      "validation_margin_quantile": 0.75,
+      "candidate_margin_cutoff_uncalibrated": 0.9903568625450134,
+      "coverage": 0.25,
+      "conditional_accuracy_against_inherited_weak_window_labels": 0.9874696847210994,
+      "status": "EXPLORATORY_WEAK_LABEL_CONDITIONAL_NOT_CALIBRATED"
+    }
+  ],
+  "abstention_test_windows": {
+    "expected_windows": 11016,
+    "accepted_windows": 8735,
+    "abstained_windows": 2281,
+    "coverage": 0.7929375453885258,
+    "conditional_accuracy_against_inherited_weak_window_labels": 0.9966800228963938,
+    "status": "LOCKED_TEST_DESCRIPTIVE_ONLY_UNCALIBRATED_WEAK_LABELS"
+  },
+  "feature011_baseline_comparison": {
+    "baseline_model": "C:\\Users\\mdbaa\\development\\Dissertacao\\app\\model\\signing-activity-experimental-20261208T131500Z-full-v2-r2.joblib",
+    "baseline_model_sha256_before": "a1a639185d577bcac1850d2b12a8e8d6e23b65e1a983c68c51062788bd2ea45f",
+    "baseline_model_sha256_after": "a1a639185d577bcac1850d2b12a8e8d6e23b65e1a983c68c51062788bd2ea45f",
+    "baseline_model_version": "mediapipe-local-activity-features-v2-square-letterbox",
+    "baseline_features": "C:\\Users\\mdbaa\\development\\Dissertacao\\app\\data\\processed\\signing-activity\\video-features-20261208T131300Z-full-v2.csv",
+    "matched_test_parents": 1862,
+    "temporal_test_parents_available": 1862,
+    "baseline_test_parents_with_features": 1862,
+    "baseline_balanced_accuracy_on_same_weak_labeled_parents": 0.9929115345474961,
+    "temporal_balanced_accuracy_on_same_weak_labeled_parents": 0.9757869249394673,
+    "comparison_status": "PAIRED_HELD_OUT_WEAK_LABEL_CONDITIONAL_NOT_SCIENTIFICALLY_VALIDATED"
+  },
+  "training_windows": 18918,
+  "validation_windows": 9896,
+  "test_windows": 11016,
+  "test_parents": 1862,
+  "test_parent_confusion_matrix_labels": [
+    "HMDB_WEAK_NEGATIVE_CANDIDATE",
+    "SIGN_ACTIVITY_PRELIMINARY"
+  ],
+  "test_parent_confusion_matrix_against_weak_video_labels": [
+    [
+      393,
+      20
+    ],
+    [
+      0,
+      1449
+    ]
+  ],
+  "test_parent_balanced_accuracy_against_weak_video_labels": 0.9757869249394673,
+  "test_parent_per_label": {
+    "HMDB_WEAK_NEGATIVE_CANDIDATE": {
+      "precision": 1.0,
+      "recall": 0.9515738498789347,
+      "f1": 0.9751861042183623,
+      "support": 413
+    },
+    "SIGN_ACTIVITY_PRELIMINARY": {
+      "precision": 0.9863852961198094,
+      "recall": 1.0,
+      "f1": 0.9931459904043866,
+      "support": 1449
+    }
+  },
+  "held_out_test_metrics_by_source_reliability": {
+    "HMDB51|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 413,
+      "weak_label_false_positive_candidates": 20,
+      "preliminary_positive_false_negative_candidates": 0,
+      "correct_against_declared_weak_video_label": 393,
+      "interpretation": "Contagens condicionais aos rótulos da fonte; não são taxas contra referência humana."
+    },
+    "minds-libras-raw|PRELIMINARY_POSITIVE|SOURCE_TASK_LABEL_PRELIMINARY_POSITIVE": {
+      "parents": 100,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "correct_against_declared_weak_video_label": 100,
+      "interpretation": "Contagens condicionais aos rótulos da fonte; não são taxas contra referência humana."
+    },
+    "v-librasil-raw|PRELIMINARY_POSITIVE|SOURCE_TASK_LABEL_PRELIMINARY_POSITIVE": {
+      "parents": 1349,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "correct_against_declared_weak_video_label": 1349,
+      "interpretation": "Contagens condicionais aos rótulos da fonte; não são taxas contra referência humana."
+    }
+  },
+  "held_out_test_metrics_by_group": {
+    "HMDB51:hmdb-clip:10yearoldyouthbasketballstarballer_shoot_ball_f_nm_np1_ba_med_11|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:1989_tour_de_france_final_time_trial_ride_bike_f_cm_np1_ba_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:20060723sfjffbumblebeesuitman_run_f_cm_np2_ri_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:20060723sfjffschmoozer_walk_f_cm_np1_ri_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:20060723sfjffsomelikeitwarmed_run_f_nm_np1_fr_med_6|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:2008-08-09giantsgamedodgerspracticeclaytonkershaw_throw_f_cm_np1_fr_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:21_walk_h_cm_np1_fr_med_10|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:310toyuma_drink_h_nm_np1_fr_goo_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:50_first_dates_hit_f_cm_np1_ri_bad_17|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:50_first_dates_walk_f_cm_np1_fr_med_7|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:6_minute_abs_routine_situp_f_nm_np1_ri_bad_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:a_beautiful_mind_2_walk_f_cm_np1_fr_med_7|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:a_beautiful_mind_3_walk_f_cm_np2_fr_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 1,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:a_beautiful_mind_6_walk_f_cm_np1_ba_med_7|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:ab_workout__(_6_pack_abs_)_[_ab_exercises_for_ripped_abs_]_situp_f_nm_np1_le_goo_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:adamandalvonplayingbasketball1_shoot_ball_f_cm_np1_le_med_10|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:adamandalvonplayingbasketball1_shoot_ball_f_nm_np1_ba_med_11|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:age13_1_run_f_nm_np1_fr_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:alban_hayoz_solo_climb_(klettern)_climb_f_cm_np1_ba_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:aleaptofreedom_ride_horse_f_cm_np1_le_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:americangangster_walk_f_cm_np1_le_bad_8|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:americangangster_walk_f_cm_np1_le_med_23|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:americangangster_walk_f_cm_np1_ri_med_50|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:americangangster_walk_f_nm_np1_ba_med_30|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:anamazingbasketballshot_shoot_ball_f_cm_np1_ba_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:angry_female_golfer_golf_f_cm_np1_fr_bad_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:army_situp_video_for_rotc_cadets_situp_f_cm_np1_le_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:ashleigh_staley_truck_push_push_f_cm_np1_ba_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:backbreakingfun_ride_horse_f_cm_np1_le_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:baddest_fight_scenes_ever!_-_kill_bill__vol___1_-_vs__crazy_88_s_climb_stairs_f_nm_np1_fr_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:baseballhitinslowmotion_swing_baseball_f_nm_np1_le_bad_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:baseballswinganalysis_swing_baseball_f_nm_np1_fr_med_11|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:batman_begins_climb_stairs_f_cm_np1_ba_bad_15|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:batman_begins_run_f_nm_np1_fr_med_14|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:beforenightfalls_walk_f_cm_np1_le_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:ben_hogan_swing_golf_f_nm_np1_ri_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:betheventingtrainggeorge_ride_horse_f_cm_np1_le_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:betheventingtrainggeorge_ride_horse_f_cm_np1_ri_med_6|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:bicycle_tips_ride_bike_f_cm_np1_ba_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:big_fish_walk_f_nm_np1_ba_med_12|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:big_fish_walk_f_nm_np1_ba_med_18|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:big_fish_walk_f_nm_np1_fr_med_29|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:black_hawk_down_run_f_cm_np1_ba_med_30|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:black_hawk_down_run_f_nm_np1_ba_med_24|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:black_hawk_down_walk_f_cm_np1_fr_med_23|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:blade_vs_deacon_frost_sword_fight_scene_fall_floor_f_cm_np2_fr_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:bodenk_r_somersault_f_cm_np1_fr_med_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:bodenturnen_2004_cartwheel_f_cm_np1_le_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:brandonwebmanplayingbasketball_shoot_ball_f_nm_np1_ba_med_7|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:brandonwebmanplayingbasketball_shoot_ball_f_nm_np1_le_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:bridge_diving_in_mostar_dive_f_cm_np2_fr_bad_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:bruno_walks_up_stairs_-_chicago_dog_training_-_we_can_teach_anything_to_a_dog!!!!_climb_stairs_f_cm_np1_fr_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:bruno_walks_up_stairs_-_chicago_dog_training_-_we_can_teach_anything_to_a_dog!!!!_climb_stairs_f_cm_np1_fr_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:brushing_hair_with_beth_brush_hair_h_nm_np1_le_goo_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:brushing_her_hair__[_new_audio_]_updated!!!!_brush_hair_h_cm_np1_le_goo_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:bungee_jumping_europabr_cke_192m_dive_f_cm_np1_ri_bad_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:bungee_jumping_europabr_cke_192m_dive_f_cm_np1_ri_bad_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:bungyjumpingajhackettnewzealand_dive_f_cm_np1_ba_bad_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:bungyjumpingajhackettnewzealand_dive_f_cm_np1_ba_bad_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:bungyjumpingajhackettnewzealand_dive_f_cm_np1_fr_bad_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:butcho_dive_f_cm_np1_fr_bad_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:cartwheel_contest_cartwheel_f_cm_np1_fr_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:casie_cathrea_golf_f_nm_np1_fr_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:caspar_ride_horse_f_cm_np1_ri_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:castaway2_eat_h_cm_np1_fr_goo_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:catch_me_if_you_can_walk_f_cm_np1_fr_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:champagnerunattheparkht_ride_horse_f_cm_np1_fr_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:charlieandthechocolatefactory_walk_f_cm_np1_fr_med_13|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:chelsealately-chelsea_ride_horse_f_cm_np1_le_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:chelsealately-chelsea_ride_horse_f_cm_np1_le_med_8|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:chikimovie_ride_horse_f_cm_np1_le_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:chikimovie_ride_horse_f_cm_np1_ri_med_7|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:clay_sbasketballskillz_shoot_ball_f_nm_np1_ba_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:crazy_105_sit-ups_situp_f_cm_np2_le_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:cross_pushing_table_push_f_cm_np1_ri_bad_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:crosscountry_ride_horse_f_cm_np1_le_med_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:david_beim_fahrrad_fahren_x_x_ride_bike_f_cm_np1_ri_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:davos_-_anschieben_von_michis_auto_push_f_cm_np1_ri_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:dhan_dhana_dhan_goal_(2007)_w__eng_sub_-_watch_online_-_4_16_kick_ball_f_cm_np1_ri_goo_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:dhan_dhana_dhan_goal_(2007)_w__eng_sub_-_watch_online_-_4_16_kick_ball_f_cm_np1_ri_goo_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:dm_sportklettern_2006-_video_qualifikation_-_julia_winter_climb_f_cm_np1_ba_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:dm_sportklettern_2006-_video_qualifikation_-_julia_winter_climb_f_cm_np1_ba_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:documentario_le_parkour_londrina_jump_f_cm_np1_le_bad_11|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:dwk_1_-_der_ganze_film_(part_8_9)_kick_ball_f_cm_np1_ba_goo_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:ein_guter_radschlag_cartwheel_f_cm_np1_ba_med_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:ein_guter_radschlag_cartwheel_f_nm_np1_le_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:einde_van_opel_kadett_hit_f_cm_np1_ri_bad_9|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:empire_state_building_run-up_climb_stairs_f_cm_np1_ba_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:empire_state_building_run-up_climb_stairs_f_cm_np2_ba_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:evian_masters_junior_cup_highlights_2009_golf_f_nm_np1_fr_goo_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:evian_masters_junior_cup_highlights_2009_golf_f_nm_np1_le_goo_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:evolution_walk_f_cm_np1_le_med_14|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:excercise_demo_-_proper_sit-up_situp_f_nm_np1_ri_goo_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:extreme_cliffdiving_dive_f_cm_np1_le_bad_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:extreme_table_pushing_push_f_cm_np1_le_bad_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:fahrrad_fahren_ride_bike_f_cm_np2_le_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:fahrrad_fahren_ride_bike_f_cm_np2_le_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:failure_of_printers_(printer_destruction_video)_hit_f_cm_np1_ri_bad_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:faith_rewarded_dive_f_cm_np1_le_med_31|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:faith_rewarded_jump_f_nm_np1_ri_med_89|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:faith_rewarded_swing_baseball_f_cm_np1_ba_bad_11|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:faith_rewarded_swing_baseball_f_cm_np1_le_bad_21|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:faith_rewarded_swing_baseball_f_nm_np1_ba_med_23|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:faith_rewarded_swing_baseball_f_nm_np1_ba_med_80|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:faith_rewarded_swing_baseball_f_nm_np1_fr_bad_17|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:faith_rewarded_swing_baseball_f_nm_np1_fr_bad_64|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:faith_rewarded_swing_baseball_f_nm_np1_fr_bad_88|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:faith_rewarded_swing_baseball_f_nm_np1_le_bad_47|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:faith_rewarded_swing_baseball_f_nm_np1_le_med_30|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:faith_rewarded_swing_baseball_f_nm_np1_ri_bad_53|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:faith_rewarded_throw_f_cm_np1_ba_med_74|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:fellowship_2_ride_horse_f_cm_np1_le_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:fifa_11_gamescom-trailer_kick_ball_f_cm_np1_ba_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:finding_forrester_3_eat_h_nm_np1_fr_goo_14|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:finding_forrester_3_shoot_ball_h_nm_np2_le_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:finding_forrester_4_ride_bike_f_cm_np1_fr_bad_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:foot_2009_(remi_gaillard)_kick_ball_f_cm_np1_ba_bad_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:foot_2009_(remi_gaillard)_kick_ball_f_cm_np1_ba_bad_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:foot_2009_(remi_gaillard)_kick_ball_f_cm_np1_fr_bad_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:france_-_k_pfer_-_3m_dive_f_cm_np1_fr_bad_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:frisbee_catch_f_cm_np1_ri_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:gangboy256kb_walk_f_nm_np1_fr_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:gattaca_drink_h_cm_np1_fr_goo_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:geena_und_die_radschl_ge___;-)_cartwheel_f_cm_np1_ri_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:gimnasia_somersault_f_cm_np1_le_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:goal_2_living_the_dream_movie_part_2_run_f_cm_np4_fr_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:goalkeeper_felix_schwake_jump_f_cm_np1_le_bad_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:goalkeeper_felix_schwake_jump_f_cm_np1_ri_bad_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:goalkeeper_training_2_dive_f_cm_np1_le_bad_10|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:goalkeeper_training_day_#_7_catch_f_cm_np1_ri_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:golf_golf_f_nm_np1_ri_goo_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:gonebabygone_drink_h_cm_np1_fr_goo_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:gymnastics_-_how_to_do_a_perfect_cartwheel_cartwheel_f_cm_np1_le_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:gymnastics_parkour_diving_somersault_f_nm_np1_ba_bad_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:h_i_i_t__swamis_stairs_with_max_wettstein_featuring_donna_wettstein_climb_stairs_f_cm_np1_ba_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:h_i_i_t__swamis_stairs_with_max_wettstein_featuring_donna_wettstein_climb_stairs_f_cm_np1_ba_med_7|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:h_i_i_t__swamis_stairs_with_max_wettstein_featuring_donna_wettstein_climb_stairs_f_cm_np1_ba_med_9|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:h_i_i_t__swamis_stairs_with_max_wettstein_featuring_donna_wettstein_climb_stairs_f_cm_np2_ba_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:h_i_i_t__swamis_stairs_with_max_wettstein_featuring_donna_wettstein_climb_stairs_f_cm_np3_ba_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:handstandk_nig_cartwheel_f_cm_np1_ri_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:happy_go_lovely_run_f_cm_np1_fr_goo_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:hitch_part_2_drink_h_nm_np1_le_goo_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:horseriding_ride_horse_f_cm_np1_le_med_7|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:horseriding_ride_horse_f_cm_np1_ri_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:how_to_do_proper_situps_situp_f_cm_np1_le_goo_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:how_to_exercise_outdoors_-_outdoor_step_running_exercises_climb_stairs_f_cm_np1_fr_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:how_to_play_wide_receiver_in_football_-_how_to_catch_a_high_ball_in_football_catch_f_nm_np1_ri_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:how_to_shoot_penalty_kicks_kick_ball_f_cm_np1_ba_bad_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:how_to_workout_on_vacation_-_how_to_do_crunches_exercises_on_vacation_situp_f_nm_np1_ba_goo_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:how_to_workout_on_vacation_-_how_to_do_crunches_exercises_on_vacation_situp_f_nm_np1_le_goo_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:howtoparticipateinknife_throw_f_cm_np1_le_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:hp_prisoner_of_azkaban_walk_f_cm_np1_ba_med_23|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:i_do_not_run_up_stairs_like_a_girl_climb_stairs_l_cm_np1_ba_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:i_do_not_run_up_stairs_like_a_girl_climb_stairs_l_cm_np1_ba_med_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:iamlegend_eat_h_nm_np1_ri_goo_26|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:improvingbasketballskills-basketballteardropjumpshot_shoot_ball_f_nm_np1_ba_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:incline_dumbell_situps_45lbs_2ndxpr_25x_situp_f_nm_np1_ri_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:increase_stride_length_by_running_stairs__working_step_over_action_speed_development_climb_stairs_f_cm_np1_le_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:increase_stride_length_by_running_stairs__working_step_over_action_speed_development_climb_stairs_f_cm_np1_le_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:india_monkey_king_scales_new_heights_climb_f_cm_np1_ba_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:indianajonesandthetempleofdoom_drink_h_nm_np1_fr_goo_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:intense_cardio_session-_stairs_climb_stairs_f_cm_np1_ba_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:janini_an_der_kletterwand_climb_f_cm_np1_ba_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:jeff_bungee_jumping_dive_f_cm_np1_ri_bad_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:jennis_bodenk_r_somersault_f_cm_np1_le_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:jordan_malinoff_and__anthony_kim_practice_golf_f_cm_np1_ri_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:juli_beim_bodenturnen_mpg_somersault_f_cm_np1_le_bad_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:juno_run_f_cm_np1_ba_med_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:klettern_by_kurt_hackner_climb_f_cm_np1_le_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:kletterwand_climb_f_cm_np1_ba_goo_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:knifethrowing_throw_f_nm_np1_le_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:kraftwerk_-_tour_de_france_1983_alternative_video_ride_bike_f_cm_np1_le_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:kung_fu_hustle_fall_floor_f_cm_np1_ba_med_50|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:kung_fu_hustle_fall_floor_f_cm_np1_fr_bad_47|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:kung_fu_hustle_run_f_cm_np1_le_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:learn_freerunning_and_parkour_-_diving_roll_somersault_f_cm_np1_ba_bad_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:learn_freerunning_and_parkour_-_diving_roll_somersault_f_nm_np1_fr_bad_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:learn_freerunning_and_parkour__-_diving_kong_jump_f_cm_np1_le_bad_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:learn_how_to_ride_a_bike_at_any_age_ride_bike_f_cm_np1_ba_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:learn_how_to_ride_a_bike_at_any_age_ride_bike_f_cm_np1_fr_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:learntoshootfromthemaster_shoot_ball_f_nm_np1_ba_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:learntoshootfromthemaster_shoot_ball_f_nm_np1_ba_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:likebeckam_jump_l_cm_np1_ri_bad_17|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:likebeckam_kick_ball_f_nm_np1_ba_bad_39|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:likebeckam_kick_ball_f_nm_np1_fr_bad_18|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:likebeckam_kick_ball_f_nm_np1_fr_bad_19|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:likebeckam_run_f_cm_np1_le_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:likebeckam_walk_f_nm_np1_fr_med_36|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:likebeckam_walk_f_nm_np1_ri_med_34|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:littlechildren_run_f_cm_np1_ba_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:lk_sport_revolution_somersault_f_cm_np1_ba_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:lk_sport_revolution_somersault_f_cm_np1_ba_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:longestyard_run_f_cm_np1_ba_med_24|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:longestyard_run_f_cm_np1_ri_med_26|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:lorena_ochoa_et_paula_creamer_golf_f_cm_np1_le_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:lynn_en_chelsea_turnen_cartwheel_f_cm_np2_le_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:man_who_cheated_himself_512kb_run_f_cm_np1_le_bad_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:mark_pfeltz_sets_world_record_for_sit_ups_situp_f_nm_np1_fr_bad_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:mattboldendoubles(slowmotion)_swing_baseball_f_cm_np1_fr_bad_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:meetthefockers_walk_f_nm_np1_ba_med_9|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:micah_pushing_wagon_push_f_cm_np1_ri_bad_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:michelle_wie__golf_swing_golf_f_cm_np1_fr_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:mirco_turnt_die_5_2_lad___schraube_rw_cartwheel_f_cm_np1_le_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:musical_bungee_jump_compilation_-_don_t_stop_me_now_by_queen_dive_f_cm_np1_ri_bad_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:mwg_bodenturnen_somersault_f_cm_np1_ri_bad_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:mylifehorseriding_ride_horse_f_cm_np1_le_med_6|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:narcotic19672256kb_walk_f_cm_np1_ba_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:narcotic1967256kb_climb_stairs_f_nm_np1_ba_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:nike_soccer_freestyle_kick_ball_f_cm_np1_fr_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:ninja_warrior_ultimate_six_pack_abs_sit_up_training_situp_f_nm_np1_ri_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:ninja_warrior_ultimate_six_pack_abs_sit_up_training_situp_f_nm_np1_ri_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:nova_elegantuniverse1_walk_f_nm_np1_le_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:oldschool_walk_f_nm_np1_fr_med_7|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:park_cartwheel_f_cm_np1_ba_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:paul_hamm_on_floor_exercise_at_2008_pacific_rim_somersault_f_cm_np1_ba_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:paula_shorsebackridinglesson!7_22_08_ride_horse_f_cm_np1_fr_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:pirates_1_dive_f_nm_np1_ba_bad_7|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:pirates_5_dive_f_cm_np1_fr_bad_6|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:playingbasketball_shoot_ball_f_nm_np1_ri_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:pole_climbing_challenging_gravity_climb_f_cm_np1_ba_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:prelinger_letsbego1953_walk_f_nm_np1_fr_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:probably_the_best_golf_shot_in_the_world_ever!!!_golf_f_cm_np1_ba_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:projekt_spoho_2008_-_27_02_08_-_training-_bodenk_r_3_cartwheel_f_cm_np1_le_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:projekt_spoho_2008_-_27_02_08_-_training-_bodenk_r_4_cartwheel_f_cm_np1_ri_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:purzelbaum_bei_der_aufstiegsfeier_somersault_f_cm_np1_ri_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:pushing_box_car_on_train_push_f_cm_np5_ba_bad_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:pushing_cart_push_f_cm_np1_le_bad_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:pushing_music_table_push_f_cm_np1_ba_bad_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:pushing_music_table_push_f_cm_np1_ba_bad_6|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:pushing_music_table_push_f_cm_np1_le_bad_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:pushing_music_table_push_f_cm_np1_ri_bad_7|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:pushing_wagon_down_dancing_shortened_push_f_cm_np1_ri_bad_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:radfahren_um_die_aggertalsperre_06_09_2009_ride_bike_f_cm_np1_le_med_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:radfahren_um_die_aggertalsperre_06_09_2009_ride_bike_f_cm_np2_le_med_14|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:radfahren_um_die_aggertalsperre_06_09_2009_ride_bike_l_cm_np1_ba_med_8|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:ratrace_dive_f_cm_np1_ba_bad_41|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:ratrace_drink_h_nm_np1_fr_goo_11|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:ratrace_run_f_nm_np1_ri_med_7|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:reggiemillertakesonthreeaverageguysinashootout_shoot_ball_f_cm_np1_fr_med_15|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:return_of_the_king_11_walk_f_cm_np2_ri_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 1,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:return_of_the_king_13_drink_h_nm_np1_fr_goo_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:return_of_the_king_5_drink_h_nm_np1_ri_goo_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:return_of_the_king_5_eat_h_nm_np1_fr_goo_6|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:return_of_the_king_drink_h_cm_np1_ri_goo_48|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:return_of_the_king_fall_floor_l_cm_np1_ba_med_44|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:return_of_the_king_jump_f_nm_np1_fr_bad_40|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:ribery_torwandschiessen_sportstudio_kick_ball_f_nm_np1_ba_goo_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:rock_climbing_nationals_08_emily_harrington_and_lauren_lee_climb_f_cm_np1_ba_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:rope_climb_olivia_age_4_climb_f_cm_np1_ri_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:running_up_stairs_climb_stairs_l_nm_np1_ba_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:rush_hour_4_turnk_r_cartwheel_f_cm_np1_le_med_6|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:sam_cooksey_goalkeeper_training_jump_f_cm_np1_le_bad_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:sarah_brushing_her_hair_brush_hair_h_cm_np1_ri_goo_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:schnaaper_crew__eisbaden_(2007)_hit_f_cm_np1_le_bad_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:schoolruleshowtheyhelpus_throw_f_nm_np1_ba_med_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:scottkazmir_throw_f_cm_np1_fr_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:seldin_lipovic_-_willi_weber__torwarttraining__catch_f_cm_np1_ba_bad_7|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:seldin_lipovic_-_willi_weber__torwarttraining__catch_f_cm_np1_ba_bad_8|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:seldin_lipovic_-_willi_weber__torwarttraining__catch_f_cm_np1_fr_bad_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:seldin_lipovic_-_willi_weber__torwarttraining__catch_f_cm_np1_le_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:simon_bodenturnen_somersault_f_cm_np1_ba_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:simon_bodenturnen_somersault_f_cm_np1_fr_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:sit_ups_and_crunch_situp_f_nm_np1_le_goo_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:sit_ups_for_6pack_abs___forgotten_abdominal_exercise_situp_f_nm_np1_le_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:sit_ups_situp_f_nm_np1_ri_goo_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:sit_ups_situp_f_nm_np1_ri_goo_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:situps_situp_f_cm_np1_le_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:sixthsense_walk_f_nm_np1_fr_med_8|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:socialseminarbunny_drink_h_nm_np1_le_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:splashdiving_ii_dive_f_cm_np1_ri_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:sport_lk_bodenturnk_r_somersault_f_cm_np1_ri_bad_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:stairway_to_fitness_climb_stairs_f_nm_np1_fr_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:sweeneytodd_drink_h_nm_np1_fr_bad_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:tana_teaches_everone_how_to_climb_a_fence_climb_f_cm_np1_ba_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:the_fugitive_2_run_f_cm_np1_fr_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:the_fugitive_2_run_f_nm_np3_fr_med_15|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:the_house_on_haunted_hill_drink_h_nm_np1_fr_goo_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:the_matrix_3_fall_floor_f_cm_np1_ba_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:the_matrix_6_run_f_cm_np1_fr_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:the_protector_fall_floor_f_nm_np1_ba_bad_20|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:the_protector_fall_floor_f_nm_np1_ba_bad_65|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:the_protector_run_f_cm_np1_ba_med_13|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:the_protector_run_f_cm_np1_ba_med_35|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:the_protector_run_f_cm_np1_ba_med_50|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:the_protector_run_f_nm_np1_le_med_91|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:the_protector_walk_f_cm_np1_ba_med_27|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:the_protector_walk_f_nm_np1_ri_med_60|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:theboondocksaints_run_f_cm_np3_fr_bad_128|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:theboondocksaints_walk_f_cm_np1_ba_med_23|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:theboondocksaints_walk_f_cm_np2_fr_med_53|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:thelastmanonearth_walk_f_nm_np1_fr_med_38|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:tiger_abs_-_triple_sit_ups_situp_f_nm_np1_le_goo_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:torwart_de-camp_2009-_training_hoher_b_lle_mit_airbodies_catch_f_cm_np1_ba_bad_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:torwarttraining_-_impressionen_vom_1__ffc_frankfurt_catch_f_cm_np1_ri_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:torwarttraining_2_(_sterreich)_catch_f_cm_np1_ba_goo_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:torwarttraining_2_(_sterreich)_catch_f_cm_np1_ba_goo_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:torwarttraining_2_(_sterreich)_catch_f_cm_np1_le_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:torwarttraining_3_(_sterreich)_catch_f_nm_np1_le_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:torwarttraining_catch_f_cm_np1_le_bad_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:tour_de_france_2003_-_armstrong_attacks_ullrich_after_fall_ride_bike_f_cm_np1_ba_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:treppen_steigen_climb_stairs_f_cm_np1_le_bad_6|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:treppensteigen_climb_stairs_l_cm_np1_ba_med_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:trevor_pushing_cart_push_f_cm_np1_ri_bad_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:trumanshow_walk_f_cm_np1_ba_med_17|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:trumanshow_walk_f_cm_np1_ba_med_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:trumanshow_walk_f_nm_np1_le_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:trumanshow_walk_f_nm_np1_ri_med_6|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:turnk_r_pippi_michel_somersault_f_cm_np2_ri_med_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:tv_recycling_hit_f_cm_np1_fr_bad_4|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:two_towers_1_run_f_cm_np2_ba_med_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:two_towers_2_walk_f_cm_np2_le_med_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:two_towers_3_ride_horse_f_cm_np3_fr_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 1,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:two_towers_7_walk_f_cm_np1_fr_med_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 1,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:venomswingiceman_swing_baseball_f_cm_np1_fr_bad_0|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:veoh_alpha_dog_1_throw_f_cm_np1_le_med_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:veoh_harold_and_kumar_run_f_nm_np2_fr_med_6|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:vorschlaghammer__die_erste_hit_f_cm_np1_ba_bad_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:when_it_s_nice_out_hit_f_cm_np1_le_bad_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-clip:xbox_360_massive_destruction_hit_f_cm_np1_ri_bad_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:_art_of_the_drink__flaming_zombie|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 2,
+      "weak_label_false_positive_candidates": 2,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:bartender_school_students_practice|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 4,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:bridgetoterabithia|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:brush_my_hair_without_wearing_the_glasses|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 3,
+      "weak_label_false_positive_candidates": 3,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:brushing_jrs_hair|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 2,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:brushing_my_hair_-_december_2008|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:crazy_german_guy_shows_how_do_they_pour_a_wheat_beer|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 3,
+      "weak_label_false_positive_candidates": 3,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:crosscountry|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 2,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:erikafrontrecurve6june08|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 1,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:happy_go_lovely|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 3,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:hard_face_slap_compilation_-_the_funniest_face_slaps_ever!!_-_old_school_vids|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:hitch_part_2|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 2,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:jashaunkidswhoripamazingbasketball|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:klarchery|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:knifethrowing4knivestogethernospin|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:leehomandblackieplayingbasketball|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 3,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:livefreeordiehard|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 2,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:man_who_cheated_himself_512kb|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 2,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:meshooting3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 3,
+      "weak_label_false_positive_candidates": 1,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:my_first_hefeweizen|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 3,
+      "weak_label_false_positive_candidates": 1,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:panic_in_the_streets|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 6,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:parkour-_diving_kong|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:pirates_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:practicingmybaseballswing2009|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 3,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:pushing_box_around_house|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:pushing_music_table|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:red_head|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 3,
+      "weak_label_false_positive_candidates": 1,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:return_of_the_king_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:socialseminarchanging|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:sweeneytodd|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 7,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:the_avengers__ralph_fiennes__fencing_scene|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:the_departed_-_part_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 4,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:the_fugitive_3|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 1,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:the_fugitive_5|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:the_fugitive_6|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 4,
+      "weak_label_false_positive_candidates": 1,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:trumanshow|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 7,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:two_towers_1|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 1,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:updatedvideoofmeshootingteamusaarchery|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 7,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "HMDB51:hmdb-source:video_bartending_guide_-_kamikaze_shot_recipe_-_vodka_shots|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": {
+      "parents": 2,
+      "weak_label_false_positive_candidates": 2,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "HMDB_WEAK_NEGATIVE_CANDIDATE"
+      ]
+    },
+    "minds-libras-raw:minds:Sinalizador11|PRELIMINARY_POSITIVE|SOURCE_TASK_LABEL_PRELIMINARY_POSITIVE": {
+      "parents": 100,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "SIGN_ACTIVITY_PRELIMINARY"
+      ]
+    },
+    "v-librasil-raw:vlibrasil:Articulador2|PRELIMINARY_POSITIVE|SOURCE_TASK_LABEL_PRELIMINARY_POSITIVE": {
+      "parents": 1349,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "classes_present": [
+        "SIGN_ACTIVITY_PRELIMINARY"
+      ]
+    }
+  },
+  "weak_label_false_positive_candidates": 20,
+  "preliminary_positive_false_negative_candidates": 0,
+  "expert_reference_false_positive_rate": "NOT_ESTIMABLE_NO_SPECIALIST_REFERENCES",
+  "expert_reference_false_negative_rate": "NOT_ESTIMABLE_NO_SPECIALIST_REFERENCES",
+  "calibration_status": "NOT_CALIBRATED",
+  "window_labels": "INHERITED_WEAK_VIDEO_LABEL_NOT_WINDOW_GOLD_TRUTH",
+  "feature_table": "data\\processed\\signing-activity-temporal\\20261225T204500Z-temporal-cache-duration-fix\\windows.csv",
+  "feature_table_sha256": "d43f7896448499def43b81f138324298bdd6c5cb1825aeafa1250d59209e41e2",
+  "model_sha256": "fbb6fbd04e9a65337e72b7d4cd0446d13e7fc0550230540598e8c093e8b25009",
+  "random_seed": 20261206,
+  "readiness_score": "NOT_IMPLEMENTED_NOT_VALIDATED",
+  "claim_limit": "Experimental activity candidates do not identify Libras, validate text targets, or determine gloss-free readiness.",
+  "source_domain_confound": {
+    "status": "UNRESOLVED",
+    "weak_negative_source": "HMDB51",
+    "preliminary_positive_sources": [
+      "minds-libras-raw",
+      "v-librasil-raw"
+    ],
+    "interpretation": "The frozen inventory does not cross source dataset with the weak class label; held-out signer/source groups do not establish cross-domain generalization or rule out camera, resolution, scene, and acquisition shortcuts."
+  }
+}
