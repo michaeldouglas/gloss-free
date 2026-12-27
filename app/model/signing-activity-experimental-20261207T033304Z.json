@@ -1,0 +1,353 @@
+{
+  "status": "EXPERIMENTAL_NOT_SCIENTIFICALLY_VALIDATED",
+  "model_version": "mediapipe-local-activity-features-v1",
+  "software_versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0",
+    "mediapipe": "0.10.31"
+  },
+  "uv_lock_sha256": "ebff5d9ce20b5f030c66f47b10eb26ca47725f64ccf7d206f27652086fc940fb",
+  "feature_extraction_configuration": {
+    "sample_fps": 10.0,
+    "frame_size": [
+      640,
+      360
+    ],
+    "mediapipe_running_mode": "IMAGE; stateless per frame; no cross-video tracking state",
+    "normalization": "sequence-mean shoulder center/width",
+    "handedness_caveat": "MediaPipe left/right is subject-relative and flips for horizontally mirrored input; no mirror normalization is applied."
+  },
+  "scope": "visible signing-activity candidate detection only",
+  "scope_limits": [
+    "does not identify Libras",
+    "does not verify linguistic validity",
+    "does not establish gloss-free translation readiness"
+  ],
+  "input_feature_width": 19,
+  "feature_names": [
+    "overall_flow_mean",
+    "overall_flow_std",
+    "overall_flow_q90",
+    "overall_flow_max",
+    "pose_flow_mean",
+    "pose_flow_std",
+    "pose_flow_q90",
+    "pose_flow_max",
+    "left_hand_flow_mean",
+    "left_hand_flow_std",
+    "left_hand_flow_q90",
+    "left_hand_flow_max",
+    "right_hand_flow_mean",
+    "right_hand_flow_std",
+    "right_hand_flow_q90",
+    "right_hand_flow_max",
+    "pose_visibility_mean",
+    "left_hand_visibility_mean",
+    "right_hand_visibility_mean"
+  ],
+  "training_counts_by_partition_and_reliability": {
+    "SOURCE_TASK_LABEL_PRELIMINARY_POSITIVE": {
+      "test": 94,
+      "train": 581,
+      "validation": 96
+    },
+    "WEAK_NEGATIVE_CANDIDATE": {
+      "test": 435,
+      "train": 2393,
+      "validation": 471
+    }
+  },
+  "hyperparameter_search": [
+    {
+      "C": 0.01,
+      "validation_balanced_accuracy_on_declared_labels": 0.8484607218683652
+    },
+    {
+      "C": 0.1,
+      "validation_balanced_accuracy_on_declared_labels": 0.8381435774946921
+    },
+    {
+      "C": 1.0,
+      "validation_balanced_accuracy_on_declared_labels": 0.8924495753715499
+    },
+    {
+      "C": 10.0,
+      "validation_balanced_accuracy_on_declared_labels": 0.8956342887473461
+    }
+  ],
+  "selected_C_from_validation": 10.0,
+  "held_out_test_metrics_against_declared_labels": {
+    "balanced_accuracy": 0.9919540229885058,
+    "confusion_matrix_labels": [
+      "HMDB_WEAK_NEGATIVE_CANDIDATE",
+      "SIGN_ACTIVITY_PRELIMINARY"
+    ],
+    "confusion_matrix": [
+      [
+        428,
+        7
+      ],
+      [
+        0,
+        94
+      ]
+    ],
+    "per_label": {
+      "HMDB_WEAK_NEGATIVE_CANDIDATE": {
+        "precision": 1.0,
+        "recall": 0.9839080459770115,
+        "f1": 0.9918887601390498,
+        "support": 435
+      },
+      "SIGN_ACTIVITY_PRELIMINARY": {
+        "precision": 0.9306930693069307,
+        "recall": 1.0,
+        "f1": 0.9641025641025641,
+        "support": 94
+      }
+    }
+  },
+  "held_out_test_metrics_by_source_and_reliability": {
+    "HMDB51|WEAK_NEGATIVE_CANDIDATE": {
+      "n": 435,
+      "correct_against_declared_label": 428,
+      "incorrect_against_declared_label": 7,
+      "weak_label_false_positive_candidates": 7,
+      "preliminary_positive_false_negative_candidates": 0,
+      "interpretation": "Counts are conditional on source labels and reliability class; not gold-reference error rates."
+    },
+    "minds-libras-raw|SOURCE_TASK_LABEL_PRELIMINARY_POSITIVE": {
+      "n": 94,
+      "correct_against_declared_label": 94,
+      "incorrect_against_declared_label": 0,
+      "weak_label_false_positive_candidates": 0,
+      "preliminary_positive_false_negative_candidates": 0,
+      "interpretation": "Counts are conditional on source labels and reliability class; not gold-reference error rates."
+    }
+  },
+  "weak_label_false_positive_candidates": 7,
+  "preliminary_positive_false_negative_candidates": 0,
+  "gold_reference_fpr_fnr": "NOT_ESTIMABLE: no independently reviewed specialist reference subset is available",
+  "abstention_curve": [
+    {
+      "validation_margin_quantile": 0.0,
+      "exploratory_margin_cutoff": 0.052912116050720215,
+      "validation_coverage": 1.0,
+      "validation_conditional_error_on_declared_labels": 0.04938271604938271,
+      "label_interpretation": "Weak-label/preliminary-source conditional error only; not a scientifically validated abstention threshold."
+    },
+    {
+      "validation_margin_quantile": 0.1,
+      "exploratory_margin_cutoff": 0.8489183783531189,
+      "validation_coverage": 0.8994708994708994,
+      "validation_conditional_error_on_declared_labels": 0.025490196078431393,
+      "label_interpretation": "Weak-label/preliminary-source conditional error only; not a scientifically validated abstention threshold."
+    },
+    {
+      "validation_margin_quantile": 0.2,
+      "exploratory_margin_cutoff": 0.948102593421936,
+      "validation_coverage": 0.798941798941799,
+      "validation_conditional_error_on_declared_labels": 0.02207505518763797,
+      "label_interpretation": "Weak-label/preliminary-source conditional error only; not a scientifically validated abstention threshold."
+    },
+    {
+      "validation_margin_quantile": 0.3,
+      "exploratory_margin_cutoff": 0.9851352572441101,
+      "validation_coverage": 0.7001763668430335,
+      "validation_conditional_error_on_declared_labels": 0.015113350125944613,
+      "label_interpretation": "Weak-label/preliminary-source conditional error only; not a scientifically validated abstention threshold."
+    },
+    {
+      "validation_margin_quantile": 0.4,
+      "exploratory_margin_cutoff": 0.9994577765464783,
+      "validation_coverage": 0.599647266313933,
+      "validation_conditional_error_on_declared_labels": 0.0117647058823529,
+      "label_interpretation": "Weak-label/preliminary-source conditional error only; not a scientifically validated abstention threshold."
+    },
+    {
+      "validation_margin_quantile": 0.5,
+      "exploratory_margin_cutoff": 0.9999985694885254,
+      "validation_coverage": 0.5008818342151675,
+      "validation_conditional_error_on_declared_labels": 0.0035211267605633756,
+      "label_interpretation": "Weak-label/preliminary-source conditional error only; not a scientifically validated abstention threshold."
+    }
+  ],
+  "abstention_curve_by_source_and_reliability": {
+    "HMDB51|WEAK_NEGATIVE_CANDIDATE": [
+      {
+        "n": 471,
+        "validation_margin_quantile": 0.0,
+        "exploratory_margin_cutoff": 0.052912116050720215,
+        "validation_coverage": 1.0,
+        "validation_conditional_error_on_declared_labels": 0.02123142250530785,
+        "heldout_test_n": 435,
+        "heldout_test_coverage_at_validation_cutoff": 1.0,
+        "heldout_test_conditional_error_at_validation_cutoff": 0.016091954022988464,
+        "label_interpretation": "Por fonte/confiabilidade; apenas diagnóstico sob rótulos disponíveis, sem calibração científica."
+      },
+      {
+        "n": 471,
+        "validation_margin_quantile": 0.1,
+        "exploratory_margin_cutoff": 0.945116400718689,
+        "validation_coverage": 0.9002123142250531,
+        "validation_conditional_error_on_declared_labels": 0.007075471698113178,
+        "heldout_test_n": 435,
+        "heldout_test_coverage_at_validation_cutoff": 0.9402298850574713,
+        "heldout_test_conditional_error_at_validation_cutoff": 0.009779951100244544,
+        "label_interpretation": "Por fonte/confiabilidade; apenas diagnóstico sob rótulos disponíveis, sem calibração científica."
+      },
+      {
+        "n": 471,
+        "validation_margin_quantile": 0.2,
+        "exploratory_margin_cutoff": 0.9838190078735352,
+        "validation_coverage": 0.802547770700637,
+        "validation_conditional_error_on_declared_labels": 0.005291005291005346,
+        "heldout_test_n": 435,
+        "heldout_test_coverage_at_validation_cutoff": 0.7977011494252874,
+        "heldout_test_conditional_error_at_validation_cutoff": 0.008645533141210415,
+        "label_interpretation": "Por fonte/confiabilidade; apenas diagnóstico sob rótulos disponíveis, sem calibração científica."
+      },
+      {
+        "n": 471,
+        "validation_margin_quantile": 0.3,
+        "exploratory_margin_cutoff": 0.9996742010116577,
+        "validation_coverage": 0.7006369426751592,
+        "validation_conditional_error_on_declared_labels": 0.00303030303030305,
+        "heldout_test_n": 435,
+        "heldout_test_coverage_at_validation_cutoff": 0.7103448275862069,
+        "heldout_test_conditional_error_at_validation_cutoff": 0.006472491909385147,
+        "label_interpretation": "Por fonte/confiabilidade; apenas diagnóstico sob rótulos disponíveis, sem calibração científica."
+      },
+      {
+        "n": 471,
+        "validation_margin_quantile": 0.4,
+        "exploratory_margin_cutoff": 0.9999979734420776,
+        "validation_coverage": 0.6008492569002123,
+        "validation_conditional_error_on_declared_labels": 0.0035335689045936647,
+        "heldout_test_n": 435,
+        "heldout_test_coverage_at_validation_cutoff": 0.6275862068965518,
+        "heldout_test_conditional_error_at_validation_cutoff": 0.00366300366300365,
+        "label_interpretation": "Por fonte/confiabilidade; apenas diagnóstico sob rótulos disponíveis, sem calibração científica."
+      },
+      {
+        "n": 471,
+        "validation_margin_quantile": 0.5,
+        "exploratory_margin_cutoff": 1.0,
+        "validation_coverage": 0.554140127388535,
+        "validation_conditional_error_on_declared_labels": 0.003831417624521105,
+        "heldout_test_n": 435,
+        "heldout_test_coverage_at_validation_cutoff": 0.5793103448275863,
+        "heldout_test_conditional_error_at_validation_cutoff": 0.003968253968253954,
+        "label_interpretation": "Por fonte/confiabilidade; apenas diagnóstico sob rótulos disponíveis, sem calibração científica."
+      }
+    ],
+    "minds-libras-raw|SOURCE_TASK_LABEL_PRELIMINARY_POSITIVE": [
+      {
+        "n": 96,
+        "validation_margin_quantile": 0.0,
+        "exploratory_margin_cutoff": 0.07721444964408875,
+        "validation_coverage": 1.0,
+        "validation_conditional_error_on_declared_labels": 0.1875,
+        "heldout_test_n": 94,
+        "heldout_test_coverage_at_validation_cutoff": 1.0,
+        "heldout_test_conditional_error_at_validation_cutoff": 0.0,
+        "label_interpretation": "Por fonte/confiabilidade; apenas diagnóstico sob rótulos disponíveis, sem calibração científica."
+      },
+      {
+        "n": 96,
+        "validation_margin_quantile": 0.1,
+        "exploratory_margin_cutoff": 0.468294620513916,
+        "validation_coverage": 0.8958333333333334,
+        "validation_conditional_error_on_declared_labels": 0.15116279069767447,
+        "heldout_test_n": 94,
+        "heldout_test_coverage_at_validation_cutoff": 1.0,
+        "heldout_test_conditional_error_at_validation_cutoff": 0.0,
+        "label_interpretation": "Por fonte/confiabilidade; apenas diagnóstico sob rótulos disponíveis, sem calibração científica."
+      },
+      {
+        "n": 96,
+        "validation_margin_quantile": 0.2,
+        "exploratory_margin_cutoff": 0.6322752237319946,
+        "validation_coverage": 0.8020833333333334,
+        "validation_conditional_error_on_declared_labels": 0.16883116883116878,
+        "heldout_test_n": 94,
+        "heldout_test_coverage_at_validation_cutoff": 1.0,
+        "heldout_test_conditional_error_at_validation_cutoff": 0.0,
+        "label_interpretation": "Por fonte/confiabilidade; apenas diagnóstico sob rótulos disponíveis, sem calibração científica."
+      },
+      {
+        "n": 96,
+        "validation_margin_quantile": 0.3,
+        "exploratory_margin_cutoff": 0.7654109001159668,
+        "validation_coverage": 0.6979166666666666,
+        "validation_conditional_error_on_declared_labels": 0.13432835820895528,
+        "heldout_test_n": 94,
+        "heldout_test_coverage_at_validation_cutoff": 1.0,
+        "heldout_test_conditional_error_at_validation_cutoff": 0.0,
+        "label_interpretation": "Por fonte/confiabilidade; apenas diagnóstico sob rótulos disponíveis, sem calibração científica."
+      },
+      {
+        "n": 96,
+        "validation_margin_quantile": 0.4,
+        "exploratory_margin_cutoff": 0.842758059501648,
+        "validation_coverage": 0.6041666666666666,
+        "validation_conditional_error_on_declared_labels": 0.13793103448275867,
+        "heldout_test_n": 94,
+        "heldout_test_coverage_at_validation_cutoff": 1.0,
+        "heldout_test_conditional_error_at_validation_cutoff": 0.0,
+        "label_interpretation": "Por fonte/confiabilidade; apenas diagnóstico sob rótulos disponíveis, sem calibração científica."
+      },
+      {
+        "n": 96,
+        "validation_margin_quantile": 0.5,
+        "exploratory_margin_cutoff": 0.8970267176628113,
+        "validation_coverage": 0.5,
+        "validation_conditional_error_on_declared_labels": 0.16666666666666663,
+        "heldout_test_n": 94,
+        "heldout_test_coverage_at_validation_cutoff": 1.0,
+        "heldout_test_conditional_error_at_validation_cutoff": 0.0,
+        "label_interpretation": "Por fonte/confiabilidade; apenas diagnóstico sob rótulos disponíveis, sem calibração científica."
+      }
+    ]
+  },
+  "abstention_policy": "Runtime abstains only when pose evidence is not detected; probability-margin curves are exploratory and not deployed as validated cutoffs.",
+  "video_count_scope": "Inventory includes 4,886 canonical positive-source rows; 9 V-LIBRASIL paths are missing locally and excluded from extraction without reacquisition. HMDB archive contains 6,766 extracted clips versus the published 6,849 claim; 83 unavailable IDs are not inferred.",
+  "source_group_overlap": false,
+  "researcher_reviewed_examples": 0,
+  "specialist_reference_examples": 0,
+  "feature_cache_csv": "data\\processed\\signing-activity\\video-features-20261207T033040Z-partial.csv",
+  "feature_cache_csv_sha256": "72e16050d352a919097e6f9e0ffdd423f6fdfaa35a254326add1a879e125135a",
+  "model_artifact_sha256": "0fcbe73487b59821f168a7ab28abab4e60aad4e78e9c1e99754e35a9221976af",
+  "implementation_sha256": "90320d10c9439380569a8248e0d1c3f5b84e5790167aa2ebba02ed638158ac49",
+  "pretrained_feature_extractors": {
+    "mediapipe_pose": {
+      "asset": "mediapipe-pose-landmarker-full-1.task",
+      "sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+      "license": "Apache-2.0",
+      "source": "Google MediaPipe official model bundle"
+    },
+    "mediapipe_hands": {
+      "asset": "mediapipe-hand-landmarker-1.task",
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "license": "Apache-2.0",
+      "source": "Google MediaPipe official model bundle"
+    }
+  },
+  "restricted_transfer_candidate_not_used": {
+    "repository": "https://github.com/sign-language-processing/detection-train",
+    "commit": "2bd0964d709b80e2d488292b43702553b9cb41a2",
+    "sha256": "a3bc140532b85edf9b58b4e12c1eae800f8ead06f4dc53e705a84c2d51209216",
+    "code_license": "MIT",
+    "training_corpus": "Public DGS Corpus",
+    "use_status": "NOT_USED_PENDING_RIGHTS_CLARIFICATION",
+    "reason": "DGS Corpus terms limit use to linguistic research and request contact for other research; this detector research does not assume that permission."
+  },
+  "pose_model_sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+  "hand_model_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+  "run_id": "20261207T033304Z",
+  "random_seed": 20261206,
+  "report_limitation": "All performance values are conditional on preliminary positive source labels and weak HMDB action-label candidates; none are human-validated false-positive/negative rates."
+}

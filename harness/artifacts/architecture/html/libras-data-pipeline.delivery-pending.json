@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "command": "deliver",
+  "status": "pending",
+  "receiptId": "b66495e5-6bd7-42f6-948f-0246f6e8f24c",
+  "input": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\source\\libras-data-pipeline.architecture.json",
+  "output": "C:\\Users\\mdbaa\\development\\Dissertacao\\harness\\artifacts\\architecture\\html\\libras-data-pipeline.html"
+}

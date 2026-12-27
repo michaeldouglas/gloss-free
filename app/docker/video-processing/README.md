@@ -1,7 +1,8 @@
 # Video Processing Docker
 
 Container base para inspeção e pré-processamento de vídeos com Python,
-FFmpeg e `ffprobe`.
+FFmpeg, `ffprobe` e os extras `activity-model` travados no `uv.lock` (MediaPipe
+pose/mãos e `imageio-ffmpeg`).
 
 O serviço monta `data/raw` somente para leitura e grava resultados derivados
 em `data/processed`. Não há portas publicadas nem acesso de rede por padrão.
@@ -55,6 +56,10 @@ registrados e causam status não zero quando a execução não puder ser conclu�
 
 O `toolchain.json` registra as versões efetivas do FFmpeg/ffprobe, comandos e
 parâmetros. A imagem deve ser reconstruída quando o código da aplicação mudar.
+
+O extrator temporal do detector experimental deve ser executado nesta imagem
+com a extra `activity-model`; a CLI recusa processar o inventário bruto no host.
+`uv sync --frozen` usa somente as versões já resolvidas em `uv.lock`.
 
 ## Proveniência e decisão GO/NO-GO
 

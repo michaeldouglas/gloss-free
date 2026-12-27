@@ -19,7 +19,7 @@ RUN apt-get update \
 COPY pyproject.toml uv.lock ./
 COPY dataset ./dataset
 
-RUN uv sync --frozen --no-dev
+RUN uv sync --frozen --no-dev --extra activity-model
 
 RUN groupadd --gid 10001 video_processing \
     && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin video_processing \

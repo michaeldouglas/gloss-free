@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import sys
 from pathlib import Path
 
 import typer
@@ -17,9 +18,27 @@ from .dataset_quality_validation import generate_validation_artifacts_from_file
 from .infrastructure.huggingface_client import HuggingFaceClient
 from .metadata_validation import DEFAULT_FPS_TOLERANCE, validate_dataset
 from .model.experiment import predict_directory, predict_video, run_experiment
+from .activity_data import build_source_inventory, save_inventory
+from .model.activity_detector import extract_inventory_features, predict_activity_paths, train_activity_adapter
+from .model.temporal_activity import (
+    extract_temporal_inventory,
+    derive_synthetic_mixtures,
+    prepare_temporal_window_table,
+    train_temporal_classifier,
+)
+from .model.hub import prepare_hub_bundle, publish_hub_bundle
+from .model.activity_generalization import run_activity_generalization
 from .model.robustness import run_robustness_experiment
 from .video_readiness import inspect_video
 from .vlibrasil_publication import finalize_vlibrasil
+
+if sys.platform == "win32":
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            try:
+                _stream.reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
 
 DATASET_CHOICES = (*DATASETS, "all")
 console = Console()
@@ -50,7 +69,7 @@ reference_app = typer.Typer(
     rich_markup_mode=None,
 )
 app.add_typer(reference_app, name="reference")
-model_app = typer.Typer(help="Experimentos de classificação isolada; não avalia prontidão de datasets.", no_args_is_help=True)
+model_app = typer.Typer(help="Experimentos experimentais de atividade de sinalização e sinais isolados; não decide prontidão de dataset.", no_args_is_help=True)
 app.add_typer(model_app, name="modelo")
 
 
@@ -59,7 +78,7 @@ def train_isolated_signs() -> None:
     """Executa avaliação OOF agrupada por sinalizador e cria artefato exploratório."""
     try:
         result = run_experiment(PROJECT_ROOT)
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
         typer.echo(f"Falha no experimento: {exc}", err=True)
         raise typer.Exit(code=1) from exc
     metrics = result["metrics"]
@@ -74,7 +93,7 @@ def evaluate_synthetic_robustness() -> None:
     """Executa um diagnóstico experimental; não aprova qualidade nem prontidão."""
     try:
         result = run_robustness_experiment(PROJECT_ROOT)
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
         typer.echo(f"Falha na avaliação experimental de robustez: {exc}", err=True)
         raise typer.Exit(code=1) from exc
     typer.echo("Avaliação concluída: robustez de classificação isolada sob perturbações sintéticas.")
@@ -97,7 +116,7 @@ def predict_isolated_video(
 ) -> None:
     try:
         result = predict_video(input_path, PROJECT_ROOT, model_path)
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
         typer.echo(f"Falha na inferência experimental: {exc}", err=True)
         raise typer.Exit(code=1) from exc
     typer.echo(f"Classe isolada prevista: {result['predicted_isolated_sign_class']}")
@@ -125,12 +144,253 @@ def predict_isolated_directory(
         with output.open("x", encoding="utf-8") as stream:
             for item in results:
                 stream.write(json.dumps(item, ensure_ascii=False) + "\n")
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
         typer.echo(f"Falha na inferência da pasta: {exc}", err=True)
         raise typer.Exit(code=1) from exc
     typer.echo(f"Vídeos processados: {len(results)}; relatório: {output}")
     typer.echo("Predições experimentais de classe isolada; não avaliam atividade de sinalização, identidade Libras, adequação gloss-free ou prontidão.")
 
+
+@model_app.command("inventariar-atividade", help="Registra proveniência, fingerprints e grupos para o detector experimental de atividade.")
+def inventory_signing_activity() -> None:
+    from datetime import datetime, timezone
+    try:
+        frame, metadata = build_source_inventory(PROJECT_ROOT, hash_files=True)
+        run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        artifacts = save_inventory(frame, metadata, PROJECT_ROOT / "data" / "processed" / "signing-activity", run_id)
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
+        typer.echo(f"Falha ao inventariar para atividade: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"Registros: {len(frame)}; incluídos: {metadata['included_rows']}; ausentes: {metadata['missing_video_count']}; duplicatas: {metadata['exact_duplicate_groups']}")
+    typer.echo(f"Candidatos negativos fracos HMDB: {metadata['role_counts'].get('WEAK_NEGATIVE_CANDIDATE', 0)}; não são negativos verificados.")
+    typer.echo(f"Inventário: {artifacts['inventory']}\nPartições: {artifacts['splits']}\nMetadados: {artifacts['metadata']}")
+
+
+@model_app.command("extrair-atividade", help="Extrai landmarks e fluxo temporal apenas dos grupos incluídos no inventário.")
+def extract_signing_activity(
+    inventory: Path = typer.Option(..., "--inventario", help="CSV imutável do inventário de origem e partições."),
+) -> None:
+    from datetime import datetime, timezone
+    try:
+        run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        result = extract_inventory_features(inventory, PROJECT_ROOT, run_id=run_id)
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
+        typer.echo(f"Falha na extração experimental: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    summary = result["summary"]
+    typer.echo(f"Extrações: {summary['selected_rows']}; sucesso: {summary['success_count']}; evidência insuficiente: {summary['insufficient_evidence_count']}; falhas: {summary['error_count']}")
+    typer.echo(f"Features: {result['features']}\nManifesto: {result['manifest']}")
+
+
+@model_app.command("extrair-atividade-temporal", help="Extrai sequências temporais no container de vídeo fixado; não processa o corpus bruto no host.")
+def extract_temporal_activity(
+    inventory: Path = typer.Option(..., "--inventario", help="CSV congelado do inventário feature 011."),
+    run_id: str | None = typer.Option(None, "--run-id", help="Identificador novo para as sequências e o cache temporal."),
+) -> None:
+    from datetime import datetime, timezone
+    if Path.cwd().as_posix() != "/workspace/app":
+        typer.echo("Execute este comando somente dentro do container video-processing fixado.", err=True)
+        raise typer.Exit(code=2)
+    selected_run = run_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    try:
+        result = extract_temporal_inventory(inventory, PROJECT_ROOT, run_id=selected_run)
+        windows_csv = Path(result["run_root"]) / "windows.csv"
+        window_summary = prepare_temporal_window_table(result["sequences"], windows_csv)
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
+        typer.echo(f"Falha na extração temporal: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo("Extração temporal concluída no container; labels temporais continuam herdados e fracos.")
+    typer.echo(f"Sequências: {result['sequences']}\nJanelas: {windows_csv}\nManifesto: {result['manifest']}")
+    typer.echo(f"Linhas de janela: {window_summary['window_rows']}; incluídas: {window_summary['included_windows']}; excluídas: {window_summary['excluded_windows']}.")
+
+
+@model_app.command("treinar-atividade-temporal", help="Treina o candidato temporal experimental com janelas e rótulos de vídeo fracos.")
+def train_temporal_activity(
+    windows: Path = typer.Option(..., "--janelas", help="Tabela temporal derivada de sequências congeladas."),
+    baseline_features: Path | None = typer.Option(None, "--features-baseline", help="Features canônicas feature 011 para comparação pareada no teste."),
+    baseline_model: Path | None = typer.Option(None, "--modelo-base", help="Pesos congelados feature 011 usados como referência."),
+    run_id: str | None = typer.Option(None, "--run-id", help="Identificador do artefato temporal novo."),
+) -> None:
+    from datetime import datetime, timezone
+    selected_run = run_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    baseline_features = baseline_features or (PROJECT_ROOT / "data" / "processed" / "signing-activity" / "video-features-20261208T131300Z-full-v2.csv")
+    baseline_model = baseline_model or (PROJECT_ROOT / "model" / "signing-activity-experimental-20261208T131500Z-full-v2-r2.joblib")
+    try:
+        result = train_temporal_classifier(
+            windows, PROJECT_ROOT, run_id=selected_run,
+            baseline_feature_csv=baseline_features, baseline_artifact=baseline_model,
+        )
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
+        typer.echo(f"Falha no treinamento temporal experimental: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    summary = result["summary"]
+    typer.echo("Modelo temporal treinado: EXPERIMENTAL / NÃO VALIDADO CIENTIFICAMENTE.")
+    typer.echo(f"Balanced accuracy por vídeo, condicional a rótulos fracos: {summary['test_parent_balanced_accuracy_against_weak_video_labels']:.4f}")
+    typer.echo(f"Falsos positivos candidatos de rótulos HMDB fracos: {summary['weak_label_false_positive_candidates']}; falsos negativos candidatos preliminares: {summary['preliminary_positive_false_negative_candidates']}.")
+    typer.echo(f"Pesos: {result['model']}\nMetadados: {result['metadata']}\nPrevisões: {result['predictions']}")
+    comparison = summary.get("feature011_baseline_comparison")
+    if isinstance(comparison, dict):
+        typer.echo(f"Comparação pareada feature 011: temporal {comparison['temporal_balanced_accuracy_on_same_weak_labeled_parents']:.4f}; baseline {comparison['baseline_balanced_accuracy_on_same_weak_labeled_parents']:.4f}; n={comparison['matched_test_parents']}.")
+        typer.echo(f"Comparação: {result['baseline_comparison']}")
+    typer.echo("Sem taxa de erro contra referência humana, calibração, identidade de Libras ou aprovação gloss-free.")
+
+
+@model_app.command("derivar-misturas-temporais", help="Gera vídeos mistos sintéticos no container fixado com pais da mesma partição.")
+def derive_temporal_mixtures(
+    inventory: Path = typer.Option(..., "--inventario", help="CSV congelado do inventário feature 011."),
+    run_id: str = typer.Option(..., "--run-id", help="Run temporal já existente sob signing-activity-temporal/."),
+    retry_invalid_from: Path | None = typer.Option(None, "--repetir-falhas-de", help="Manifesto anterior; repete somente IDs registrados INVALID sem sobrescrever o run de origem."),
+) -> None:
+    if Path.cwd().as_posix() != "/workspace/app":
+        typer.echo("Execute esta derivação somente dentro do container video-processing fixado.", err=True)
+        raise typer.Exit(code=2)
+    try:
+        result = derive_synthetic_mixtures(
+            inventory, PROJECT_ROOT, run_id=run_id, retry_invalid_from=retry_invalid_from,
+        )
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
+        typer.echo(f"Falha na derivação de misturas: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo("Derivação experimental concluída; pais mantidos intactos e limites de splice são apenas referências sintéticas.")
+    typer.echo(f"Misturas verificadas: {result['verified_count']}/{result['requested_pairs']}; inválidas: {result['invalid_count']}.")
+    typer.echo(f"Manifesto: {result['manifest']}\nSaída: {result['output_root']}")
+
+
+@model_app.command("publicar-huggingface", help="Empacota e publica um candidato temporal revisado no Hugging Face; inferência Python não depende da CLI.")
+def publish_temporal_hub_model(
+    repo_id: str = typer.Option(..., "--repositorio", help="Repositório no formato namespace/nome-modelo."),
+    model_path: Path = typer.Option(..., "--modelo", help="Pesos temporais já treinados em app/model/."),
+    bundle_dir: Path = typer.Option(..., "--pacote", help="Diretório novo para o pacote completo a publicar."),
+    license_id: str = typer.Option(..., "--licenca", help="Identificador SPDX revisado para o pacote do modelo."),
+    license_review: Path = typer.Option(..., "--revisao-licenca", help="Manifesto JSON com licença e evidências revisadas para publicação."),
+    private: bool = typer.Option(False, "--privado", help="Cria/publica como repositório privado; por padrão fica público."),
+) -> None:
+    try:
+        staged = prepare_hub_bundle(
+            app_root=PROJECT_ROOT, model_path=model_path, output_dir=bundle_dir,
+            license_id=license_id, license_review_manifest=license_review,
+        )
+        published = publish_hub_bundle(repo_id=repo_id, bundle_dir=bundle_dir, private=private)
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
+        typer.echo(f"Falha ao preparar/publicar o pacote Hugging Face: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo("Pacote experimental publicado; o status científico permanece o registrado nos metadados.")
+    typer.echo(f"Pacote local: {staged['bundle_dir']} ({staged['file_count']} arquivos)")
+    typer.echo(f"Repositório: {published['url']}\nCommit Hub: {published['commit'] or 'registrado pelo Hub'}")
+
+
+@model_app.command("treinar-atividade", help="Treina um classificador experimental sobre landmarks pose/mãos MediaPipe e seus rótulos declarados.")
+def train_signing_activity(
+    features: Path = typer.Option(..., "--features", help="CSV de features temporais com rótulos de confiabilidade."),
+) -> None:
+    from datetime import datetime, timezone
+    try:
+        run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        result = train_activity_adapter(features, PROJECT_ROOT, run_id=run_id)
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
+        typer.echo(f"Falha no treinamento experimental: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    summary = result["summary"]
+    typer.echo("Modelo treinado: EXPERIMENTAL / NÃO VALIDADO CIENTIFICAMENTE.")
+    typer.echo(f"Balanced accuracy condicional aos rótulos declarados: {summary['held_out_test_metrics_against_declared_labels']['balanced_accuracy']:.4f}")
+    typer.echo(f"Falsos positivos candidatos de rótulos HMDB fracos: {summary['weak_label_false_positive_candidates']}")
+    typer.echo(f"Falsos negativos candidatos de positivos preliminares: {summary['preliminary_positive_false_negative_candidates']}")
+    typer.echo(f"Pesos: {result['model']}\nMetadados: {result['metadata']}\nPredições teste: {result['predictions']}")
+    if result.get("model_card"):
+        typer.echo(f"Model card: {result['model_card']}")
+    typer.echo("Sem FPR/FNR de referência humana; esta etapa não identifica Libras ou prontidão gloss-free.")
+
+
+@model_app.command("avaliar-generalizacao", help="Compara o detector por grupos de sinalizadores sem promover pesos nem decidir prontidão.")
+def evaluate_activity_generalization(
+    features: Path = typer.Option(..., "--features", help="CSV de features v2 já processadas."),
+    inventory: Path = typer.Option(..., "--inventario", help="CSV do inventário congelado que originou as features."),
+    baseline: Path = typer.Option(..., "--modelo-base", help="Pesos do detector full-v2 de referência."),
+    run_id: str | None = typer.Option(None, "--run-id", help="Identificador novo para os artefatos desta execução."),
+    output: Path | None = typer.Option(None, "--saida", help="Diretório novo em processed; não sobrescreve saídas."),
+) -> None:
+    from datetime import datetime, timezone
+    selected_run = run_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    try:
+        result = run_activity_generalization(features, inventory, baseline, PROJECT_ROOT, run_id=selected_run, output_dir=output)
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
+        typer.echo(f"Falha na auditoria de generalização: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    report = result["summary"]
+    typer.echo("Comparação experimental concluída; nenhum modelo foi promovido.")
+    typer.echo(f"Grupos de sinalizadores avaliados: {len(report['folds'])}; nenhum dado bruto foi lido ou alterado.")
+    typer.echo(f"Pesos candidatos: {result['candidate']}")
+    typer.echo(f"Relatório: {result['report']}\nPredições: {result['predictions']}\nManifesto: {result['manifest']}")
+    typer.echo("Erros são condicionais a rótulos positivos preliminares e candidatos negativos fracos; probabilidades não calibradas.")
+    typer.echo("Não identifica Libras, não valida alvos textuais e não decide prontidão gloss-free.")
+
+@model_app.command("validar", help="Avalia evidências híbridas de um vídeo ou pasta; resultados seguem experimentais quando faltam referências validadas.")
+def validate_signing_activity(
+    video: Path | None = typer.Option(None, "--video", help="Caminho de um vídeo."),
+    folder: Path | None = typer.Option(None, "--pasta", help="Pasta processada recursivamente."),
+    model_path: Path | None = typer.Option(None, "--modelo", help="Pesos experimentais em app/model/."),
+    temporal_model_path: Path | None = typer.Option(None, "--atividade-temporal", help="Modelo temporal experimental opcional; acrescenta intervalos sem alterar a decisão de readiness."),
+    output: Path | None = typer.Option(None, "--saida", help="JSONL derivado; não sobrescreve saída existente."),
+    task_profile: Path | None = typer.Option(None, "--perfil-tarefa", help="Perfil JSON que declara finalidade e requisitos da tarefa."),
+    references: Path | None = typer.Option(None, "--referencias", help="Troca JSONL de referências humanas; exige revisão especializada."),
+    visual_candidates: bool = typer.Option(False, "--visuais", help="Inclui medições candidatas de blur e luminância; não são thresholds de prontidão."),
+) -> None:
+    if (video is None) == (folder is None):
+        typer.echo("Informe exatamente uma opção: --video ou --pasta.", err=True)
+        raise typer.Exit(code=2)
+    if video is not None:
+        paths = [video]
+    else:
+        if not folder.is_dir():
+            typer.echo(f"Pasta não encontrada: {folder}", err=True)
+            raise typer.Exit(code=2)
+        paths = sorted(
+            (path for path in folder.rglob("*") if path.is_file() and path.suffix.lower() in {".mp4", ".avi", ".mov", ".mkv", ".webm"}),
+            key=lambda path: path.as_posix().casefold(),
+        )
+        if not paths:
+            typer.echo("A pasta não contém vídeos suportados.", err=True)
+            raise typer.Exit(code=2)
+    try:
+        from .readiness_assessment import run_hybrid_assessment
+        result = run_hybrid_assessment(
+            paths,
+            PROJECT_ROOT,
+            task_profile_path=task_profile,
+            reference_path=references,
+            model_path=model_path,
+            temporal_model_path=temporal_model_path,
+            output_path=output,
+            visual_candidates=visual_candidates,
+        )
+    except (FileNotFoundError, FileExistsError, PermissionError, OSError, ValueError, RuntimeError) as exc:
+        typer.echo(f"Falha na avaliação híbrida: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+
+    for item in result["results"]:
+        typer.echo(f"{item['decision_pt']} — {item.get('source', {}).get('path', 'vídeo sem caminho')}")
+        activity = item.get("activity_prediction", {})
+        if activity.get("activity_status"):
+            typer.echo(f"Atividade: {activity['activity_status']} (evidência experimental)")
+        temporal = item.get("temporal_activity_evidence")
+        if temporal is not None:
+            counts = temporal.get("evidence_summary", {})
+            typer.echo(
+                "Atividade temporal experimental: "
+                f"{counts.get('CANDIDATE_ACTIVITY', 0)} intervalos candidatos; "
+                f"{counts.get('ABSTAINED', 0)} abstidos; "
+                f"{counts.get('INSUFFICIENT_EVIDENCE', 0)} insuficientes."
+            )
+        for recommendation in item.get("recommendations", []):
+            typer.echo(f"Recomendação: {recommendation}")
+    counts = result["decision_counts"]
+    typer.echo(
+        "Resumo: "
+        f"ACEITO {counts['ACCEPTED']}; REVISÃO NECESSÁRIA {counts['REVIEW_REQUIRED']}; "
+        f"REJEITADO {counts['REJECTED']}; EVIDÊNCIAS INSUFICIENTES {counts['INSUFFICIENT_EVIDENCE']}."
+    )
+    typer.echo(f"Relatório JSONL: {result['output']}")
+    typer.echo("A atividade não identifica Libras; ausências de evidência não são convertidas em aprovação. Sem score, pesos ou thresholds.")
 
 @reference_app.command("validate", help="Valida estruturalmente um arquivo de referências humanas sem acessar vídeos.")
 def validate_annotation_references(
@@ -148,7 +408,7 @@ def validate_annotation_references(
     except FileExistsError as exc:
         typer.echo("Falha na validação estrutural: o relatório já existe e não será sobrescrito.", err=True)
         raise typer.Exit(code=1) from exc
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
         typer.echo("Falha na validação estrutural; verifique a entrada, o destino derivado e as permissões.", err=True)
         raise typer.Exit(code=1) from exc
 
@@ -189,7 +449,7 @@ def inspect_single_video(
             sample_fps=sample_fps,
             ffmpeg_executable=ffmpeg_executable,
         )
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
         typer.echo(f"Falha na inspeção: {exc}", err=True)
         raise typer.Exit(code=1) from exc
 
@@ -409,7 +669,7 @@ def validate_video_metadata(
         try:
             closed = finalize_vlibrasil(dataset_root, settings.processed_data_dir / "metadata-validation",
                                         ffprobe_executable=ffprobe_executable, fps_tolerance=fps_tolerance)
-        except (OSError, ValueError, RuntimeError) as exc:
+        except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
             _report_error(name, exc)
             raise typer.Exit(code=1) from exc
         console.print(f"V-LIBRASIL: geração coerente publicada em {closed['canonical']}; revisão humana pendente.")
@@ -484,7 +744,7 @@ def validate_dataset_quality(
         console.print("V-LIBRASIL: nova inspeção completa em staging; resultados legados não são reutilizados.")
         try:
             closed = finalize_vlibrasil(dataset_root, derived_root, fps_tolerance=fps_tolerance)
-        except (OSError, ValueError, RuntimeError) as exc:
+        except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
             _report_error(name, exc)
             raise typer.Exit(code=1) from exc
         console.print(f"V-LIBRASIL: {closed['summary']['decision']} — {closed['canonical']}; revisão humana pendente, sem decisão global Etapa 1.")
@@ -529,3 +789,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+
+
+
