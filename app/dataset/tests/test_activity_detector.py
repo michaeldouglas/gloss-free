@@ -3,12 +3,15 @@ from __future__ import annotations
 import unittest
 import json
 import tempfile
+from importlib.metadata import PackageNotFoundError
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 
 from libras_translation.model.activity_detector import (
+    _optional_package_version,
     _flow_sequence,
     _landmarks_from_frames,
     _video_feature_vector,
@@ -18,6 +21,16 @@ from libras_translation.model.activity_detector import (
 
 
 class ActivityDetectorCoreTests(unittest.TestCase):
+    def test_missing_optional_package_version_is_recorded_explicitly(self) -> None:
+        with patch(
+            "libras_translation.model.activity_detector.version",
+            side_effect=PackageNotFoundError,
+        ):
+            self.assertEqual(
+                _optional_package_version("mediapipe"),
+                "NOT_INSTALLED (optional dependency)",
+            )
+
     def test_flow_is_temporal_landmark_speed_with_visible_pair_mask(self) -> None:
         points = np.zeros((3, 75, 2), dtype=np.float32)
         points[1:, :, 0] = 0.1
@@ -99,6 +112,7 @@ class ActivityDetectorCoreTests(unittest.TestCase):
 
         self.assertEqual(len(classifier.classes_), 2)
         self.assertEqual(metadata["status"], "EXPERIMENTAL_NOT_SCIENTIFICALLY_VALIDATED")
+        self.assertTrue(metadata["software_versions"]["mediapipe"])
         self.assertIn("minds-libras-raw|SOURCE_TASK_LABEL_PRELIMINARY_POSITIVE", metadata["held_out_test_metrics_by_source_and_reliability"])
         self.assertIn("HMDB51|WEAK_NEGATIVE_CANDIDATE", metadata["abstention_curve_by_source_and_reliability"])
         self.assertIn("HMDB51|walk|WEAK_NEGATIVE_CANDIDATE", metadata["held_out_test_metrics_by_source_label_and_reliability"])

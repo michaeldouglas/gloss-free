@@ -4,6 +4,7 @@ import hashlib
 import json
 import platform
 import subprocess
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import joblib
@@ -31,6 +32,14 @@ def _sha(path: Path) -> str:
         for chunk in iter(lambda: stream.read(4 * 1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _optional_package_version(distribution: str) -> str:
+    """Record absent optional runtime packages without blocking metadata-only work."""
+    try:
+        return version(distribution)
+    except PackageNotFoundError:
+        return "NOT_INSTALLED (optional dependency)"
 
 
 def _decode_video(video_path: Path, *, ffmpeg: str | None = None) -> tuple[np.ndarray, float]:
@@ -486,7 +495,7 @@ def train_activity_adapter(features_csv: Path, app_root: Path, *, run_id: str) -
             "pandas": pd.__version__,
             "scikit_learn": __import__("sklearn").__version__,
             "joblib": joblib.__version__,
-            "mediapipe": __import__("mediapipe").__version__,
+            "mediapipe": _optional_package_version("mediapipe"),
         },
         "uv_lock_sha256": _sha(app_root / "uv.lock") if (app_root / "uv.lock").is_file() else None,
         "feature_extraction_configuration": {
