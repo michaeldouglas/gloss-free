@@ -93,6 +93,81 @@ class TemporalActivityHubModel:
         return assess_temporal_paths(videos, self.snapshot_dir, self.artifact_path)
 
 
+
+@dataclass(frozen=True)
+class EvolvedTemporalLibrasHubModel:
+    """Combined activity/content inference using the normal Hugging Face cache."""
+
+    repo_id: str
+    revision: str
+    snapshot_dir: Path
+    model: object
+
+    @classmethod
+    def from_pretrained(
+        cls, repo_id: str = "mdba/libras-temporal-sign-activity-detector", *,
+        revision: str = "main", token: str | None = None,
+        cache_dir: Path | None = None,
+    ) -> "EvolvedTemporalLibrasHubModel":
+        from huggingface_hub import snapshot_download
+        from .libras_identification import EvolvedTemporalLibrasModel
+
+        _validate_repo_id(repo_id)
+        snapshot = Path(snapshot_download(
+            repo_id=repo_id, repo_type="model", revision=revision, token=token,
+            cache_dir=str(cache_dir) if cache_dir else None,
+            allow_patterns=[
+                "model/activity-model.joblib", "model/activity-model.json",
+                "model/content-head.joblib", "model/content-head.json", "README.md", "model-card.md",
+                "model/mediapipe-pose-landmarker-full-1.task",
+                "model/mediapipe-hand-landmarker-1.task",
+            ],
+        ))
+        activity = snapshot / "model" / "activity-model.joblib"
+        content = snapshot / "model" / "content-head.joblib"
+        activity_metadata_path = activity.with_suffix(".json")
+        content_metadata_path = content.with_suffix(".json")
+        pose = snapshot / "model" / "mediapipe-pose-landmarker-full-1.task"
+        hand = snapshot / "model" / "mediapipe-hand-landmarker-1.task"
+        required = (activity, content, activity_metadata_path, content_metadata_path, pose, hand)
+        if not all(path.is_file() for path in required):
+            raise FileNotFoundError("O repositório não contém o pacote completo da evolução temporal")
+        activity_metadata = json.loads(activity_metadata_path.read_text(encoding="utf-8"))
+        content_metadata = json.loads(content_metadata_path.read_text(encoding="utf-8"))
+        expected_activity = activity_metadata.get("model_sha256")
+        expected_content = content_metadata.get("weights_sha256")
+        if expected_activity and _sha256(activity) != expected_activity:
+            raise ValueError("SHA-256 do checkpoint de atividade diverge dos metadados")
+        if expected_content and _sha256(content) != expected_content:
+            raise ValueError("SHA-256 do cabeçote de conteúdo diverge dos metadados")
+        for path, key in ((pose, "pose_model_sha256"), (hand, "hand_model_sha256")):
+            expected = activity_metadata.get(key)
+            if expected and _sha256(path) != expected:
+                raise ValueError(f"SHA-256 divergente para {path.name}")
+        evolved = EvolvedTemporalLibrasModel.from_pretrained(
+            app_root=snapshot, activity_artifact=activity, content_artifact=content,
+        )
+        return cls(repo_id=repo_id, revision=revision, snapshot_dir=snapshot, model=evolved)
+
+    def predict_video(self, video_path: Path) -> dict:
+        from .libras_identification import EvolvedTemporalLibrasModel
+
+        if not isinstance(self.model, EvolvedTemporalLibrasModel):
+            raise TypeError("O snapshot não carregou o modelo temporal evoluído")
+        return self.model.predict_video(Path(video_path), app_root=self.snapshot_dir)
+
+    def predict_folder(self, folder: Path) -> list[dict]:
+        root = Path(folder)
+        if not root.is_dir():
+            raise NotADirectoryError(root)
+        videos = sorted(
+            (path for path in root.rglob("*") if path.is_file() and path.suffix.lower() in SUPPORTED_VIDEO_SUFFIXES),
+            key=lambda path: path.as_posix().casefold(),
+        )
+        if not videos:
+            raise ValueError("A pasta não contém vídeos suportados")
+        return [self.predict_video(path) for path in videos]
+
 def prepare_hub_bundle(
     *, app_root: Path, model_path: Path, output_dir: Path,
     license_id: str, license_review_manifest: Path,

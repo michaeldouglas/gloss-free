@@ -88,6 +88,84 @@ def train_isolated_signs() -> None:
     typer.echo(f"Relatório: {result['report']}")
 
 
+def _load_evolved_libras_model(content_model: Path | None, activity_model: Path | None):
+    from .model.libras_identification import EvolvedTemporalLibrasModel
+
+    if content_model is None:
+        candidates = sorted(
+            (path for path in PROJECT_ROOT.glob("model/libras-temporal-content-head-experimental-feature015-*.joblib")
+             if path.with_suffix(".json").is_file()),
+            key=lambda path: path.stat().st_mtime,
+        )
+        if not candidates:
+            raise FileNotFoundError("Nenhum cabeçote experimental da feature 015 foi encontrado em app/model/")
+        content_model = candidates[-1]
+    return EvolvedTemporalLibrasModel.from_pretrained(
+        app_root=PROJECT_ROOT,
+        content_artifact=content_model,
+        activity_artifact=activity_model,
+    )
+
+
+@model_app.command("identificar-video", help="Procura evidências experimentais de Libras em um vídeo e informa a atividade temporal separadamente.")
+def identify_libras_video(
+    video: Path = typer.Option(..., "--video", help="Caminho do vídeo para avaliar."),
+    content_model: Path | None = typer.Option(None, "--modelo-conteudo", help="Pesos experimentais de conteúdo; por padrão usa o mais recente em app/model/."),
+    activity_model: Path | None = typer.Option(None, "--modelo-atividade", help="Checkpoint temporal de atividade; por padrão usa o modelo local configurado."),
+    output: Path | None = typer.Option(None, "--saida", help="Arquivo JSON opcional para guardar o resultado."),
+) -> None:
+    try:
+        model = _load_evolved_libras_model(content_model, activity_model)
+        result = model.predict_video(video, app_root=PROJECT_ROOT)
+        if output is not None:
+            destination = output.expanduser().resolve()
+            if destination.exists():
+                raise FileExistsError(f"O relatório já existe: {destination}")
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            with destination.open("x", encoding="utf-8", newline="\n") as stream:
+                stream.write(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
+        typer.echo(f"Falha ao identificar conteúdo no vídeo: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    labels = {
+        "LIBRAS_EVIDENCE": "Há evidência compatível com exemplos preliminares de sinais.",
+        "NO_LIBRAS_EVIDENCE": "O modelo não encontrou evidência compatível nesta análise.",
+        "INSUFFICIENT_EVIDENCE": "Evidência insuficiente para uma decisão.",
+        "ERROR": "Não foi possível processar o vídeo.",
+    }
+    typer.echo(labels.get(result.get("status"), result.get("status", "Estado desconhecido")))
+    activity = result.get("activity_detection", {})
+    typer.echo(f"Atividade temporal: {activity.get('status', 'indisponível')}")
+    typer.echo("Estado científico: experimental, não validado cientificamente; scores não são percentuais de certeza.")
+    if output is not None:
+        typer.echo(f"Relatório JSON: {output.expanduser().resolve()}")
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+@model_app.command("identificar-pasta", help="Avalia vídeos de uma pasta e grava um único relatório JSON em português.")
+def identify_libras_folder(
+    folder: Path = typer.Option(..., "--pasta", help="Pasta com vídeos para avaliar."),
+    content_model: Path | None = typer.Option(None, "--modelo-conteudo", help="Pesos experimentais de conteúdo; por padrão usa o mais recente em app/model/."),
+    activity_model: Path | None = typer.Option(None, "--modelo-atividade", help="Checkpoint temporal de atividade; por padrão usa o modelo local configurado."),
+    output: Path | None = typer.Option(None, "--saida", help="Caminho do relatório JSON único."),
+) -> None:
+    from datetime import datetime, timezone
+
+    if output is None:
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        output = PROJECT_ROOT / "data" / "processed" / "libras-identification" / "reports" / f"identificacao-{stamp}.json"
+    try:
+        model = _load_evolved_libras_model(content_model, activity_model)
+        report = model.predict_folder(folder, app_root=PROJECT_ROOT, output_path=output)
+    except (OSError, ValueError, RuntimeError, HfHubHTTPError) as exc:
+        typer.echo(f"Falha ao avaliar a pasta: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"Vídeos avaliados: {report['video_count']}")
+    typer.echo("Resultados: " + "; ".join(f"{name}={count}" for name, count in report["status_counts"].items()))
+    typer.echo(f"Relatório único: {output.expanduser().resolve()}")
+    typer.echo("Estado científico: experimental, não validado cientificamente; o resultado não comprova adequação para tradução gloss-free.")
+
+
 @model_app.command("avaliar-robustez", help="Avalia classes isoladas em variantes visuais sintéticas de sinalizadores retidos.")
 def evaluate_synthetic_robustness() -> None:
     """Executa um diagnóstico experimental; não aprova qualidade nem prontidão."""

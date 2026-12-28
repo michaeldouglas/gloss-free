@@ -442,7 +442,12 @@ def prepare_temporal_window_table(
         windows = build_temporal_windows(
             sequence, video_duration_seconds=float(source["duration_seconds"]), window_seconds=window_seconds,
         )
-        target = "SIGN_ACTIVITY_PRELIMINARY" if source["supervision_role"] == "PRELIMINARY_POSITIVE" else "HMDB_WEAK_NEGATIVE_CANDIDATE"
+        if source["supervision_role"] == "PRELIMINARY_POSITIVE":
+            target = "SIGN_ACTIVITY_PRELIMINARY"
+        elif source["source_dataset"] == "HMDB51":
+            target = "HMDB_WEAK_NEGATIVE_CANDIDATE"
+        else:
+            target = f"{source['source_dataset'].upper()}_WEAK_NEGATIVE_CANDIDATE"
         for ordinal, window in enumerate(windows):
             rows.append({
                 **{key: source[key] for key in (

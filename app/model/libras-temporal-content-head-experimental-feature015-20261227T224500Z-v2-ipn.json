@@ -1,0 +1,210 @@
+{
+  "status": "EXPERIMENTAL_NOT_SCIENTIFICALLY_VALIDATED",
+  "model_lineage": "libras-temporal-sign-activity-detector",
+  "model_version": "temporal-content-head-feature015-20261227T224500Z-v2-ipn",
+  "task": "preliminary Libras isolated-sign source examples vs weak non-sign action/gesture candidates",
+  "feature_schema": "temporal-landmark-flow-v1; 19 values per temporal window",
+  "positive_label": "LIBRAS_SIGN_EXAMPLE_PRELIMINARY",
+  "negative_label": "HMDB51_HUMAN_ACTION_WEAK_NEGATIVE_CANDIDATE",
+  "positive_label_reliability": "SOURCE_TASK_LABEL_PRELIMINARY_POSITIVE",
+  "negative_label_reliability": "WEAK_NON_SIGN_CANDIDATE_NOT_EXPERT_REVIEWED",
+  "training_window_rows_by_source": {
+    "HMDB51": 11275,
+    "ipn-hand-raw": 26786,
+    "minds-libras-raw": 3949,
+    "v-librasil-raw": 24606
+  },
+  "training_parent_video_counts_by_source": {
+    "HMDB51": 3167,
+    "ipn-hand-raw": 200,
+    "minds-libras-raw": 800,
+    "v-librasil-raw": 4049
+  },
+  "source_label_reliability_counts": {
+    "HMDB51|WEAK_NEGATIVE_CANDIDATE|WEAK_NEGATIVE_CANDIDATE": 11275,
+    "ipn-hand-raw|WEAK_NEGATIVE_CANDIDATE|IPN_HAND_HCI_GESTURE_OR_BACKGROUND_WEAK_CANDIDATE": 26786,
+    "minds-libras-raw|PRELIMINARY_POSITIVE|SOURCE_TASK_LABEL_PRELIMINARY_POSITIVE": 3949,
+    "v-librasil-raw|PRELIMINARY_POSITIVE|SOURCE_TASK_LABEL_PRELIMINARY_POSITIVE": 24606
+  },
+  "data_license_review": {
+    "ipn-hand-raw": "CC BY 4.0 stated by the official IPN Hand project",
+    "HMDB51": "CC BY 4.0 stated by the official acquisition record",
+    "v-librasil-raw": "NOT_RECORDED_IN_ACQUISITION_MANIFEST; release review required",
+    "minds-libras-raw": "NOT_RECORDED_IN_ACQUISITION_MANIFEST; release review required"
+  },
+  "software_versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "mediapipe": "0.10.31"
+  },
+  "scores": "uncalibrated class scores, not probability of certainty",
+  "training_inventory": "C:\\Users\\mdbaa\\development\\Dissertacao\\app\\data\\processed\\libras-identification\\training-inventory-20261227T212719Z-ipn\\training-inventory.csv",
+  "training_inventory_sha256": "cb7a1e87738b5c5af594d097566b9a8fa4f6ec9502001841ff20957e50073376",
+  "window_features": "C:\\Users\\mdbaa\\development\\Dissertacao\\app\\data\\processed\\libras-identification\\feature015-ipn-temporal-20261227T220000Z\\temporal-windows.csv",
+  "window_features_sha256": "47a6f860b833ef578019b8d63958f3528732d8099039f582dba7e838ed282c0a",
+  "selected_C_from_validation_weak_labels": 10.0,
+  "validation_candidate_search": [
+    {
+      "C": 0.01,
+      "validation_parent_balanced_accuracy_against_weak_labels": 0.9422111156859622,
+      "status": "EXPLORATORY_WEAK_LABEL_CONDITIONAL_NOT_SCIENTIFIC_VALIDATION"
+    },
+    {
+      "C": 0.1,
+      "validation_parent_balanced_accuracy_against_weak_labels": 0.9554775994253719,
+      "status": "EXPLORATORY_WEAK_LABEL_CONDITIONAL_NOT_SCIENTIFIC_VALIDATION"
+    },
+    {
+      "C": 1.0,
+      "validation_parent_balanced_accuracy_against_weak_labels": 0.957886408785317,
+      "status": "EXPLORATORY_WEAK_LABEL_CONDITIONAL_NOT_SCIENTIFIC_VALIDATION"
+    },
+    {
+      "C": 10.0,
+      "validation_parent_balanced_accuracy_against_weak_labels": 0.9636296835037883,
+      "status": "EXPLORATORY_WEAK_LABEL_CONDITIONAL_NOT_SCIENTIFIC_VALIDATION"
+    }
+  ],
+  "decision_threshold_status": "DEFAULT_CLASS_ARGMAX_UNVALIDATED",
+  "calibration_status": "NOT_CALIBRATED_NO_INDEPENDENT_SPECIALIST_REFERENCES",
+  "test_parent_counts_by_target_label": {
+    "LIBRAS_SIGN_EXAMPLE_PRELIMINARY": 1449,
+    "HMDB51_HUMAN_ACTION_WEAK_NEGATIVE_CANDIDATE": 465
+  },
+  "test_parent_balanced_accuracy_against_weak_source_labels": 0.9161290322580645,
+  "test_metric_status": "CONDITIONAL_ON_PRELIMINARY_POSITIVE_AND_WEAK_NEGATIVE_SOURCE_LABELS_NOT_SCIENTIFIC_VALIDATION",
+  "test_confusion_labels": [
+    "HMDB51_HUMAN_ACTION_WEAK_NEGATIVE_CANDIDATE",
+    "LIBRAS_SIGN_EXAMPLE_PRELIMINARY"
+  ],
+  "test_confusion_matrix_against_weak_labels": [
+    [
+      387,
+      78
+    ],
+    [
+      0,
+      1449
+    ]
+  ],
+  "test_source_breakdown": {
+    "HMDB51": {
+      "parents": 413,
+      "declared_targets": {
+        "HMDB51_HUMAN_ACTION_WEAK_NEGATIVE_CANDIDATE": 413
+      },
+      "false_positive_candidates": 28,
+      "false_negative_candidates": 0
+    },
+    "ipn-hand-raw": {
+      "parents": 52,
+      "declared_targets": {
+        "HMDB51_HUMAN_ACTION_WEAK_NEGATIVE_CANDIDATE": 52
+      },
+      "false_positive_candidates": 50,
+      "false_negative_candidates": 0
+    },
+    "minds-libras-raw": {
+      "parents": 100,
+      "declared_targets": {
+        "LIBRAS_SIGN_EXAMPLE_PRELIMINARY": 100
+      },
+      "false_positive_candidates": 0,
+      "false_negative_candidates": 0
+    },
+    "v-librasil-raw": {
+      "parents": 1349,
+      "declared_targets": {
+        "LIBRAS_SIGN_EXAMPLE_PRELIMINARY": 1349
+      },
+      "false_positive_candidates": 0,
+      "false_negative_candidates": 0
+    }
+  },
+  "validation_abstention_curve": [
+    {
+      "validation_margin_quantile": 0.0,
+      "candidate_margin_cutoff_uncalibrated": 0.04857313632965088,
+      "coverage": 1.0,
+      "label": "EXPLORATORY_ONLY_NO_CALIBRATED_ABSTENTION_THRESHOLD",
+      "cutoff_source": "VALIDATION_PARENT_MARGIN_QUANTILE",
+      "test_parent_count": 1914,
+      "test_accepted_parent_count": 1909,
+      "test_abstained_parent_count": 5,
+      "test_coverage": 0.9973876698014629,
+      "test_accepted_counts_by_target_label": {
+        "HMDB51_HUMAN_ACTION_WEAK_NEGATIVE_CANDIDATE": 460,
+        "LIBRAS_SIGN_EXAMPLE_PRELIMINARY": 1449
+      },
+      "test_false_positive_candidates_among_accepted_weak_negatives": 74,
+      "test_false_negative_candidates_among_accepted_preliminary_positives": 0,
+      "test_interpretation": "CONDITIONAL_ON_WEAK_OR_PRELIMINARY_SOURCE_LABELS_NOT_SCIENTIFIC_ERROR_RATES"
+    },
+    {
+      "validation_margin_quantile": 0.25,
+      "candidate_margin_cutoff_uncalibrated": 0.9757055044174194,
+      "coverage": 0.749869178440607,
+      "label": "EXPLORATORY_ONLY_NO_CALIBRATED_ABSTENTION_THRESHOLD",
+      "cutoff_source": "VALIDATION_PARENT_MARGIN_QUANTILE",
+      "test_parent_count": 1914,
+      "test_accepted_parent_count": 1522,
+      "test_abstained_parent_count": 392,
+      "test_coverage": 0.7951933124346917,
+      "test_accepted_counts_by_target_label": {
+        "HMDB51_HUMAN_ACTION_WEAK_NEGATIVE_CANDIDATE": 194,
+        "LIBRAS_SIGN_EXAMPLE_PRELIMINARY": 1328
+      },
+      "test_false_positive_candidates_among_accepted_weak_negatives": 17,
+      "test_false_negative_candidates_among_accepted_preliminary_positives": 0,
+      "test_interpretation": "CONDITIONAL_ON_WEAK_OR_PRELIMINARY_SOURCE_LABELS_NOT_SCIENTIFIC_ERROR_RATES"
+    },
+    {
+      "validation_margin_quantile": 0.5,
+      "candidate_margin_cutoff_uncalibrated": 0.9888418912887573,
+      "coverage": 0.500261643118786,
+      "label": "EXPLORATORY_ONLY_NO_CALIBRATED_ABSTENTION_THRESHOLD",
+      "cutoff_source": "VALIDATION_PARENT_MARGIN_QUANTILE",
+      "test_parent_count": 1914,
+      "test_accepted_parent_count": 1032,
+      "test_abstained_parent_count": 882,
+      "test_coverage": 0.5391849529780565,
+      "test_accepted_counts_by_target_label": {
+        "HMDB51_HUMAN_ACTION_WEAK_NEGATIVE_CANDIDATE": 175,
+        "LIBRAS_SIGN_EXAMPLE_PRELIMINARY": 857
+      },
+      "test_false_positive_candidates_among_accepted_weak_negatives": 10,
+      "test_false_negative_candidates_among_accepted_preliminary_positives": 0,
+      "test_interpretation": "CONDITIONAL_ON_WEAK_OR_PRELIMINARY_SOURCE_LABELS_NOT_SCIENTIFIC_ERROR_RATES"
+    },
+    {
+      "validation_margin_quantile": 0.75,
+      "candidate_margin_cutoff_uncalibrated": 0.9945937395095825,
+      "coverage": 0.250130821559393,
+      "label": "EXPLORATORY_ONLY_NO_CALIBRATED_ABSTENTION_THRESHOLD",
+      "cutoff_source": "VALIDATION_PARENT_MARGIN_QUANTILE",
+      "test_parent_count": 1914,
+      "test_accepted_parent_count": 579,
+      "test_abstained_parent_count": 1335,
+      "test_coverage": 0.30250783699059564,
+      "test_accepted_counts_by_target_label": {
+        "HMDB51_HUMAN_ACTION_WEAK_NEGATIVE_CANDIDATE": 162,
+        "LIBRAS_SIGN_EXAMPLE_PRELIMINARY": 417
+      },
+      "test_false_positive_candidates_among_accepted_weak_negatives": 7,
+      "test_false_negative_candidates_among_accepted_preliminary_positives": 0,
+      "test_interpretation": "CONDITIONAL_ON_WEAK_OR_PRELIMINARY_SOURCE_LABELS_NOT_SCIENTIFIC_ERROR_RATES"
+    }
+  ],
+  "source_confounding": "PRESENT: preliminary positive examples come from V-LIBRASIL/MINDS-Libras; negative candidates come from source-separated action/gesture datasets.",
+  "limitations": [
+    "Positive source annotations describe isolated sign examples, not continuous Libras references.",
+    "HMDB labels are weak action candidates, not reviewed proof of absence of signing.",
+    "Held-out groups are not held-out dataset sources; source-independent language identification is not established.",
+    "This content head complements the existing temporal activity model and does not alone prove translation suitability."
+  ],
+  "weights_path": "C:\\Users\\mdbaa\\development\\Dissertacao\\app\\model\\libras-temporal-content-head-experimental-feature015-20261227T224500Z-v2-ipn.joblib",
+  "weights_sha256": "d1dafd592b19774c8f61bc731fbe4a950b1e4ffc09b250f4325b493afecedf12"
+}
