@@ -117,14 +117,14 @@ class EvolvedTemporalLibrasHubModel:
             repo_id=repo_id, repo_type="model", revision=revision, token=token,
             cache_dir=str(cache_dir) if cache_dir else None,
             allow_patterns=[
-                "activity-model.joblib", "activity-model.json",
-                "content-head.joblib", "content-head.json", "README.md", "model-card.md",
+                "model/activity-model.joblib", "model/activity-model.json",
+                "model/content-head.joblib", "model/content-head.json", "README.md", "model-card.md",
                 "model/mediapipe-pose-landmarker-full-1.task",
                 "model/mediapipe-hand-landmarker-1.task",
             ],
         ))
-        activity = snapshot / "activity-model.joblib"
-        content = snapshot / "content-head.joblib"
+        activity = snapshot / "model" / "activity-model.joblib"
+        content = snapshot / "model" / "content-head.joblib"
         activity_metadata_path = activity.with_suffix(".json")
         content_metadata_path = content.with_suffix(".json")
         pose = snapshot / "model" / "mediapipe-pose-landmarker-full-1.task"
