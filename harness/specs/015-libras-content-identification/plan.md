@@ -91,6 +91,10 @@ app/
 7. **Integration and package**: integrate the Libras evidence into the existing Portuguese API/CLI without replacing the activity model or allowing activity alone to identify Libras. Save a new version in the existing temporal model lineage and publish it to the existing `mdba/libras-temporal-sign-activity-detector` repository at the same URL, retaining the prior checkpoint. Public Hub distribution is contingent on an explicit artifact/data license audit.
 8. **Closeout**: run the complete `uv` test suite, applicable Android checks, inspect all provenance and artifact hashes, update task evidence, and refresh only canonical `harness/graphify-out/` after code changes.
 
+## Operational status note (2026-12-28)
+
+The user directed publication of the experimental v2 to the existing Hub repository before the planned evidence-backed source-rights review was complete. The package is public and remotely loadable; scientific status remains experimental and the license-review task remains open. The Feature 014 checkpoint remains in `app/model/`; obsolete top-level Hub artifacts were removed at the user's direction.
+
 ## Constitution Exceptions
 
 None. The optional Android prototype is explicitly justified by FR-014/FR-015 and remains isolated; it does not change the flat Python architecture or add a backend service.

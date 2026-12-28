@@ -2,7 +2,7 @@
 
 Esta evolução mantém a mesma linha e o mesmo destino planejado do [modelo de atividade de sinalização](https://huggingface.co/mdba/libras-temporal-sign-activity-detector). A revisão v2 combina o detector temporal anterior com um cabeçote de conteúdo treinado para separar exemplos preliminares de sinais isolados de candidatos fracos de ações e gestos.
 
-> **Estado atual:** experimental, não validado cientificamente e ainda não publicado. Esta página descreve o artefato local. Os pesos v2 não estão disponíveis no Hugging Face enquanto a revisão dos direitos dos dados estiver pendente.
+> **Estado atual:** experimental e não validado cientificamente. A v2 está publicada no repositório existente [mdba/libras-temporal-sign-activity-detector](https://huggingface.co/mdba/libras-temporal-sign-activity-detector), junto do SDK e dos assets de execução. Publicação não significa validação científica; a revisão de direitos das fontes de treino continua pendente.
 
 ## O que o resultado significa
 
@@ -28,9 +28,7 @@ Uma inferência pela CLI no vídeo oficial de teste `1CM1_1_R_#217.avi` gerou `L
 
 ## Licenças e publicação
 
-IPN Hand e HMDB51 indicam CC BY 4.0 nos registros consultados. Os termos localizados para V-LIBRASIL restringem redistribuição dos dados e não autorizam explicitamente pesos derivados; a correspondência do subset local de MINDS-Libras com o registro Zenodo ainda precisa ser demonstrada. Por isso, a revisão v2 permanece local e não foi enviada ao Hugging Face. Não inclui vídeos, quadros nem trechos dos conjuntos.
-
-Quando a revisão de direitos for resolvida, o destino planejado é atualizar o repositório existente [mdba/libras-temporal-sign-activity-detector](https://huggingface.co/mdba/libras-temporal-sign-activity-detector), mantendo a mesma URL e a versão anterior identificada.
+IPN Hand e HMDB51 indicam CC BY 4.0 nos registros consultados. A licença aplicável aos pesos não está declarada no Hub. Os termos localizados para V-LIBRASIL não autorizam explicitamente pesos derivados; a correspondência do subset local de MINDS-Libras com o registro Zenodo também permanece pendente. Por orientação explícita do usuário, os artefatos foram enviados ao repositório existente [mdba/libras-temporal-sign-activity-detector](https://huggingface.co/mdba/libras-temporal-sign-activity-detector), na mesma URL. O pacote inclui SDK, metadados e pesos, mas não inclui vídeos, quadros ou trechos dos conjuntos. A revisão de direitos continua em aberto; não se deve interpretar a publicação como licença de reutilização ou validação científica.
 
 
 ## Tentativa de balanceamento por fonte

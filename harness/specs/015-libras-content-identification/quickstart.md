@@ -1,6 +1,6 @@
 # Quickstart: Identificação experimental de conteúdo Libras
 
-Este guia descreve o estado executável local da Feature 015. O checkpoint v2 ainda não foi publicado no Hugging Face: a revisão dos direitos do V-LIBRASIL e a correspondência do subset local MINDS-Libras permanecem pendentes.
+Este guia descreve o estado executável local da Feature 015 e a v2 publicada em `mdba/libras-temporal-sign-activity-detector`. A publicação usa o mesmo repositório e URL da versão anterior; a revisão de direitos dos dados de treino permanece pendente, e a v2 continua experimental, sem validação científica independente.
 
 ## Preparar o ambiente
 
@@ -41,7 +41,11 @@ O modelo não diferencia Libras de todas as demais línguas de sinais, não veri
 
 ## Hugging Face e cache
 
-A linha de publicação planejada permanece `mdba/libras-temporal-sign-activity-detector`, na mesma URL da versão anterior. A revisão v2 está somente em `app/model/`; portanto, ela ainda não pode ser baixada dessa URL. A classe Hub usa o cache padrão do `huggingface_hub` quando um bundle evoluído estiver publicado, mas esse caminho remoto/offline ainda não foi verificado para a v2. Não use o exemplo remoto até a publicação legalmente liberada.
+A v2 está disponível em [mdba/libras-temporal-sign-activity-detector](https://huggingface.co/mdba/libras-temporal-sign-activity-detector), no mesmo repositório e URL da linha anterior. O pacote contém pesos em `model/`, SDK em `sdk/`, arquivos MediaPipe, metadados e um exemplo de inferência. O SDK é independente da CLI e requer Python 3.12 ou superior; use as versões fixadas no `sdk/pyproject.toml` para carregar os pesos serializados sem incompatibilidade do scikit-learn.
+
+`EvolvedTemporalLibrasHubModel.from_pretrained()` baixa os arquivos pelo `huggingface_hub` e reutiliza o cache padrão. Em 2026-12-28, o carregamento do modelo foi verificado em ambiente uv limpo e novamente com `HF_HUB_OFFLINE=1`, usando o snapshot em cache. O relatório está em `app/data/processed/libras-identification/feature015-hf-clean-env-20261228/`. A inferência limpa marcou o vídeo oficial IPN de teste como `LIBRAS_EVIDENCE`; ele tem apenas rótulo fraco de gesto HCI/background e não constitui referência especializada.
+
+A disponibilidade no Hub não transforma esse resultado experimental em identificação validada de Libras e não resolve a revisão de direitos das fontes positivas. O README do Hub contém um exemplo para vídeo individual e pasta.
 
 ## Evidências do run
 

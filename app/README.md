@@ -1,6 +1,6 @@
 # Aquisição de datasets
 
-Nesta etapa, tudo que implementa e testa o download dos datasets está em `dataset/`. A raiz mantém a configuração do projeto; `data/` mantém os vídeos e manifestos. Modelos e treinamento ficam fora do escopo atual.
+A aplicação mantém aquisição, caracterização e validação experimental de datasets. O código Python fica em `dataset/`, os dados e manifestos em `data/`, e os artefatos treinados em `model/`. A feature 015 adicionou um modelo experimental de evidências de Libras; ele não é um modelo de tradução nem uma validação científica final.
 
 ## Ambiente no Windows (PowerShell)
 
@@ -211,7 +211,7 @@ uv run libras modelo identificar-pasta `
   --modelo-conteudo model/libras-temporal-content-head-experimental-feature015-20261227T224500Z-v2-ipn.joblib
 ```
 
-Esses comandos usam a CLI existente e dependências do `pyproject.toml`, mas também precisam do checkpoint de atividade e dos arquivos MediaPipe usados pelo extrator. O código não está embutido nos pesos. A revisão evoluída ainda não foi publicada: o upload está bloqueado até documentar os direitos dos pesos treinados com V-LIBRASIL e associar o subset MINDS local a uma revisão licenciada. O destino planejado continua sendo [mdba/libras-temporal-sign-activity-detector](https://huggingface.co/mdba/libras-temporal-sign-activity-detector), na mesma URL.
+Esses comandos usam a CLI existente e os artefatos locais do `app/model/`. A versão evoluída também está publicada no mesmo [repositório do Hugging Face](https://huggingface.co/mdba/libras-temporal-sign-activity-detector), com SDK independente da CLI, cache padrão do Hub e instruções para vídeo e pasta no README do modelo. Para o SDK remoto, use Python 3.12 ou superior e as versões fixadas no pacote. A v2 continua experimental e não validada cientificamente; a revisão de direitos dos dados de treino segue registrada como pendente.
 
 Artefatos e resultados estão em `model/libras-temporal-content-head-experimental-feature015-20261227T224500Z-v2-ipn.json` e `data/processed/libras-identification/feature015-ipn-temporal-20261227T220000Z/`.
 
